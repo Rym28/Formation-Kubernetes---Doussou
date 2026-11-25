@@ -1,4 +1,4 @@
-# Corrigé — Atelier 07 : Sécurité, Quotas de Ressources & Isolement Réseau
+# Corrigé — - Atelier 07 : Sécurité, Quotas de Ressources & Isolement Réseau
 
 > 🔒 **Confidentiel formateur.** À diffuser en fin d'atelier uniquement. Énoncé : `labs/07-Sécurité Cluster/README.md` (version optimisée, testée sur AWS le 23/11/2026). Manifests fournis : `labs/07-Sécurité Cluster/manifests/`. L'ancienne version longue (commandes à retrouver, chemins complets) est archivée dans `corrections/07-securite-longue/`.
 

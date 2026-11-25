@@ -218,8 +218,10 @@ Vous lancez deux pods défaillants **en même temps** et les observez ensemble (
 ```bash
 kubectl run crash-app --image=busybox:1.36 -- sh -c "echo Demarrage; sleep 3; echo Erreur fatale; exit 42"
 kubectl apply -f manifests/oom-victim.yaml
-kubectl get pods crash-app oom-victim -w
+kubectl get pods -w
 ```
+
+*`-w` (watch) ne suit qu'un type d'objet à la fois, pas deux pods nommés : la commande suit tous les pods du namespace, backend et frontend compris.*
 
 Au bout d'une minute environ, les deux pods affichent `CrashLoopBackOff` : ils redémarrent en boucle, mais pas pour la même raison.
 
@@ -383,7 +385,7 @@ kubectl top pods
 
 ### Étape 3 : Consulter métriques et logs dans Grafana
 
-Ouvrez **`http://<IP_PUBLIQUE_D_UN_WORKER>:30300`** et connectez-vous avec `admin` / `admin2026`. Grafana est déjà relié à Prometheus et à Loki. Ouvrez le menu **Explore**, puis :
+Ouvrez **`http://<IP_PUBLIQUE_CONTROL>:30300`** (`control_plane_public_ip` de `terraform output`, la même IP que dans votre kubeconfig ; un NodePort répond sur tous les nœuds) et connectez-vous avec `admin` / `admin2026`. Grafana est déjà relié à Prometheus et à Loki. Ouvrez le menu **Explore**, puis :
 
 * choisissez la source **Prometheus** et exécutez cette requête, qui additionne la mémoire utilisée par les conteneurs de `campus-dev`, pod par pod :
 
@@ -408,7 +410,7 @@ Ouvrez **`http://<IP_PUBLIQUE_D_UN_WORKER>:30300`** et connectez-vous avec `admi
 <details class="tip" markdown>
 <summary><strong>Indice : Grafana ne s'affiche pas</strong></summary>
 
-* Utilisez l'IP **publique** d'un worker ; elle change à chaque redémarrage de la session AWS.
+* Utilisez l'IP **publique** du control plane : c'est une Elastic IP, fixe d'une session AWS à l'autre. Celles des workers changent à chaque redémarrage, et `terraform output` peut alors afficher d'anciennes valeurs.
 * Si le port 30300 est filtré par votre réseau d'entreprise (Option A) : `kubectl port-forward svc/grafana 3000:3000 -n monitoring`, puis `http://localhost:3000`.
 * Loki vide : Fluent Bit ne collecte que les logs écrits après son démarrage (étape 0). Élargissez la période en haut à droite (*Last 15 minutes* → *Last 1 hour*).
 
