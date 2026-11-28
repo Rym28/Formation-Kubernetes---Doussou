@@ -1749,12 +1749,12 @@
 
 <hr />
 <h2 id="plan-du-cours">Plan du cours<a class="headerlink" href="#plan-du-cours" title="Permanent link">&para;</a></h2>
-<p>Le cours suit les 5 chapitres du programme officiel. Le tableau indique les ateliers qui mettent chaque chapitre en pratique.</p>
+<p>Le cours suit les 5 modules du <a href="https://www.doussou-formation.com/formation/formation-kubernetes/">programme officiel</a>. Le tableau indique les ateliers qui mettent chaque module en pratique.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: center;">#</th>
-<th style="text-align: left;">Chapitre</th>
+<th style="text-align: left;">Module</th>
 <th style="text-align: left;">Notions abordées</th>
 <th style="text-align: left;">Mise en pratique</th>
 </tr>
@@ -1762,33 +1762,33 @@
 <tbody>
 <tr>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;"><strong>Introduction</strong></td>
-<td style="text-align: left;">Origine du projet, fonctionnalités, containers supportés, plates-formes utilisant Kubernetes, composants, définitions (pods, labels, controllers, services)</td>
-<td style="text-align: left;"><a href="../labs/02-pods-trois-briques/">Atelier 02</a>, <a href="../labs/03-deploiements-resilience-rollback/">Atelier 03</a>, <a href="../labs/04-reseau-services-dns/">Atelier 04</a></td>
+<td style="text-align: left;"><strong>Introduction et concepts fondamentaux</strong></td>
+<td style="text-align: left;">Conteneurisation ; principes et architecture de Kubernetes ; CLI et API ; PODs ; surveillance d'un cluster ; analyse et création de ressources</td>
+<td style="text-align: left;"><a href="../labs/01-provisionnement-cluster/">Atelier 01</a>, <a href="../labs/02-pods-trois-briques/">Atelier 02</a></td>
 </tr>
 <tr>
 <td style="text-align: center;">2</td>
-<td style="text-align: left;"><strong>Architecture</strong></td>
-<td style="text-align: left;">Master : etcd (stockage des configurations), API Server ; Nœuds : hébergement des containers, Kubelet</td>
-<td style="text-align: left;">Démonstration formateur</td>
+<td style="text-align: left;"><strong>Découverte des ressources Kubernetes</strong></td>
+<td style="text-align: left;">Images de conteneurs ; déploiements (ReplicaSet, StatefulSet) ; Services ; applications à court et long terme ; résolution des problèmes de conteneurs et de PODs</td>
+<td style="text-align: left;"><a href="../labs/03-deploiements-resilience-rollback/">Atelier 03</a>, <a href="../labs/04-reseau-services-dns/">Atelier 04</a>, <a href="../labs/06-exploitation-observabilite-debugging/">Atelier 06</a></td>
 </tr>
 <tr>
 <td style="text-align: center;">3</td>
-<td style="text-align: left;"><strong>Installation et configuration</strong></td>
-<td style="text-align: left;">Solutions d'installation ; kubectl, minikube, kubeadm ; mémoire, stockage, CPU, affectation de pods à des nœuds ; configuration d'applications et exécution</td>
-<td style="text-align: left;"><a href="../labs/01-provisionnement-cluster/">Atelier 01</a>, <a href="../labs/02-pods-trois-briques/">Atelier 02</a>, <a href="../labs/05-configuration-stockage-persistant/">Atelier 05</a></td>
+<td style="text-align: left;"><strong>Approfondissement et notions avancées</strong></td>
+<td style="text-align: left;">Réservation et limitation des ressources de calcul ; mises à jour ; externalisation des configurations ; PV et PVC ; classes de stockage ; introduction à Helm</td>
+<td style="text-align: left;"><a href="../labs/03-deploiements-resilience-rollback/">Atelier 03</a>, <a href="../labs/05-configuration-stockage-persistant/">Atelier 05</a>, <a href="../labs/07-securite-quotas-isolement-reseau/">Atelier 07</a></td>
 </tr>
 <tr>
 <td style="text-align: center;">4</td>
-<td style="text-align: left;"><strong>Administration</strong></td>
-<td style="text-align: left;">Supervision, logs, debugging ; <code>kubectl exec</code> ; Node Problem Detector ; StackDriver</td>
-<td style="text-align: left;"><a href="../labs/06-exploitation-observabilite-debugging/">Atelier 06</a></td>
+<td style="text-align: left;"><strong>Outils de gestion et supervision</strong></td>
+<td style="text-align: left;">Interface web Kubernetes ; création d'un cluster ; gestion des utilisateurs et des accès ; supervision avec Prometheus et Grafana</td>
+<td style="text-align: left;"><a href="../labs/01-provisionnement-cluster/">Atelier 01</a>, <a href="../labs/06-exploitation-observabilite-debugging/">Atelier 06</a>, <a href="../labs/07-securite-quotas-isolement-reseau/">Atelier 07</a></td>
 </tr>
 <tr>
 <td style="text-align: center;">5</td>
-<td style="text-align: left;"><strong>Sécurité</strong></td>
-<td style="text-align: left;">Points à sécuriser ; accès à l'API ; limitation des ressources ; contrôle des accès réseau ; restrictions des accès à etcd</td>
-<td style="text-align: left;"><a href="../labs/07-securite-quotas-isolement-reseau/">Atelier 07</a></td>
+<td style="text-align: left;"><strong>Révision et projet pratique</strong></td>
+<td style="text-align: left;">Projet récapitulatif ; mise en pratique sur un cas réel</td>
+<td style="text-align: left;">Projet fil rouge <em>Campus Summer Portal</em></td>
 </tr>
 </tbody>
 </table>
