@@ -15,7 +15,7 @@ Il vous faut seulement un **navigateur** : rien n'est installé sur votre poste,
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Environnement : CloudShell, puis l'instance bootstrap</strong></p>
 
-Le libellé en gras au-dessus de chaque bloc indique où lancer les commandes : **CloudShell** (terminal de la console AWS) ou **bootstrap** (terminal EC2 Instance Connect).
+Le libellé en gras au-dessus de chaque bloc indique où lancer les commandes : **CloudShell** (terminal de la console AWS) ou **bootstrap** (terminal ouvert depuis CloudShell avec la commande `bootstrap`).
 
 </div>
 
@@ -104,7 +104,7 @@ Il se termine en une minute environ par :
 ==================================================================
 ```
 
-Le lien affiché ensuite ouvre directement le terminal de `bootstrap` (exercice 2).
+Le script installe ensuite dans CloudShell la commande `bootstrap`, puis affiche le journal d'installation de l'instance : vous n'avez pas à vous connecter à `bootstrap`.
 
 <div class="admonition tip" markdown>
 <p class="admonition-title"><strong>Commande relançable</strong></p>
@@ -115,48 +115,51 @@ Si `bootstrap` existe déjà, le script la redémarre au lieu d'en créer une se
 
 ---
 
-## Exercice 2 : Se connecter à `bootstrap` et vérifier les outils
+## Exercice 2 : Piloter `bootstrap` depuis CloudShell et vérifier les outils
 
-### Étape 1 : Ouvrir un terminal sur `bootstrap`
+Tout se fait dans **CloudShell**. La commande `bootstrap`, installée par le lanceur, se connecte en SSH via EC2 Instance Connect avec une clé propre à CloudShell : il n'y a ni PEM à télécharger, ni terminal à ouvrir sur l'instance.
 
-Attendez **1 minute** après le lancement, puis ouvrez le lien affiché dans CloudShell (ou console **EC2** → **Instances** → `bootstrap` → **Se connecter** → onglet **EC2 Instance Connect**) → **Se connecter**. Un terminal s'ouvre dans le navigateur, sous l'utilisateur `ubuntu`.
+| Commande **CloudShell** | Effet |
+| :--- | :--- |
+| `bootstrap logs` | Suit le journal d'installation et s'arrête seul à la fin |
+| `bootstrap <commande>` | Exécute une commande sur `bootstrap`, par exemple `bootstrap kubectl get nodes` |
+| `bootstrap` | Ouvre un terminal sur `bootstrap` dans CloudShell (sortie : `exit`) |
 
-### Étape 2 : Suivre l'installation
+### Étape 1 : Suivre l'installation
 
-**bootstrap**
+Le lanceur affiche déjà le journal. Si vous l'avez quitté (`Ctrl+C`) ou si CloudShell s'est fermé, reprenez le suivi :
+
+**CloudShell**
 
 ```bash
-sudo tail -f /var/log/bootstrap-ec2.log
+bootstrap logs
 ```
 
-Comptez 3 minutes pour les outils, puis environ 10 minutes pour le cluster. Quittez le suivi avec `Ctrl+C` quand le journal affiche :
+Comptez 3 minutes pour les outils, puis environ 10 minutes pour le cluster. Le suivi s'arrête seul sur :
 
 ```text
 ==> Instance bootstrap prête. Journal complet : /var/log/bootstrap-ec2.log
 ```
 
-Fermez ensuite la session (`exit`) et rouvrez-la (étape 1) : elle prend en compte le groupe `docker`, l'alias `k` et la complétion.
+### Étape 2 : Vérifier les outils
 
-### Étape 3 : Vérifier les outils
-
-**bootstrap**
+**CloudShell**
 
 ```bash
-docker --version
-minikube version
-kubectl version --client
-terraform version
-aws --version
-helm version
-aws sts get-caller-identity --query Arn --output text   # contient LabRole : rôle de l'instance
+bootstrap docker --version
+bootstrap minikube version
+bootstrap kubectl version --client
+bootstrap terraform version
+bootstrap helm version
+bootstrap aws sts get-caller-identity --query Arn --output text   # contient LabRole : rôle de l'instance
 ```
 
-### Étape 4 : Vérifier le cluster (création automatique)
+### Étape 3 : Vérifier le cluster (création automatique)
 
-**bootstrap**
+**CloudShell**
 
 ```bash
-kubectl get nodes
+bootstrap kubectl get nodes
 ```
 
 ```text
@@ -166,13 +169,13 @@ k8s-worker-1   Ready    <none>          4m    v1.30.x
 k8s-worker-2   Ready    <none>          4m    v1.30.x
 ```
 
-Outils seuls ? Le cluster n'existe pas encore : passez à l'[Atelier 01](../01-Installation-Cluster/README.md), en lançant ses commandes « Votre poste » sur `bootstrap` (dépôt déjà cloné dans `~/formation`).
+Outils seuls ? Le cluster n'existe pas encore : passez à l'[Atelier 01](../01-Installation-Cluster/README.md), en lançant ses commandes « Votre poste » dans le terminal `bootstrap` ouvert depuis CloudShell (dépôt déjà cloné dans `~/formation`).
 
 ---
 
 ## Exercice 3 : Travailler au quotidien depuis `bootstrap`
 
-`bootstrap` joue le rôle de « votre poste » dans tous les ateliers : les commandes **Linux / macOS (Bash)** s'y appliquent, et les manifests sont dans `~/labs/`.
+`bootstrap` joue le rôle de « votre poste » dans tous les ateliers : les commandes **Linux / macOS (Bash)** s'y appliquent, et les manifests sont dans `~/labs/`. Depuis CloudShell, tapez `bootstrap` pour y ouvrir un terminal, puis lancez les commandes ci-dessous ; une commande isolée peut aussi être préfixée : `bootstrap cluster-create`.
 
 | Besoin | Commande sur **bootstrap** |
 | :--- | :--- |
@@ -204,9 +207,9 @@ Avec la clé `labsuser.pem` (**AWS Details** → **Download PEM**), le client Op
 
 | Moment | Action |
 | :--- | :--- |
-| **Le soir** | **bootstrap** : `cluster-stop --all` (arrête les 3 nœuds, puis `bootstrap` une minute plus tard) |
-| **Le matin** | **Start Lab** ; **CloudShell** : la commande de l'exercice 1 (elle redémarre `bootstrap`) ; puis **bootstrap** : `cluster-create` |
-| **Fin de formation** | 1. **bootstrap** : `cluster-destroy -y` (supprime les 3 nœuds) ; 2. **CloudShell** : la commande ci-dessous (supprime `bootstrap` et `bootstrap-sg`) |
+| **Le soir** | **CloudShell** : `bootstrap cluster-stop --all` (arrête les 3 nœuds, puis `bootstrap` une minute plus tard) |
+| **Le matin** | **Start Lab** ; **CloudShell** : la commande de l'exercice 1 (elle redémarre `bootstrap`), puis `bootstrap cluster-create` |
+| **Fin de formation** | **CloudShell** : 1. `bootstrap cluster-destroy -y` (supprime les 3 nœuds) ; 2. la commande ci-dessous (supprime `bootstrap` et `bootstrap-sg`) |
 
 **CloudShell**
 
@@ -228,7 +231,7 @@ L'état Terraform du cluster (`terraform.tfstate`) et la clé SSH des nœuds son
 <details class="tip" markdown>
 <summary><strong>Indice : « aucun rôle IAM n'est attaché à cette instance »</strong></summary>
 
-Le profil `LabInstanceProfile` n'a pas été attaché au lancement. Console **EC2** → `bootstrap` → **Actions** → **Sécurité** → **Modifier le rôle IAM** → `LabInstanceProfile` → **Mettre à jour**. Attendez 30 secondes, puis lancez `cluster-create` sur `bootstrap`.
+Le profil `LabInstanceProfile` n'a pas été attaché au lancement. Console **EC2** → `bootstrap` → **Actions** → **Sécurité** → **Modifier le rôle IAM** → `LabInstanceProfile` → **Mettre à jour**. Attendez 30 secondes, puis lancez dans CloudShell : `bootstrap cluster-create`.
 
 </details>
 
@@ -243,8 +246,8 @@ Le profil `LabInstanceProfile` n'a pas été attaché au lancement. Console **EC
 <details class="tip" markdown>
 <summary><strong>Indice : <code>kubectl get nodes</code> répond « connection refused » ou affiche le mauvais cluster</strong></summary>
 
-* La création du cluster est peut-être encore en cours : `sudo tail -n 30 /var/log/bootstrap-ec2.log`.
-* Elle a échoué : relancez `cluster-create`, il reprend là où il s'est arrêté.
+* La création du cluster est peut-être encore en cours : `bootstrap logs`.
+* Elle a échoué : relancez `bootstrap cluster-create`, il reprend là où il s'est arrêté.
 * Le contexte actif est `minikube` : `kubectl config use-context kubernetes-admin@kubernetes`.
 * Un cluster a déjà été créé depuis un autre poste : son état Terraform y est resté. Détruisez-le depuis ce poste, puis relancez `cluster-create`.
 
@@ -253,14 +256,16 @@ Le profil `LabInstanceProfile` n'a pas été attaché au lancement. Console **EC
 <details class="tip" markdown>
 <summary><strong>Indice : <code>docker</code> ou <code>minikube start</code> refuse l'accès au socket Docker</strong></summary>
 
-Votre session date d'avant l'ajout de `ubuntu` au groupe `docker` : fermez-la (`exit`) et reconnectez-vous.
+Votre session date d'avant l'ajout de `ubuntu` au groupe `docker` : fermez-la (`exit`) et relancez `bootstrap`.
 
 </details>
 
 <details class="tip" markdown>
-<summary><strong>Indice : EC2 Instance Connect n'arrive pas à se connecter</strong></summary>
+<summary><strong>Indice : la commande <code>bootstrap</code> ne répond pas ou est introuvable</strong></summary>
 
-* Attendez 1 à 2 minutes après le lancement.
+* `bootstrap: command not found` : relancez la commande de l'exercice 1, qui la réinstalle dans CloudShell.
+* « Attente de SSH » qui dure : attendez 1 à 2 minutes après le lancement (premier démarrage).
+* « aucune instance bootstrap en marche » : l'instance est arrêtée ; relancez la commande de l'exercice 1.
 * Le groupe de sécurité `bootstrap-sg` doit autoriser le port `22` depuis `0.0.0.0/0`.
 * L'instance doit avoir une IP publique (VPC par défaut : attribuée automatiquement).
 

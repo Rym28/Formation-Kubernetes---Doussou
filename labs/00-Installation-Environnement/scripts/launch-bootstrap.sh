@@ -12,7 +12,7 @@
 #   --type <type>       type d'instance (défaut : t3.large ; t3.medium sans Minikube)
 #   --region <région>   us-east-1 ou us-west-2 (défaut : région de CloudShell)
 #   --destroy           résilie bootstrap et supprime son groupe de sécurité
-#                       (détruisez d'abord le cluster : cluster-destroy -y sur bootstrap)
+#                       (détruisez d'abord le cluster : bootstrap cluster-destroy -y)
 #
 # Relançable : si « bootstrap » existe déjà, elle est redémarrée au lieu
 # d'être recréée. C'est la commande du matin.
@@ -28,6 +28,7 @@ SG_NAME="bootstrap-sg"
 PROJECT_TAG="Kubernetes-Bootstrap"
 PROFILE="LabInstanceProfile"
 REPO_URL="https://github.com/Rym28/Formation-Kubernetes---Doussou.git"
+RAW_URL="https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/00-Installation-Environnement/scripts"
 INSTALL_SCRIPT="/home/ubuntu/formation/labs/00-Installation-Environnement/scripts/bootstrap-ec2.sh"
 
 while [ $# -gt 0 ]; do
@@ -72,7 +73,7 @@ SG_ID="$(aws ec2 describe-security-groups \
 if [ "$ACTION" = "destroy" ]; then
   echo ""
   echo "ATTENTION : l'état Terraform du cluster (3 nœuds) est sur le disque de bootstrap."
-  echo "Lancez d'abord « cluster-destroy -y » SUR bootstrap, sinon le cluster devra être supprimé à la main."
+  echo "Lancez d'abord « bootstrap cluster-destroy -y » dans CloudShell, sinon le cluster devra être supprimé à la main."
   if [ -n "$ID" ]; then
     step 2 "Résiliation de ${NAME} (${ID})"
     aws ec2 terminate-instances --instance-ids "$ID" >/dev/null
@@ -155,9 +156,19 @@ echo ""
 ok "=================================================================="
 ok " bootstrap en marche : ${ID} (${IP})"
 ok "=================================================================="
+
+# Commande « bootstrap » dans CloudShell (le dossier personnel de CloudShell est conservé)
+mkdir -p "${HOME}/.local/bin"
+curl -fsSL "${RAW_URL}/connect-bootstrap.sh" -o "${HOME}/.local/bin/bootstrap" \
+  && chmod +x "${HOME}/.local/bin/bootstrap" \
+  || die "Téléchargement de connect-bootstrap.sh impossible."
+export PATH="${HOME}/.local/bin:${PATH}"
+
 echo ""
-echo "Terminal dans le navigateur (EC2 Instance Connect), dans 1 minute :"
-echo "  https://${REGION}.console.aws.amazon.com/ec2/home?region=${REGION}#ConnectToInstance:instanceId=${ID}"
+echo "Tout se pilote depuis CloudShell avec la commande « bootstrap » :"
+echo "  bootstrap                   terminal sur bootstrap (sortie : exit)"
+echo "  bootstrap logs              suivi de l'installation"
+echo "  bootstrap kubectl get nodes une commande, sans ouvrir de terminal"
 echo ""
 if [ "$CREATED" -eq 1 ]; then
   if [ "$AUTO_CREATE_CLUSTER" = "1" ]; then
@@ -165,7 +176,11 @@ if [ "$CREATED" -eq 1 ]; then
   else
     echo "Installation des outils en cours (3 min), sans cluster."
   fi
-  echo "Suivi une fois connecté :  sudo tail -f /var/log/bootstrap-ec2.log"
+  echo "Suivi du journal ci-dessous (Ctrl+C pour le quitter, l'installation continue) :"
+  echo ""
+  # </dev/tty : sous « curl | bash », l'entrée standard est le script lui-même
+  bootstrap logs </dev/tty || true
 else
-  echo "Une fois connecté, redémarrez le cluster :  cluster-create"
+  echo "Installation du premier démarrage encore en cours ?  bootstrap logs"
+  echo "Sinon, redémarrez le cluster :                       bootstrap cluster-create"
 fi
