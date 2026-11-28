@@ -24,7 +24,7 @@ set -euo pipefail
 
 USER_NAME="ubuntu"
 USER_HOME="/home/${USER_NAME}"
-REPO_URL="https://github.com/Rym28/kubernetes-training.git"
+REPO_URL="https://github.com/Rym28/Formation-Kubernetes---Doussou.git"
 REPO_DIR="${USER_HOME}/formation"
 LAB_DIR="${REPO_DIR}/labs/01-Installation-Cluster"
 K8S_MINOR="v1.30"

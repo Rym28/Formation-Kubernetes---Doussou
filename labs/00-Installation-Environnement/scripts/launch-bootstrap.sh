@@ -1,11 +1,11 @@
 #!/bin/bash
 # ==============================================================================
-# Atelier 00, option B : lance l'instance EC2 « bootstrap » avec l'AWS CLI
+# Atelier 00 : lance l'instance EC2 « bootstrap » avec l'AWS CLI
 #
 # À exécuter dans AWS CloudShell (console AWS > icône >_ en haut) : l'AWS CLI
 # et les identifiants du Learner Lab y sont déjà présents. Rien à installer.
 #
-#   curl -fsSL https://raw.githubusercontent.com/Rym28/kubernetes-training/main/labs/00-Installation-Environnement/scripts/launch-bootstrap.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/00-Installation-Environnement/scripts/launch-bootstrap.sh | bash
 #
 # Options (après « | bash -s -- ») :
 #   --tools-only        installe les outils sans créer le cluster (Atelier 01 pas à pas)
@@ -14,8 +14,8 @@
 #   --destroy           résilie bootstrap et supprime son groupe de sécurité
 #                       (détruisez d'abord le cluster : cluster-destroy -y sur bootstrap)
 #
-# Relançable : si « bootstrap » existe déjà (quelle que soit l'option qui l'a
-# créée), elle est redémarrée au lieu d'être recréée. C'est la commande du matin.
+# Relançable : si « bootstrap » existe déjà, elle est redémarrée au lieu
+# d'être recréée. C'est la commande du matin.
 # ==============================================================================
 set -euo pipefail
 
@@ -27,7 +27,7 @@ NAME="bootstrap"
 SG_NAME="bootstrap-sg"
 PROJECT_TAG="Kubernetes-Bootstrap"
 PROFILE="LabInstanceProfile"
-REPO_URL="https://github.com/Rym28/kubernetes-training.git"
+REPO_URL="https://github.com/Rym28/Formation-Kubernetes---Doussou.git"
 INSTALL_SCRIPT="/home/ubuntu/formation/labs/00-Installation-Environnement/scripts/bootstrap-ec2.sh"
 
 while [ $# -gt 0 ]; do
