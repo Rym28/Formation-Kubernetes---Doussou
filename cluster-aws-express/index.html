@@ -801,8 +801,6 @@
       
         
       
-        
-      
     
     
     
@@ -855,34 +853,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../labs/00-installation-environnement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 00 : Installation de l'Environnement
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../labs/01-provisionnement-cluster/" class="md-nav__link">
         
   
@@ -890,7 +860,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Provisionnement du Cluster
+    Atelier 01 : Installation du Cluster
   
 
     
@@ -1873,7 +1843,7 @@
 
 <h1 id="cluster-aws-academy-en-une-commande">Cluster AWS Academy en une commande<a class="headerlink" href="#cluster-aws-academy-en-une-commande" title="Permanent link">&para;</a></h1>
 <p>Ce guide crée le <strong>cluster de référence de la formation</strong> sur AWS Academy (1 control plane, 2 workers, kubeadm, Calico, Ingress NGINX, StorageClass <code>local-path</code>) avec <strong>une seule commande</strong>. Votre seule action est de fournir vos identifiants AWS.</p>
-<p>Le résultat est identique au cluster construit pas à pas à l'<a href="../labs/01-provisionnement-cluster/">Atelier 01</a> : les ateliers 02 à 08 fonctionnent sans adaptation.</p>
+<p>Le résultat est identique au cluster créé par l'instance <code>bootstrap</code> à l'<a href="../labs/01-provisionnement-cluster/">Atelier 01</a> (exercice 2), qui lance ce même script : les ateliers 02 à 08 fonctionnent sans adaptation.</p>
 <div class="admonition info">
 <p class="admonition-title"><strong>Quand utiliser ce chemin express ?</strong></p>
 <ul>
@@ -1881,7 +1851,7 @@
 <li>Rattraper un stagiaire absent ou bloqué à l'Atelier 01.</li>
 <li>Préparer en 10 minutes le cluster de démonstration du formateur.</li>
 </ul>
-<p>Le parcours d'apprentissage reste l'<strong>Atelier 01</strong> : c'est en tapant <code>kubeadm init</code> et <code>kubeadm join</code> que l'on comprend comment un cluster s'assemble (chapitre 3 du programme, « Installation et configuration »).</p>
+<p>Le parcours de la formation reste l'<strong>Atelier 01</strong> : tout s'y fait depuis AWS CloudShell, sans rien installer sur votre poste. Ce guide sert à lancer le script depuis votre propre poste.</p>
 </div>
 <hr />
 <h2 id="ce-que-fait-le-script">Ce que fait le script<a class="headerlink" href="#ce-que-fait-le-script" title="Permanent link">&para;</a></h2>

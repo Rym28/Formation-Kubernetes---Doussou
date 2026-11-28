@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://rym28.github.io/kubernetes-training/labs/01-provisionnement-cluster/">
       
       
-        <link rel="prev" href="../00-installation-environnement/">
+        <link rel="prev" href="../">
       
       
         <link rel="next" href="../02-pods-trois-briques/">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Atelier 01 : Provisionnement du Cluster - Kubernetes & Orchestration — Ateliers Pratiques</title>
+        <title>Atelier 01 : Installation du Cluster - Kubernetes & Orchestration — Ateliers Pratiques</title>
       
     
     
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#atelier-01-provisionnement-du-cluster-dun-cluster-mono-nud-avec-minikube-au-cluster-multi-nuds-avec-kubeadm" class="md-skip">
+        <a href="#atelier-01-installation-du-cluster-de-minikube-au-cluster-multi-nuds-kubeadm" class="md-skip">
           Aller au contenu
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Atelier 01 : Provisionnement du Cluster
+              Atelier 01 : Installation du Cluster
             
           </span>
         </div>
@@ -668,8 +668,6 @@
       
         
       
-        
-      
     
     
     
@@ -722,34 +720,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../00-installation-environnement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 00 : Installation de l'Environnement
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -769,7 +739,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Provisionnement du Cluster
+    Atelier 01 : Installation du Cluster
   
 
     
@@ -787,7 +757,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Provisionnement du Cluster
+    Atelier 01 : Installation du Cluster
   
 
     
@@ -835,17 +805,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#etape-0-recuperer-le-depot-de-la-formation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 0 : Récupérer le dépôt de la formation
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#exercice-1-le-cluster-local-avec-minikube" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -858,10 +817,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-installer-minikube" class="md-nav__link">
+  <a href="#etape-1-verifier-docker-et-minikube" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Installer Minikube
+        Étape 1 : Vérifier Docker et Minikube
       
     </span>
   </a>
@@ -869,10 +828,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-demarrer-le-cluster" class="md-nav__link">
+  <a href="#etape-2-installer-minikube-si-minikube-nest-pas-reconnu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Démarrer le cluster
+        Étape 2 : Installer Minikube (si minikube n'est pas reconnu)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-demarrer-le-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Démarrer le cluster
       
     </span>
   </a>
@@ -885,15 +855,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-2-provisionner-linfrastructure-aws-avec-terraform" class="md-nav__link">
+  <a href="#exercice-2-le-cluster-multi-nuds-kubeadm-avec-bootstrap" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 2 : Provisionner l'infrastructure AWS avec Terraform
+        Exercice 2 : Le cluster multi-nœuds Kubeadm avec bootstrap
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 2 : Provisionner l&#39;infrastructure AWS avec Terraform">
+    <nav class="md-nav" aria-label="Exercice 2 : Le cluster multi-nœuds Kubeadm avec bootstrap">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -908,10 +878,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-recuperer-la-cle-ssh" class="md-nav__link">
+  <a href="#etape-2-ouvrir-cloudshell" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Récupérer la clé SSH
+        Étape 2 : Ouvrir CloudShell
       
     </span>
   </a>
@@ -919,10 +889,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-installer-terraform-et-laws-cli" class="md-nav__link">
+  <a href="#etape-3-lancer-bootstrap-et-la-creation-du-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Installer Terraform et l'AWS CLI
+        Étape 3 : Lancer bootstrap et la création du cluster
       
     </span>
   </a>
@@ -930,10 +900,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-4-se-placer-dans-le-dossier-terraform" class="md-nav__link">
+  <a href="#etape-4-suivre-linstallation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 4 : Se placer dans le dossier Terraform
+        Étape 4 : Suivre l'installation
       
     </span>
   </a>
@@ -941,10 +911,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-5-enregistrer-les-identifiants-aws" class="md-nav__link">
+  <a href="#etape-5-verifier-les-outils-et-le-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 5 : Enregistrer les identifiants AWS
+        Étape 5 : Vérifier les outils et le cluster
       
     </span>
   </a>
@@ -952,10 +922,33 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-6-lancer-le-provisionnement" class="md-nav__link">
+  <a href="#etape-6-recuperer-le-kubeconfig-du-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 6 : Lancer le provisionnement
+        Étape 6 : Récupérer le kubeconfig du cluster
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Étape 6 : Récupérer le kubeconfig du cluster">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-lextraire-dans-cloudshell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 L'extraire dans CloudShell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-le-telecharger-sur-votre-poste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Le télécharger sur votre poste
       
     </span>
   </a>
@@ -966,24 +959,24 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-3-installer-le-cluster-avec-kubeadm" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#etape-7-piloter-le-cluster-depuis-votre-poste" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 3 : Installer le cluster avec Kubeadm
+        Étape 7 : Piloter le cluster depuis votre poste
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 3 : Installer le cluster avec Kubeadm">
+    <nav class="md-nav" aria-label="Étape 7 : Piloter le cluster depuis votre poste">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-ouvrir-une-session-ssh-sur-chaque-nud" class="md-nav__link">
+  <a href="#71-verifier-kubectl" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Ouvrir une session SSH sur chaque nœud
+        7.1 Vérifier kubectl
       
     </span>
   </a>
@@ -991,10 +984,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-verifier-que-les-nuds-sont-prets" class="md-nav__link">
+  <a href="#72-recuperer-les-enonces-et-ranger-le-kubeconfig" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Vérifier que les nœuds sont prêts
+        7.2 Récupérer les énoncés et ranger le kubeconfig
       
     </span>
   </a>
@@ -1002,65 +995,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-initialiser-le-control-plane" class="md-nav__link">
+  <a href="#73-pointer-kubectl-sur-le-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Initialiser le Control Plane
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-4-raccorder-les-workers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 4 : Raccorder les Workers
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-5-donner-a-kubectl-lacces-au-cluster" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 5 : Donner à kubectl l'accès au cluster
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-6-installer-le-plugin-reseau-calico-cni" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 6 : Installer le plugin réseau Calico (CNI)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-7-valider-le-cluster" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 7 : Valider le cluster
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-8-installer-les-composants-additionnels-de-la-formation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 8 : Installer les composants additionnels de la formation
+        7.3 Pointer kubectl sur le cluster
       
     </span>
   </a>
@@ -1071,46 +1009,12 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-4-administrer-le-cluster-depuis-votre-poste" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 4 : Administrer le cluster depuis votre poste
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Exercice 4 : Administrer le cluster depuis votre poste">
-      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-recuperer-le-kubeconfig-sur-votre-poste" class="md-nav__link">
+  <a href="#etape-8-maitriser-le-budget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Récupérer le kubeconfig sur votre poste
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-2-utiliser-ce-kubeconfig-dans-votre-terminal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 2 : Utiliser ce kubeconfig dans votre terminal
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-3-choisir-votre-modalite-de-travail-ateliers-03-a-07" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 3 : Choisir votre modalité de travail (Ateliers 03 à 07)
+        Étape 8 : Maîtriser le budget
       
     </span>
   </a>
@@ -1130,6 +1034,78 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reprendre-le-travail-chaque-matin-ou-apres-expiration-de-la-session-aws-academy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reprendre le travail : chaque matin ou après expiration de la session AWS Academy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reprendre le travail : chaque matin ou après expiration de la session AWS Academy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-redemarrer-le-learner-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Redémarrer le Learner Lab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-rouvrir-cloudshell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Rouvrir CloudShell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-redemarrer-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Redémarrer bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-redemarrer-les-nuds-du-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Redémarrer les nœuds du cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-5-reprendre-la-main-depuis-votre-poste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 5 : Reprendre la main depuis votre poste
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2027,17 +2003,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#etape-0-recuperer-le-depot-de-la-formation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 0 : Récupérer le dépôt de la formation
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#exercice-1-le-cluster-local-avec-minikube" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2050,10 +2015,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-installer-minikube" class="md-nav__link">
+  <a href="#etape-1-verifier-docker-et-minikube" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Installer Minikube
+        Étape 1 : Vérifier Docker et Minikube
       
     </span>
   </a>
@@ -2061,10 +2026,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-demarrer-le-cluster" class="md-nav__link">
+  <a href="#etape-2-installer-minikube-si-minikube-nest-pas-reconnu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Démarrer le cluster
+        Étape 2 : Installer Minikube (si minikube n'est pas reconnu)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-demarrer-le-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Démarrer le cluster
       
     </span>
   </a>
@@ -2077,15 +2053,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-2-provisionner-linfrastructure-aws-avec-terraform" class="md-nav__link">
+  <a href="#exercice-2-le-cluster-multi-nuds-kubeadm-avec-bootstrap" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 2 : Provisionner l'infrastructure AWS avec Terraform
+        Exercice 2 : Le cluster multi-nœuds Kubeadm avec bootstrap
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 2 : Provisionner l&#39;infrastructure AWS avec Terraform">
+    <nav class="md-nav" aria-label="Exercice 2 : Le cluster multi-nœuds Kubeadm avec bootstrap">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2100,10 +2076,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-recuperer-la-cle-ssh" class="md-nav__link">
+  <a href="#etape-2-ouvrir-cloudshell" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Récupérer la clé SSH
+        Étape 2 : Ouvrir CloudShell
       
     </span>
   </a>
@@ -2111,10 +2087,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-installer-terraform-et-laws-cli" class="md-nav__link">
+  <a href="#etape-3-lancer-bootstrap-et-la-creation-du-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Installer Terraform et l'AWS CLI
+        Étape 3 : Lancer bootstrap et la création du cluster
       
     </span>
   </a>
@@ -2122,10 +2098,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-4-se-placer-dans-le-dossier-terraform" class="md-nav__link">
+  <a href="#etape-4-suivre-linstallation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 4 : Se placer dans le dossier Terraform
+        Étape 4 : Suivre l'installation
       
     </span>
   </a>
@@ -2133,10 +2109,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-5-enregistrer-les-identifiants-aws" class="md-nav__link">
+  <a href="#etape-5-verifier-les-outils-et-le-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 5 : Enregistrer les identifiants AWS
+        Étape 5 : Vérifier les outils et le cluster
       
     </span>
   </a>
@@ -2144,10 +2120,33 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-6-lancer-le-provisionnement" class="md-nav__link">
+  <a href="#etape-6-recuperer-le-kubeconfig-du-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 6 : Lancer le provisionnement
+        Étape 6 : Récupérer le kubeconfig du cluster
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Étape 6 : Récupérer le kubeconfig du cluster">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-lextraire-dans-cloudshell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 L'extraire dans CloudShell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-le-telecharger-sur-votre-poste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Le télécharger sur votre poste
       
     </span>
   </a>
@@ -2158,24 +2157,24 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-3-installer-le-cluster-avec-kubeadm" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#etape-7-piloter-le-cluster-depuis-votre-poste" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 3 : Installer le cluster avec Kubeadm
+        Étape 7 : Piloter le cluster depuis votre poste
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 3 : Installer le cluster avec Kubeadm">
+    <nav class="md-nav" aria-label="Étape 7 : Piloter le cluster depuis votre poste">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-ouvrir-une-session-ssh-sur-chaque-nud" class="md-nav__link">
+  <a href="#71-verifier-kubectl" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Ouvrir une session SSH sur chaque nœud
+        7.1 Vérifier kubectl
       
     </span>
   </a>
@@ -2183,10 +2182,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-verifier-que-les-nuds-sont-prets" class="md-nav__link">
+  <a href="#72-recuperer-les-enonces-et-ranger-le-kubeconfig" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Vérifier que les nœuds sont prêts
+        7.2 Récupérer les énoncés et ranger le kubeconfig
       
     </span>
   </a>
@@ -2194,65 +2193,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-3-initialiser-le-control-plane" class="md-nav__link">
+  <a href="#73-pointer-kubectl-sur-le-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 3 : Initialiser le Control Plane
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-4-raccorder-les-workers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 4 : Raccorder les Workers
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-5-donner-a-kubectl-lacces-au-cluster" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 5 : Donner à kubectl l'accès au cluster
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-6-installer-le-plugin-reseau-calico-cni" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 6 : Installer le plugin réseau Calico (CNI)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-7-valider-le-cluster" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 7 : Valider le cluster
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-8-installer-les-composants-additionnels-de-la-formation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 8 : Installer les composants additionnels de la formation
+        7.3 Pointer kubectl sur le cluster
       
     </span>
   </a>
@@ -2263,46 +2207,12 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-4-administrer-le-cluster-depuis-votre-poste" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 4 : Administrer le cluster depuis votre poste
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Exercice 4 : Administrer le cluster depuis votre poste">
-      <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-recuperer-le-kubeconfig-sur-votre-poste" class="md-nav__link">
+  <a href="#etape-8-maitriser-le-budget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Récupérer le kubeconfig sur votre poste
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-2-utiliser-ce-kubeconfig-dans-votre-terminal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 2 : Utiliser ce kubeconfig dans votre terminal
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-3-choisir-votre-modalite-de-travail-ateliers-03-a-07" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 3 : Choisir votre modalité de travail (Ateliers 03 à 07)
+        Étape 8 : Maîtriser le budget
       
     </span>
   </a>
@@ -2322,6 +2232,78 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reprendre-le-travail-chaque-matin-ou-apres-expiration-de-la-session-aws-academy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reprendre le travail : chaque matin ou après expiration de la session AWS Academy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reprendre le travail : chaque matin ou après expiration de la session AWS Academy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-redemarrer-le-learner-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Redémarrer le Learner Lab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-rouvrir-cloudshell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Rouvrir CloudShell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-redemarrer-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Redémarrer bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-redemarrer-les-nuds-du-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Redémarrer les nœuds du cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-5-reprendre-la-main-depuis-votre-poste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 5 : Reprendre la main depuis votre poste
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2345,26 +2327,25 @@
   
 
 
-<h1 id="atelier-01-provisionnement-du-cluster-dun-cluster-mono-nud-avec-minikube-au-cluster-multi-nuds-avec-kubeadm">Atelier 01 : Provisionnement du Cluster — D'un cluster mono-nœud avec Minikube au cluster multi-nœuds avec Kubeadm<a class="headerlink" href="#atelier-01-provisionnement-du-cluster-dun-cluster-mono-nud-avec-minikube-au-cluster-multi-nuds-avec-kubeadm" title="Permanent link">&para;</a></h1>
+<h1 id="atelier-01-installation-du-cluster-de-minikube-au-cluster-multi-nuds-kubeadm">Atelier 01 : Installation du Cluster — De Minikube au cluster multi-nœuds Kubeadm<a class="headerlink" href="#atelier-01-installation-du-cluster-de-minikube-au-cluster-multi-nuds-kubeadm" title="Permanent link">&para;</a></h1>
 <h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Installer</strong> un cluster local <strong>Minikube</strong>.</li>
-<li><strong>Provisionner</strong> les 3 instances EC2 du cluster avec <strong>Terraform</strong>.</li>
-<li><strong>Se connecter</strong> aux 3 nœuds en <strong>SSH</strong>.</li>
-<li><strong>Assembler</strong> un cluster multi-nœuds avec <strong>Kubeadm</strong> et le CNI <strong>Calico</strong>.</li>
-<li><strong>Administrer</strong> le cluster depuis son poste avec <code>kubectl</code>.</li>
+<li><strong>Installer</strong> un cluster local mono-nœud avec <strong>Minikube</strong>.</li>
+<li><strong>Lancer</strong> depuis <strong>AWS CloudShell</strong> le poste de travail EC2 <strong><code>bootstrap</code></strong>, outillé automatiquement (Docker, Minikube, <code>kubectl</code>, Terraform, AWS CLI, Helm).</li>
+<li><strong>Obtenir</strong> par script un cluster <strong>Kubeadm</strong> multi-nœuds (1 control plane, 2 workers, CNI <strong>Calico</strong>) provisionné par <strong>Terraform</strong>.</li>
+<li><strong>Administrer</strong> le cluster depuis votre poste avec <code>kubectl</code> et maîtriser son coût (arrêt, redémarrage, destruction).</li>
 </ul>
 <div class="admonition info">
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
-<p>Sur <strong>votre poste</strong>, les commandes sont données pour <strong>Windows (PowerShell)</strong> et <strong>Linux/macOS (Bash)</strong> lorsqu'elles diffèrent. Les <strong>nœuds</strong> sont sous <strong>Ubuntu</strong>.</p>
+<p>L'exercice 1 se fait sur <strong>votre poste</strong> (Windows, macOS ou Linux). À l'exercice 2, le cluster est créé depuis <strong>AWS CloudShell</strong>, qui pilote l'instance <code>bootstrap</code> (Ubuntu 24.04), puis administré depuis <strong>votre poste</strong> avec <code>kubectl</code>.</p>
 </div>
 <div class="admonition note">
-<p class="admonition-title"><strong>Environnement : votre poste, puis les 3 nœuds du cluster</strong></p>
-<p>Le libellé en gras au-dessus de chaque bloc indique où lancer les commandes : <strong>Votre poste</strong>, ou un nœud dans une session SSH (<strong>k8s-control — SSH</strong>, <strong>Les trois nœuds — SSH</strong>…).</p>
+<p class="admonition-title"><strong>Environnement : votre poste, puis CloudShell</strong></p>
+<p>Le libellé en gras au-dessus de chaque bloc indique où lancer les commandes : <strong>Votre poste</strong> ou <strong>CloudShell</strong> (terminal de la console AWS).</p>
 </div>
 <hr />
 <h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
-<p>Le <strong>Campus Summer Portal</strong> (frontend Nginx, API Spring Boot, base PostgreSQL) se développe sur <strong>Minikube</strong>, mais s'éprouve sur un cluster <strong>multi-nœuds</strong> : 1 Control Plane et 2 Workers, que vous allez construire.</p>
+<p>Le <strong>Campus Summer Portal</strong> (frontend Nginx, API Spring Boot, base PostgreSQL) se développe sur <strong>Minikube</strong>, mais s'éprouve sur un cluster <strong>multi-nœuds</strong> : 1 Control Plane et 2 Workers. Les postes de l'équipe étant souvent verrouillés, ce cluster se pilote depuis un <strong>poste de travail dans le cloud</strong>, l'instance EC2 <strong><code>bootstrap</code></strong>, identique pour tous et recréable en quelques minutes.</p>
 <table>
 <thead>
 <tr>
@@ -2374,39 +2355,36 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Terraform</strong></td>
-<td style="text-align: left;">Crée 3 instances EC2 sur AWS.</td>
+<td style="text-align: left;"><strong>Vous</strong> (CloudShell)</td>
+<td style="text-align: left;">Lancez <code>bootstrap</code> avec <code>launch-bootstrap.sh</code>.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>bootstrap.sh</code></strong> (au démarrage des instances)</td>
-<td style="text-align: left;">Installe <code>containerd</code>, <code>kubeadm</code>, <code>kubelet</code>, <code>kubectl</code>.</td>
+<td style="text-align: left;"><strong><code>bootstrap-ec2.sh</code></strong> (premier démarrage de <code>bootstrap</code>)</td>
+<td style="text-align: left;">Installe Docker, Minikube, <code>kubectl</code> v1.30, Terraform, AWS CLI v2, Helm ; clone le dépôt dans <code>~/formation</code>.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Vous</strong></td>
-<td style="text-align: left;">Initialisez le Control Plane, installez Calico et raccordez les Workers.</td>
+<td style="text-align: left;"><strong><code>create-cluster.sh</code></strong> (lancé par <code>bootstrap-ec2.sh</code>)</td>
+<td style="text-align: left;">Crée les 3 nœuds avec Terraform, puis assemble le cluster : <code>kubeadm init</code>, Calico, <code>kubeadm join</code>, composants de la formation.</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title"><strong>Budget AWS Academy : 50 $ pour toute la formation</strong></p>
-<p>Éteignez vos instances chaque soir (encadré « Maîtriser le budget » de l'étape 6 de l'exercice 2).</p>
+<p><code>bootstrap</code> (<code>t3.large</code>, environ 0,08 $/h) et les 3 nœuds du cluster sont facturés tant qu'ils tournent : arrêtez-les chaque soir (étape 8 de l'exercice 2).</p>
 </div>
 <hr />
-<h2 id="etape-0-recuperer-le-depot-de-la-formation">Étape 0 : Récupérer le dépôt de la formation<a class="headerlink" href="#etape-0-recuperer-le-depot-de-la-formation" title="Permanent link">&para;</a></h2>
-<p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Rym28/kubernetes-training.git<span class="w"> </span>formation
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>formation
-</span></code></pre></div>
-<p>Tous les chemins de l'atelier sont relatifs à ce dossier <code>formation</code>.</p>
-<hr />
 <h2 id="exercice-1-le-cluster-local-avec-minikube">Exercice 1 : Le cluster local avec Minikube<a class="headerlink" href="#exercice-1-le-cluster-local-avec-minikube" title="Permanent link">&para;</a></h2>
-<h3 id="etape-1-installer-minikube">Étape 1 : Installer Minikube<a class="headerlink" href="#etape-1-installer-minikube" title="Permanent link">&para;</a></h3>
+<h3 id="etape-1-verifier-docker-et-minikube">Étape 1 : Vérifier Docker et Minikube<a class="headerlink" href="#etape-1-verifier-docker-et-minikube" title="Permanent link">&para;</a></h3>
 <p>Prérequis : 2 vCPU, 4 Go de RAM libres et <strong>Docker Desktop</strong> démarré.</p>
 <p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>ps
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>minikube<span class="w"> </span>version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>ps
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>minikube<span class="w"> </span>version
 </span></code></pre></div>
-<p>Si <code>minikube</code> n'est pas reconnu :</p>
+<div class="admonition info">
+<p class="admonition-title"><strong>Poste verrouillé (pas de Docker, pas de droits admin) ?</strong></p>
+<p>Passez directement à l'<strong>exercice 2</strong> : Minikube est aussi installé sur <code>bootstrap</code> (<code>bootstrap minikube start --driver=docker</code> dans CloudShell).</p>
+</div>
+<h3 id="etape-2-installer-minikube-si-minikube-nest-pas-reconnu">Étape 2 : Installer Minikube (si <code>minikube</code> n'est pas reconnu)<a class="headerlink" href="#etape-2-installer-minikube-si-minikube-nest-pas-reconnu" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2429,459 +2407,303 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition info">
-<p class="admonition-title"><strong>Poste verrouillé (pas de Docker, pas de droits admin) ?</strong></p>
-<p>Passez directement à l'<strong>exercice 2</strong>.</p>
-</div>
-<h3 id="etape-2-demarrer-le-cluster">Étape 2 : Démarrer le cluster<a class="headerlink" href="#etape-2-demarrer-le-cluster" title="Permanent link">&para;</a></h3>
+<h3 id="etape-3-demarrer-le-cluster">Étape 3 : Démarrer le cluster<a class="headerlink" href="#etape-3-demarrer-le-cluster" title="Permanent link">&para;</a></h3>
 <p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>minikube<span class="w"> </span>start<span class="w"> </span>--cpus<span class="o">=</span><span class="m">2</span><span class="w"> </span>--memory<span class="o">=</span><span class="m">4096</span><span class="w"> </span>--driver<span class="o">=</span>docker
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>minikube<span class="w"> </span>start<span class="w"> </span>--cpus<span class="o">=</span><span class="m">2</span><span class="w"> </span>--memory<span class="o">=</span><span class="m">4096</span><span class="w"> </span>--driver<span class="o">=</span>docker
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
 </span></code></pre></div>
 <p>Résultat attendu : un seul nœud, <code>minikube</code>, à l'état <code>Ready</code>.</p>
 <hr />
-<h2 id="exercice-2-provisionner-linfrastructure-aws-avec-terraform">Exercice 2 : Provisionner l'infrastructure AWS avec Terraform<a class="headerlink" href="#exercice-2-provisionner-linfrastructure-aws-avec-terraform" title="Permanent link">&para;</a></h2>
+<h2 id="exercice-2-le-cluster-multi-nuds-kubeadm-avec-bootstrap">Exercice 2 : Le cluster multi-nœuds Kubeadm avec <code>bootstrap</code><a class="headerlink" href="#exercice-2-le-cluster-multi-nuds-kubeadm-avec-bootstrap" title="Permanent link">&para;</a></h2>
 <h3 id="etape-1-demarrer-le-learner-lab">Étape 1 : Démarrer le Learner Lab<a class="headerlink" href="#etape-1-demarrer-le-learner-lab" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Connectez-vous à votre compte <strong>AWS Academy</strong>, entrez dans le cours <strong>AWS Academy Learner Lab</strong>, cliquez sur <strong>Modules</strong> dans le menu de gauche, puis sur <strong>Launch AWS Academy Learner Lab</strong>.</li>
-</ol>
+<li>
+<p>Sur <strong>AWS Academy</strong>, ouvrez le cours <strong>AWS Academy Learner Lab</strong> → <strong>Modules</strong> → <strong>Launch AWS Academy Learner Lab</strong>.</p>
 <p><img alt="AWS Academy : Modules puis Launch AWS Academy Learner Lab" src="../img/aws-academy-modules.png" /></p>
-<ol>
-<li>Cliquez sur <strong>Start Lab</strong>.</li>
-</ol>
-<p><img alt="Ecran AWS Academy Start Lab" src="../img/img.png" /></p>
-<ol>
-<li>Attendez que le voyant passe au <strong>vert</strong> :</li>
-</ol>
+</li>
+<li>
+<p>Cliquez sur <strong>Start Lab</strong> et attendez que le voyant passe au <strong>vert</strong>.</p>
 <p><img alt="Voyant vert Ready" src="../img/img_1.png" /></p>
-<h3 id="etape-2-recuperer-la-cle-ssh">Étape 2 : Récupérer la clé SSH<a class="headerlink" href="#etape-2-recuperer-la-cle-ssh" title="Permanent link">&para;</a></h3>
-<p>Cliquez sur <strong>AWS Details</strong> :</p>
-<p><img alt="Panneau AWS Details" src="../img/pem.png" /></p>
-<ol>
-<li><strong>Download SSH Key</strong> : enregistrez <code>labsuser.pem</code> dans <code>labs/01-Installation-Cluster/terraform/</code>.</li>
-<li><strong>AWS CLI → Show</strong> : gardez cette fenêtre ouverte pour l'étape 5.</li>
+</li>
+<li>
+<p>Cliquez sur <strong>AWS</strong> (à côté du voyant) : la console AWS s'ouvre. Vérifiez la région en haut à droite : <strong>N. Virginia (<code>us-east-1</code>)</strong> ou <strong>Oregon (<code>us-west-2</code>)</strong>, seules régions autorisées.</p>
+</li>
 </ol>
-<div class="admonition warning">
-<p class="admonition-title"><strong>Sécurité</strong></p>
-<p>Ne committez et ne partagez jamais la clé <code>.pem</code> ni les identifiants AWS.</p>
-</div>
-<h3 id="etape-3-installer-terraform-et-laws-cli">Étape 3 : Installer Terraform et l'AWS CLI<a class="headerlink" href="#etape-3-installer-terraform-et-laws-cli" title="Permanent link">&para;</a></h3>
-<p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>terraform<span class="w"> </span>version
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>aws<span class="w"> </span>--version
+<h3 id="etape-2-ouvrir-cloudshell">Étape 2 : Ouvrir CloudShell<a class="headerlink" href="#etape-2-ouvrir-cloudshell" title="Permanent link">&para;</a></h3>
+<p>Dans la barre du haut de la console AWS, cliquez sur l'icône <strong>CloudShell</strong> (<code>&gt;_</code>). Un terminal s'ouvre en bas de page, déjà connecté à votre Learner Lab : l'AWS CLI y est installée, aucun identifiant n'est à copier.</p>
+<h3 id="etape-3-lancer-bootstrap-et-la-creation-du-cluster">Étape 3 : Lancer <code>bootstrap</code> et la création du cluster<a class="headerlink" href="#etape-3-lancer-bootstrap-et-la-creation-du-cluster" title="Permanent link">&para;</a></h3>
+<p><strong>CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
 </span></code></pre></div>
-<p>Si une commande n'est pas reconnue, installez l'outil puis <strong>rouvrez votre terminal</strong> :</p>
+<p>En une minute, le script :</p>
+<ol>
+<li>crée le groupe de sécurité <code>bootstrap-sg</code> (SSH) ;</li>
+<li>lance l'instance <code>bootstrap</code> (Ubuntu 24.04, <code>t3.large</code>, 30 Gio, rôle IAM <strong><code>LabInstanceProfile</code></strong>) ;</li>
+<li>installe dans CloudShell la commande <strong><code>bootstrap</code></strong>, qui pilote l'instance par SSH (EC2 Instance Connect, sans clé à télécharger) ;</li>
+<li>affiche le journal d'installation de l'instance (étape 4).</li>
+</ol>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Système</th>
-<th style="text-align: left;">Terraform</th>
-<th style="text-align: left;">AWS CLI</th>
+<th style="text-align: left;">Commande <strong>CloudShell</strong></th>
+<th style="text-align: left;">Effet</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Windows (PowerShell)</td>
-<td style="text-align: left;"><code>winget install HashiCorp.Terraform</code></td>
-<td style="text-align: left;"><code>winget install Amazon.AWSCLI</code></td>
+<td style="text-align: left;"><code>bootstrap logs</code></td>
+<td style="text-align: left;">Suit le journal d'installation ; s'arrête seul à la fin</td>
 </tr>
 <tr>
-<td style="text-align: left;">macOS</td>
-<td style="text-align: left;"><code>brew tap hashicorp/tap &amp;&amp; brew install hashicorp/tap/terraform</code></td>
-<td style="text-align: left;"><code>brew install awscli</code></td>
+<td style="text-align: left;"><code>bootstrap &lt;commande&gt;</code></td>
+<td style="text-align: left;">Exécute une commande sur <code>bootstrap</code>, par exemple <code>bootstrap kubectl get nodes</code></td>
 </tr>
 <tr>
-<td style="text-align: left;">Linux</td>
-<td style="text-align: left;"><a href="https://developer.hashicorp.com/terraform/install#linux">Procédure APT HashiCorp</a></td>
-<td style="text-align: left;"><a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">Procédure AWS</a></td>
+<td style="text-align: left;"><code>bootstrap</code></td>
+<td style="text-align: left;">Ouvre un terminal sur <code>bootstrap</code> (sortie : <code>exit</code>)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="etape-4-se-placer-dans-le-dossier-terraform">Étape 4 : Se placer dans le dossier Terraform<a class="headerlink" href="#etape-4-se-placer-dans-le-dossier-terraform" title="Permanent link">&para;</a></h3>
-<p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>labs/01-Installation-Cluster/terraform
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ls
-</span></code></pre></div>
-<p>Résultat attendu :</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>labsuser.pem  main.tf  outputs.tf  provider.tf  scripts  terraform.tfvars.example  variables.tf
-</span></code></pre></div>
-<h3 id="etape-5-enregistrer-les-identifiants-aws">Étape 5 : Enregistrer les identifiants AWS<a class="headerlink" href="#etape-5-enregistrer-les-identifiants-aws" title="Permanent link">&para;</a></h3>
-<p>Terraform a besoin de vos identifiants AWS pour créer les instances.</p>
-<p><strong>1. Fixer la région</strong> (une seule fois) :</p>
-<p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>aws<span class="w"> </span>configure<span class="w"> </span><span class="nb">set</span><span class="w"> </span>region<span class="w"> </span>us-east-1
-</span></code></pre></div>
-<p><strong>2. Enregistrer les identifiants :</strong> dans <strong>AWS Details → AWS CLI → Show</strong>, copiez <strong>tout le bloc</strong> (de <code>[default]</code> à la fin de <code>aws_session_token=...</code>), puis collez-le à la place de tout le contenu du fichier <code>credentials</code>, et enregistrez :</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Système</th>
-<th style="text-align: left;">Fichier</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Windows</td>
-<td style="text-align: left;"><code>C:\Users\&lt;votre_nom&gt;\.aws\credentials</code></td>
-</tr>
-<tr>
-<td style="text-align: left;">macOS / Linux</td>
-<td style="text-align: left;"><code>~/.aws/credentials</code></td>
-</tr>
-</tbody>
-</table>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">[default]</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="na">aws_access_key_id</span><span class="o">=</span><span class="s">ASI...</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="na">aws_secret_access_key</span><span class="o">=</span><span class="s">...</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="na">aws_session_token</span><span class="o">=</span><span class="s">...</span>
-</span></code></pre></div>
-<p>Le fichier n'existe pas ? Créez-le, nommé exactement <code>credentials</code>, <strong>sans extension</strong>.</p>
-<p><strong>3. Vérifier :</strong></p>
-<p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>aws<span class="w"> </span>sts<span class="w"> </span>get-caller-identity
-</span></code></pre></div>
-<p>Résultat attendu : un <code>Arn</code> contenant <code>voclabs</code>.</p>
-<details class="tip">
-<summary><strong>Indice : <code>ExpiredToken</code> alors que le fichier vient d'être mis à jour</strong></summary>
-<p>Des variables d'environnement <code>AWS_*</code> sont définies dans votre terminal et priment sur le fichier. Ouvrez un nouveau terminal, ou supprimez-les :</p>
-<ul>
-<li>PowerShell : <code>Remove-Item Env:AWS_ACCESS_KEY_ID, Env:AWS_SECRET_ACCESS_KEY, Env:AWS_SESSION_TOKEN -ErrorAction SilentlyContinue</code></li>
-<li>Bash : <code>unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN</code></li>
-</ul>
-</details>
-<details class="warning">
-<summary><strong>Session AWS expirée (après 4 h) ? Rafraîchissez les identifiants</strong></summary>
-<ol>
-<li>Sur AWS Academy, ouvrez le cours <strong>AWS Academy Learner Lab</strong> → <strong>Modules</strong> → <strong>Launch AWS Academy Learner Lab</strong>, puis cliquez sur <strong>Start Lab</strong> et attendez le voyant vert.</li>
-<li>Copiez le nouveau bloc <strong>AWS Details → AWS CLI → Show</strong> à la place du contenu du fichier <code>credentials</code>.</li>
-<li>Vérifiez avec <code>aws sts get-caller-identity</code>, puis relancez vos instances si besoin (<code>start-session</code>).</li>
-</ol>
-</details>
-<h3 id="etape-6-lancer-le-provisionnement">Étape 6 : Lancer le provisionnement<a class="headerlink" href="#etape-6-lancer-le-provisionnement" title="Permanent link">&para;</a></h3>
-<p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>terraform<span class="w"> </span>init
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>terraform<span class="w"> </span>apply<span class="w"> </span>-auto-approve
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>terraform<span class="w"> </span>output
-</span></code></pre></div>
-<p>Résultat attendu : en 1 minute environ, les 3 instances sont créées et <code>terraform output</code> affiche leurs IP publiques et privées.</p>
-<details class="tip">
-<summary><strong>Indice : <code>terraform apply</code> échoue</strong></summary>
-<ul>
-<li><code>ExpiredToken</code> / <code>InvalidClientTokenId</code> : identifiants expirés ou incomplets (encadré « Session AWS expirée » de l'étape 5).</li>
-<li><code>UnauthorizedOperation</code> : seules les régions <code>us-east-1</code> et <code>us-west-2</code> sont autorisées.</li>
-<li><code>InvalidKeyPair.NotFound</code> : la paire de clés doit s'appeler <code>vockey</code>.</li>
-</ul>
-</details>
-<details class="note">
-<summary><strong>Maîtriser le budget : pause du soir et destruction finale</strong></summary>
-<p><strong>Le soir</strong>, éteignez les instances (le cluster est conservé). Depuis le dossier <code>terraform/</code> :</p>
-<p><strong>Votre poste — Windows (PowerShell)</strong></p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">..\</span><span class="n">scripts</span><span class="p">\</span><span class="nb">stop-session</span><span class="p">.</span><span class="n">ps1</span>
-</span></code></pre></div>
-<p><strong>Votre poste — Linux / macOS (Bash)</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bash<span class="w"> </span>../scripts/stop-session.sh
-</span></code></pre></div>
-<p><strong>Le matin</strong>, relancez-les, toujours depuis le dossier <code>terraform/</code> :</p>
-<p><strong>Votre poste — Windows (PowerShell)</strong></p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p">..\</span><span class="n">scripts</span><span class="p">\</span><span class="nb">start-session</span><span class="p">.</span><span class="n">ps1</span>
-</span></code></pre></div>
-<p><strong>Votre poste — Linux / macOS (Bash)</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>bash<span class="w"> </span>../scripts/start-session.sh
-</span></code></pre></div>
-<p>Résultat attendu : un tableau liste les 3 instances avec leurs IP privées et publiques, suivi de la commande SSH vers <code>k8s-control</code>. Les <strong>workers changent d'IP publique</strong> : utilisez les adresses de ce tableau. <code>k8s-control</code> garde la sienne (Elastic IP).</p>
-<p><strong>En fin de formation</strong>, supprimez tout :</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>terraform<span class="w"> </span>destroy<span class="w"> </span>-auto-approve
-</span></code></pre></div>
-</details>
-<details class="note">
-<summary><strong>Reprendre après l'arrêt du Learner Lab, sans rien réinstaller</strong></summary>
-<p>Fin de session (minuteur de 4 h écoulé ou <strong>End Lab</strong>) : vos instances, leurs disques, l'Elastic IP de <code>k8s-control</code> et donc tout le cluster sont conservés. Ne relancez <strong>ni</strong> <code>terraform apply</code>, <strong>ni</strong> <code>create-cluster</code>, <strong>ni</strong> les scripts d'installation : trois gestes suffisent.</p>
-<p><strong>1. Rouvrir la session AWS</strong></p>
-<p>Sur AWS Academy, cliquez sur <strong>Start Lab</strong>, attendez le voyant vert, puis recopiez le nouveau bloc <strong>AWS Details → AWS CLI → Show</strong> dans le fichier <code>credentials</code> (étape 5). Ces identifiants ne servent qu'à la commande <code>aws</code> : <code>kubectl</code>, lui, s'authentifie avec le certificat contenu dans <code>kubeconfig.yaml</code>.</p>
-<p><strong>2. Démarrer les instances si elles sont arrêtées</strong></p>
-<p>Depuis le dossier <code>terraform/</code> :</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">..\</span><span class="n">scripts</span><span class="p">\</span><span class="nb">start-session</span><span class="p">.</span><span class="n">ps1</span>          <span class="c"># Windows (PowerShell)</span>
-</span></code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>bash<span class="w"> </span>../scripts/start-session.sh<span class="w">      </span><span class="c1"># Linux / macOS (Bash)</span>
-</span></code></pre></div>
-<p>Le script démarre uniquement les instances arrêtées. Si elles tournent déjà, il affiche « Aucune instance arrêtée trouvée » puis le tableau des 3 instances : c'est normal, passez à la suite.</p>
-<p><strong>3. Reconnecter <code>kubectl</code></strong></p>
-<p>Toujours depuis <code>terraform/</code> :</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nv">$env:KUBECONFIG</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-Path</span> <span class="p">.\</span><span class="n">kubeconfig</span><span class="p">.</span><span class="n">yaml</span><span class="p">).</span><span class="n">Path</span>      <span class="c"># Windows (PowerShell)</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">nodes</span>
-</span></code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span><span class="nv">$PWD</span>/kubeconfig.yaml<span class="w">                       </span><span class="c1"># Linux / macOS (Bash)</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
-</span></code></pre></div>
-<p>Résultat attendu : les 3 nœuds <code>Ready</code>, avec vos Deployments, Services et volumes des ateliers précédents toujours en place (<code>kubectl get all -A</code>). Juste après un démarrage, comptez 1 à 2 minutes avant que les nœuds repassent <code>Ready</code>.</p>
-<details class="tip">
-<summary><strong>Indice : <code>kubectl</code> ne répond pas après la reprise</strong></summary>
-<ul>
-<li><strong><code>localhost:8080</code> refusé</strong> : <code>KUBECONFIG</code> n'est pas défini dans ce terminal, ou pointe vers un fichier absent. Refaites l'étape 3 depuis <code>terraform/</code>.</li>
-<li><strong>Délai dépassé (<code>i/o timeout</code>)</strong> : les instances ne tournent pas encore, ou la session AWS n'est pas démarrée. Refaites les étapes 1 et 2.</li>
-<li><strong>Nœuds <code>NotReady</code></strong> pendant plus de 5 minutes : connectez-vous en SSH sur <code>k8s-control</code> (commande affichée par <code>start-session</code>) et lancez <code>kubectl get pods -n kube-system</code>.</li>
-<li><strong><code>kubeconfig.yaml</code> perdu ou erreur <code>x509</code></strong> : régénérez-le sans toucher au cluster avec <code>..\scripts\get-kubeconfig.ps1</code> (Windows) ou <code>bash ../scripts/get-kubeconfig.sh</code> (Linux / macOS).</li>
-</ul>
-</details>
-</details>
-<hr />
-<h2 id="exercice-3-installer-le-cluster-avec-kubeadm">Exercice 3 : Installer le cluster avec Kubeadm<a class="headerlink" href="#exercice-3-installer-le-cluster-avec-kubeadm" title="Permanent link">&para;</a></h2>
-<h3 id="etape-1-ouvrir-une-session-ssh-sur-chaque-nud">Étape 1 : Ouvrir une session SSH sur chaque nœud<a class="headerlink" href="#etape-1-ouvrir-une-session-ssh-sur-chaque-nud" title="Permanent link">&para;</a></h3>
-<p>Depuis le dossier <code>terraform/</code>, restreignez les droits de la clé (une seule fois), puis connectez-vous à <code>k8s-control</code> :</p>
-<p><strong>Votre poste — Windows (PowerShell)</strong></p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">icacls</span> <span class="p">.\</span><span class="n">labsuser</span><span class="p">.</span><span class="n">pem</span> <span class="p">/</span><span class="n">inheritance</span><span class="p">:</span><span class="nb">r</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="n">icacls</span> <span class="p">.\</span><span class="n">labsuser</span><span class="p">.</span><span class="n">pem</span> <span class="p">/</span><span class="n">grant</span><span class="p">:</span><span class="nb">r </span><span class="s2">"</span><span class="p">$(</span><span class="nv">$env:USERNAME</span><span class="p">)</span><span class="s2">:(R)"</span>
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">ssh</span> <span class="n">-i</span> <span class="p">.\</span><span class="n">labsuser</span><span class="p">.</span><span class="n">pem</span> <span class="n">ubuntu</span><span class="p">@&lt;</span><span class="n">IP_PUBLIQUE_CONTROL</span><span class="p">&gt;</span>
-</span></code></pre></div>
-<p><strong>Votre poste — Linux / macOS (Bash)</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>chmod<span class="w"> </span><span class="m">400</span><span class="w"> </span>labsuser.pem
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>ssh<span class="w"> </span>-i<span class="w"> </span>labsuser.pem<span class="w"> </span>ubuntu@&lt;IP_PUBLIQUE_CONTROL&gt;
-</span></code></pre></div>
-<p>Ouvrez <strong>deux autres terminaux</strong> (ou onglets) : un pour <code>k8s-worker-1</code>, un pour <code>k8s-worker-2</code>.</p>
-<div class="admonition warning">
-<p class="admonition-title"><strong>Dans chaque nouveau terminal, replacez-vous d'abord dans <code>labs/01-Installation-Cluster/terraform</code></strong></p>
-<p>Un nouveau terminal démarre dans votre dossier personnel, où <code>labsuser.pem</code> n'existe pas. Sans ce <code>cd</code>, <code>ssh</code> échoue avec <code>Identity file ... not accessible</code> puis <code>Permission denied (publickey)</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title"><strong>Commande relançable</strong></p>
+<p>Si <code>bootstrap</code> existe déjà, le script la redémarre au lieu d'en créer une seconde : c'est aussi la commande du matin.</p>
 </div>
-<p><strong>Votre poste — Windows (PowerShell)</strong> — terminal 2 (<code>k8s-worker-1</code>) :</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nb">cd </span><span class="p">&lt;</span><span class="n">CHEMIN</span><span class="p">&gt;\</span><span class="n">formation</span><span class="p">\</span><span class="n">labs</span><span class="p">\</span><span class="n">01-Installation-Cluster</span><span class="p">\</span><span class="n">terraform</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">ssh</span> <span class="n">-i</span> <span class="p">.\</span><span class="n">labsuser</span><span class="p">.</span><span class="n">pem</span> <span class="n">ubuntu</span><span class="p">@&lt;</span><span class="n">IP_PUBLIQUE_WORKER_1</span><span class="p">&gt;</span>
+<details class="tip">
+<summary><strong>Indice : le lanceur échoue</strong></summary>
+<ul>
+<li>« AWS refuse l'accès » ou <code>ExpiredToken</code> : le Learner Lab n'est pas démarré ou la session a expiré. Relancez <strong>Start Lab</strong>, puis rouvrez CloudShell.</li>
+<li>Profil <code>LabInstanceProfile</code> ou type d'instance refusé : vérifiez la région (<code>us-east-1</code> ou <code>us-west-2</code>) et essayez <code>t3.medium</code> : <code>| bash -s -- --type t3.medium</code>.</li>
+</ul>
+</details>
+<h3 id="etape-4-suivre-linstallation">Étape 4 : Suivre l'installation<a class="headerlink" href="#etape-4-suivre-linstallation" title="Permanent link">&para;</a></h3>
+<p>Le lanceur affiche déjà le journal. Si vous l'avez quitté (<code>Ctrl+C</code>) ou si CloudShell s'est fermé, reprenez le suivi :</p>
+<p><strong>CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bootstrap<span class="w"> </span>logs
 </span></code></pre></div>
-<p>Terminal 3 (<code>k8s-worker-2</code>) :</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nb">cd </span><span class="p">&lt;</span><span class="n">CHEMIN</span><span class="p">&gt;\</span><span class="n">formation</span><span class="p">\</span><span class="n">labs</span><span class="p">\</span><span class="n">01-Installation-Cluster</span><span class="p">\</span><span class="n">terraform</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n">ssh</span> <span class="n">-i</span> <span class="p">.\</span><span class="n">labsuser</span><span class="p">.</span><span class="n">pem</span> <span class="n">ubuntu</span><span class="p">@&lt;</span><span class="n">IP_PUBLIQUE_WORKER_2</span><span class="p">&gt;</span>
+<p>Comptez 3 minutes pour les outils, puis environ 10 minutes pour le cluster. Le suivi s'arrête seul sur :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>==&gt; Instance bootstrap prête. Journal complet : /var/log/bootstrap-ec2.log
 </span></code></pre></div>
-<p><strong>Votre poste — Linux / macOS (Bash)</strong> — terminal 2 (<code>k8s-worker-1</code>) :</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nb">cd</span><span class="w"> </span>&lt;CHEMIN&gt;/formation/labs/01-Installation-Cluster/terraform
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>ssh<span class="w"> </span>-i<span class="w"> </span>labsuser.pem<span class="w"> </span>ubuntu@&lt;IP_PUBLIQUE_WORKER_1&gt;
+<details class="tip">
+<summary><strong>Indice : la commande <code>bootstrap</code> ne répond pas ou est introuvable</strong></summary>
+<ul>
+<li><code>bootstrap: command not found</code> : relancez la commande de l'étape 3, qui la réinstalle dans CloudShell.</li>
+<li>« Attente de SSH » qui dure : attendez 1 à 2 minutes après le lancement (premier démarrage).</li>
+<li>« aucune instance bootstrap en marche » : l'instance est arrêtée ; relancez la commande de l'étape 3.</li>
+</ul>
+</details>
+<h3 id="etape-5-verifier-les-outils-et-le-cluster">Étape 5 : Vérifier les outils et le cluster<a class="headerlink" href="#etape-5-verifier-les-outils-et-le-cluster" title="Permanent link">&para;</a></h3>
+<p><strong>CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>bootstrap<span class="w"> </span><span class="s2">"docker --version; minikube version --short; kubectl version --client; terraform version; helm version --short"</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>bootstrap<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>bootstrap<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>kube-system
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>bootstrap<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>ingress-nginx
 </span></code></pre></div>
-<p>Terminal 3 (<code>k8s-worker-2</code>) :</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">cd</span><span class="w"> </span>&lt;CHEMIN&gt;/formation/labs/01-Installation-Cluster/terraform
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>ssh<span class="w"> </span>-i<span class="w"> </span>labsuser.pem<span class="w"> </span>ubuntu@&lt;IP_PUBLIQUE_WORKER_2&gt;
+<p>Résultat attendu : les 3 nœuds sont <code>Ready</code>, les pods <code>calico-node</code>, <code>coredns</code> et le contrôleur Ingress NGINX sont <code>Running</code>.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>NAME           STATUS   ROLES           AGE   VERSION
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>k8s-control    Ready    control-plane   6m    v1.30.x
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>k8s-worker-1   Ready    &lt;none&gt;          4m    v1.30.x
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>k8s-worker-2   Ready    &lt;none&gt;          4m    v1.30.x
 </span></code></pre></div>
-<p><code>&lt;CHEMIN&gt;</code> est le dossier où vous avez cloné le dépôt à l'étape 0. Les IP sont données par <code>terraform output</code> :</p>
+<details class="example">
+<summary><strong>Ce que <code>create-cluster.sh</code> a fait à votre place</strong></summary>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Nœud</th>
-<th style="text-align: left;">IP (<code>terraform output</code>)</th>
-<th style="text-align: left;">Prompt attendu</th>
+<th style="text-align: left;">Étape</th>
+<th style="text-align: left;">Commande clé</th>
+<th style="text-align: left;">Où</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td style="text-align: left;">3 instances EC2 (<code>k8s-control</code>, <code>k8s-worker-1</code>, <code>k8s-worker-2</code>)</td>
+<td style="text-align: left;"><code>terraform apply</code></td>
+<td style="text-align: left;"><code>bootstrap</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>containerd</code>, <code>kubeadm</code>, <code>kubelet</code>, <code>kubectl</code></td>
+<td style="text-align: left;"><code>bootstrap.sh</code> (User Data des nœuds)</td>
+<td style="text-align: left;">Les 3 nœuds</td>
+</tr>
+<tr>
+<td style="text-align: left;">Initialisation du Control Plane</td>
+<td style="text-align: left;"><code>sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-cert-extra-sans=&lt;IP_PUBLIQUE_CONTROL&gt;</code></td>
 <td style="text-align: left;"><code>k8s-control</code></td>
-<td style="text-align: left;"><code>control_plane_public_ip</code></td>
-<td style="text-align: left;"><code>ubuntu@k8s-control:~$</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>k8s-worker-1</code></td>
-<td style="text-align: left;"><code>worker_1_public_ip</code></td>
-<td style="text-align: left;"><code>ubuntu@k8s-worker-1:~$</code></td>
+<td style="text-align: left;">Plugin réseau (CNI)</td>
+<td style="text-align: left;"><code>kubectl create -f …/calico.yaml</code></td>
+<td style="text-align: left;"><code>k8s-control</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>k8s-worker-2</code></td>
-<td style="text-align: left;"><code>worker_2_public_ip</code></td>
-<td style="text-align: left;"><code>ubuntu@k8s-worker-2:~$</code></td>
+<td style="text-align: left;">Raccordement des Workers</td>
+<td style="text-align: left;"><code>sudo kubeadm join &lt;IP_PRIVEE_CONTROL&gt;:6443 --token … --discovery-token-ca-cert-hash sha256:…</code> (généré par <code>kubeadm token create --print-join-command</code>)</td>
+<td style="text-align: left;">Les 2 workers</td>
+</tr>
+<tr>
+<td style="text-align: left;">Composants de la formation</td>
+<td style="text-align: left;"><code>setup-addons.sh</code> (<code>local-path</code>, Ingress NGINX sur le NodePort <code>30080</code>, Helm, alias <code>k</code>)</td>
+<td style="text-align: left;"><code>k8s-control</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Kubeconfig</td>
+<td style="text-align: left;">Copie de <code>/etc/kubernetes/admin.conf</code> dans <code>~/.kube/config</code></td>
+<td style="text-align: left;"><code>bootstrap</code></td>
 </tr>
 </tbody>
 </table>
-<p>Le prompt affiche <code>ubuntu@ip-172-31-…</code> ? L'installation n'est pas terminée : reconnectez-vous dans une minute.</p>
-<h3 id="etape-2-verifier-que-les-nuds-sont-prets">Étape 2 : Vérifier que les nœuds sont prêts<a class="headerlink" href="#etape-2-verifier-que-les-nuds-sont-prets" title="Permanent link">&para;</a></h3>
-<p><strong>Les trois nœuds — SSH</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>cloud-init<span class="w"> </span>status<span class="w"> </span>--wait
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>kubeadm<span class="w"> </span>version<span class="w"> </span>-o<span class="w"> </span>short
-</span></code></pre></div>
-<p>Résultat attendu : <code>status: done</code> et <code>v1.30.x</code> sur chaque nœud.</p>
-<h3 id="etape-3-initialiser-le-control-plane">Étape 3 : Initialiser le Control Plane<a class="headerlink" href="#etape-3-initialiser-le-control-plane" title="Permanent link">&para;</a></h3>
-<p>Remplacez <code>&lt;IP_PUBLIQUE_CONTROL&gt;</code> par la valeur <code>control_plane_public_ip</code> de <code>terraform output</code> :</p>
-<p><strong>k8s-control — SSH</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>sudo<span class="w"> </span>kubeadm<span class="w"> </span>init<span class="w"> </span>--pod-network-cidr<span class="o">=</span><span class="m">192</span>.168.0.0/16<span class="w"> </span>--apiserver-cert-extra-sans<span class="o">=</span>&lt;IP_PUBLIQUE_CONTROL&gt;
-</span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Option</th>
-<th style="text-align: left;">Rôle</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>--pod-network-cidr</code></td>
-<td style="text-align: left;">Plage d'adresses des Pods (Calico)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>--apiserver-cert-extra-sans</code></td>
-<td style="text-align: left;">Ajoute l'IP publique au certificat de l'API Server, pour que <code>kubectl</code> la joigne depuis votre poste (étape 1 de l'exercice 4)</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition warning">
-<p class="admonition-title"><strong>Ne copiez pas la commande <code>kubeadm join …</code> affichée par <code>kubeadm init</code></strong></p>
-<p>Elle est coupée sur <strong>deux lignes</strong> (avec un <code>\</code> et une tabulation). Copiée-collée depuis le terminal, elle arrive cassée et provoque des erreurs du type <code>accepts at most 1 arg(s), received 2</code> ou <code>--discovery-token-ca-cert-hash: command not found</code>. À l'étape 4, vous générerez une version <strong>sur une seule ligne</strong>.</p>
-</div>
-<h3 id="etape-4-raccorder-les-workers">Étape 4 : Raccorder les Workers<a class="headerlink" href="#etape-4-raccorder-les-workers" title="Permanent link">&para;</a></h3>
-<p><strong>1. Générer la commande <code>join</code> sur une seule ligne</strong></p>
-<p><strong>k8s-control — SSH</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>sudo<span class="w"> </span>kubeadm<span class="w"> </span>token<span class="w"> </span>create<span class="w"> </span>--print-join-command
-</span></code></pre></div>
-<p>Résultat attendu : <strong>une seule ligne</strong> commençant par <code>kubeadm join 172.31.…:6443 --token …</code>. Copiez-la entièrement.</p>
-<p><strong>2. Exécuter la commande sur chaque worker</strong></p>
-<p>Dans le terminal de <code>k8s-worker-1</code>, puis dans celui de <code>k8s-worker-2</code> (connectés depuis <code>labs/01-Installation-Cluster/terraform</code>, étape 1), tapez <code>sudo</code> puis collez la ligne copiée :</p>
-<p><strong>k8s-worker-1 et k8s-worker-2 — SSH</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>sudo<span class="w"> </span>kubeadm<span class="w"> </span>join<span class="w"> </span>&lt;IP_PRIVEE_CONTROL&gt;:6443<span class="w"> </span>--token<span class="w"> </span>&lt;token&gt;<span class="w"> </span>--discovery-token-ca-cert-hash<span class="w"> </span>sha256:&lt;hash&gt;
-</span></code></pre></div>
-<p>Résultat attendu : <code>This node has joined the cluster</code>.</p>
+<p>Le script est relançable : chaque étape déjà faite est sautée.</p>
+</details>
 <details class="tip">
-<summary><strong>Indice : le <code>join</code> échoue au collage</strong></summary>
+<summary><strong>Indice : le journal affiche « La création du cluster a échoué »</strong></summary>
 <ul>
-<li><code>accepts at most 1 arg(s)</code> ou <code>command not found</code> : la commande a été collée sur plusieurs lignes. Régénérez-la (point 1) et collez-la sur une seule ligne.</li>
-<li><code>Permission denied</code> / <code>must be run as root</code> : vous avez oublié <code>sudo</code>.</li>
-<li><code>[ERROR FileAvailable--etc-kubernetes-kubelet.conf]</code> ou <code>Port 10250 is in use</code> : un <code>join</code> précédent a échoué à mi-chemin. Nettoyez le worker puis relancez le <code>join</code> :</li>
-</ul>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>sudo<span class="w"> </span>kubeadm<span class="w"> </span>reset<span class="w"> </span>-f
+<li>Relancez la création : <code>bootstrap cluster-create</code>. Elle reprend là où elle s'est arrêtée.</li>
+<li>Aucun rôle IAM sur l'instance : console <strong>EC2</strong> → <code>bootstrap</code> → <strong>Actions</strong> → <strong>Sécurité</strong> → <strong>Modifier le rôle IAM</strong> → <code>LabInstanceProfile</code> → <strong>Mettre à jour</strong>, attendez 30 secondes, puis <code>bootstrap cluster-create</code>.</li>
+<li>
+<p><code>InvalidGroup.Duplicate: The security group 'k8s-formation-sg' already exists</code> : un cluster a déjà été créé ailleurs (depuis votre PC, ou par une ancienne instance <code>bootstrap</code>), et son état Terraform n'est pas sur <code>bootstrap</code>. Supprimez ses restes, puis relancez <code>bootstrap cluster-create</code> :</p>
+<p><strong>CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">IDS</span><span class="o">=</span><span class="k">$(</span>aws<span class="w"> </span>ec2<span class="w"> </span>describe-instances<span class="w"> </span>--filters<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>tag:Project,Values<span class="o">=</span>Kubernetes-Administration<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>instance-state-name,Values<span class="o">=</span>pending,running,stopping,stopped<span class="w"> </span>--query<span class="w"> </span><span class="s2">"Reservations[].Instances[].InstanceId"</span><span class="w"> </span>--output<span class="w"> </span>text<span class="k">)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$IDS</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>aws<span class="w"> </span>ec2<span class="w"> </span>terminate-instances<span class="w"> </span>--instance-ids<span class="w"> </span><span class="nv">$IDS</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>aws<span class="w"> </span>ec2<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>instance-terminated<span class="w"> </span>--instance-ids<span class="w"> </span><span class="nv">$IDS</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">for</span><span class="w"> </span>A<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>aws<span class="w"> </span>ec2<span class="w"> </span>describe-addresses<span class="w"> </span>--filters<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>tag:Project,Values<span class="o">=</span>Kubernetes-Administration<span class="w"> </span>--query<span class="w"> </span><span class="s2">"Addresses[].AllocationId"</span><span class="w"> </span>--output<span class="w"> </span>text<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>aws<span class="w"> </span>ec2<span class="w"> </span>release-address<span class="w"> </span>--allocation-id<span class="w"> </span><span class="s2">"</span><span class="nv">$A</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>aws<span class="w"> </span>ec2<span class="w"> </span>delete-security-group<span class="w"> </span>--group-name<span class="w"> </span>k8s-formation-sg
 </span></code></pre></div>
-<ul>
-<li>Le token expire au bout de 24 h : relancez simplement le point 1.</li>
+</li>
 </ul>
 </details>
-<h3 id="etape-5-donner-a-kubectl-lacces-au-cluster">Étape 5 : Donner à <code>kubectl</code> l'accès au cluster<a class="headerlink" href="#etape-5-donner-a-kubectl-lacces-au-cluster" title="Permanent link">&para;</a></h3>
-<p><code>kubeadm init</code> a créé le fichier de connexion administrateur <code>/etc/kubernetes/admin.conf</code> (<strong>kubeconfig</strong>). Copiez-le là où <code>kubectl</code> le cherche :</p>
-<p><strong>k8s-control — SSH</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$HOME</span>/.kube
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-i<span class="w"> </span>/etc/kubernetes/admin.conf<span class="w"> </span><span class="nv">$HOME</span>/.kube/config
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>sudo<span class="w"> </span>chown<span class="w"> </span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span>:<span class="k">$(</span>id<span class="w"> </span>-g<span class="k">)</span><span class="w"> </span><span class="nv">$HOME</span>/.kube/config
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+<h3 id="etape-6-recuperer-le-kubeconfig-du-cluster">Étape 6 : Récupérer le kubeconfig du cluster<a class="headerlink" href="#etape-6-recuperer-le-kubeconfig-du-cluster" title="Permanent link">&para;</a></h3>
+<p>Le <strong>kubeconfig</strong> est le fichier qui donne à <code>kubectl</code> l'adresse de l'API Server et votre certificat d'administrateur. Le script l'a préparé sur <code>bootstrap</code>, avec l'IP publique de <code>k8s-control</code> (fixe : Elastic IP).</p>
+<h4 id="61-lextraire-dans-cloudshell">6.1 L'extraire dans CloudShell<a class="headerlink" href="#61-lextraire-dans-cloudshell" title="Permanent link">&para;</a></h4>
+<p><strong>CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>bootstrap<span class="w"> </span>cat<span class="w"> </span>formation/labs/01-Installation-Cluster/terraform/kubeconfig.yaml<span class="w"> </span>&gt;<span class="w"> </span>kubeconfig.yaml
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>head<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>kubeconfig.yaml
 </span></code></pre></div>
-<p>Résultat attendu : les 3 nœuds (<code>k8s-control</code>, <code>k8s-worker-1</code>, <code>k8s-worker-2</code>) apparaissent en <code>NotReady</code>, car aucun plugin réseau (CNI) n'est encore installé.</p>
-<h3 id="etape-6-installer-le-plugin-reseau-calico-cni">Étape 6 : Installer le plugin réseau Calico (CNI)<a class="headerlink" href="#etape-6-installer-le-plugin-reseau-calico-cni" title="Permanent link">&para;</a></h3>
-<p><strong>k8s-control — SSH</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/calico.yaml
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-w
-</span></code></pre></div>
-<p>Résultat attendu : après 30 secondes à 1 minute, les 3 nœuds passent <code>Ready</code>. Quittez avec <code>Ctrl + C</code>.</p>
-<h3 id="etape-7-valider-le-cluster">Étape 7 : Valider le cluster<a class="headerlink" href="#etape-7-valider-le-cluster" title="Permanent link">&para;</a></h3>
-<p><strong>k8s-control — SSH</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>kube-system
-</span></code></pre></div>
-<p>Résultat attendu : les 3 nœuds sont <code>Ready</code> (en 1 minute environ), et les pods <code>calico-node</code> et <code>coredns</code> sont <code>Running</code>.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>NAME           STATUS   ROLES           AGE   VERSION
-</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>k8s-control    Ready    control-plane   3m    v1.30.x
-</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>k8s-worker-1   Ready    &lt;none&gt;          1m    v1.30.x
-</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>k8s-worker-2   Ready    &lt;none&gt;          1m    v1.30.x
-</span></code></pre></div>
-<details class="tip">
-<summary><strong>Indice : un worker reste <code>NotReady</code></strong></summary>
-<ul>
-<li>Sur le worker, <code>cloud-init status</code> doit afficher <code>done</code> ; sinon, relancez le <code>join</code> une fois l'installation terminée.</li>
-<li>Le pod <code>calico-node</code> du worker doit être <code>Running</code> : <code>kubectl get pods -n kube-system -o wide | grep calico-node</code>.</li>
-</ul>
-</details>
-<h3 id="etape-8-installer-les-composants-additionnels-de-la-formation">Étape 8 : Installer les composants additionnels de la formation<a class="headerlink" href="#etape-8-installer-les-composants-additionnels-de-la-formation" title="Permanent link">&para;</a></h3>
-<p>Le script installe l'outil de stockage <code>local-path</code>, Ingress NGINX (NodePort <code>30080</code>), Helm et l'alias <code>k</code> :</p>
-<p><strong>k8s-control — SSH</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>bash<span class="w"> </span>~/labs/01-Installation-Cluster/scripts/setup-addons.sh
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="nb">source</span><span class="w"> </span>~/.bashrc
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>kubectl<span class="w"> </span>get<span class="w"> </span>storageclass
-</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>ingress-nginx
-</span></code></pre></div>
-<p>Résultat attendu : <code>local-path (default)</code> et le contrôleur Ingress <code>Running</code>.</p>
-<details class="tip">
-<summary><strong>Indice : le dossier <code>~/labs</code> n'existe pas</strong></summary>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/Rym28/kubernetes-training.git<span class="w"> </span>~/formation
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>ln<span class="w"> </span>-sfn<span class="w"> </span>~/formation/labs<span class="w"> </span>~/labs
-</span></code></pre></div>
-</details>
-<hr />
-<h2 id="exercice-4-administrer-le-cluster-depuis-votre-poste">Exercice 4 : Administrer le cluster depuis votre poste<a class="headerlink" href="#exercice-4-administrer-le-cluster-depuis-votre-poste" title="Permanent link">&para;</a></h2>
-<h3 id="etape-1-recuperer-le-kubeconfig-sur-votre-poste">Étape 1 : Récupérer le kubeconfig sur votre poste<a class="headerlink" href="#etape-1-recuperer-le-kubeconfig-sur-votre-poste" title="Permanent link">&para;</a></h3>
-<p>Le script <code>get-kubeconfig</code> copie le kubeconfig de <code>k8s-control</code> dans <code>terraform/kubeconfig.yaml</code>, y remplace l'IP privée de l'API Server par l'IP publique, puis teste la connexion. Depuis le dossier <code>terraform/</code> :</p>
-<p><strong>Votre poste — Windows (PowerShell)</strong></p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="p">..\</span><span class="n">scripts</span><span class="p">\</span><span class="nb">get-kubeconfig</span><span class="p">.</span><span class="n">ps1</span>
-</span></code></pre></div>
-<p><strong>Votre poste — Linux / macOS (Bash)</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>bash<span class="w"> </span>../scripts/get-kubeconfig.sh
-</span></code></pre></div>
-<p>Résultat attendu : le script affiche les 3 nœuds <code>Ready</code>.</p>
+<p>Résultat attendu : le fichier commence par <code>apiVersion: v1</code> et contient <code>server: https://&lt;IP publique&gt;:6443</code>.</p>
+<h4 id="62-le-telecharger-sur-votre-poste">6.2 Le télécharger sur votre poste<a class="headerlink" href="#62-le-telecharger-sur-votre-poste" title="Permanent link">&para;</a></h4>
+<p>Dans CloudShell : <strong>Actions</strong> (en haut à droite) → <strong>Télécharger le fichier</strong> → chemin <code>kubeconfig.yaml</code> → <strong>Télécharger</strong>. Le navigateur l'enregistre dans votre dossier <strong>Téléchargements</strong>.</p>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Ce fichier donne tous les droits sur votre cluster</strong></p>
 <p>Ne committez et ne partagez jamais <code>kubeconfig.yaml</code>.</p>
 </div>
-<details class="tip">
-<summary><strong>Indice : le script échoue</strong></summary>
-<ul>
-<li>
-<p><strong><code>x509: certificate is valid for …, not &lt;IP_PUBLIQUE&gt;</code></strong> : le cluster a été initialisé sans <code>--apiserver-cert-extra-sans</code>. Sur <code>k8s-control</code>, régénérez le certificat de l'API Server, puis relancez le script :</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>sudo<span class="w"> </span>mv<span class="w"> </span>/etc/kubernetes/pki/apiserver.<span class="o">{</span>crt,key<span class="o">}</span><span class="w"> </span>~/
-</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>sudo<span class="w"> </span>kubeadm<span class="w"> </span>init<span class="w"> </span>phase<span class="w"> </span>certs<span class="w"> </span>apiserver<span class="w"> </span>--apiserver-cert-extra-sans<span class="o">=</span>&lt;IP_PUBLIQUE_CONTROL&gt;
-</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>sudo<span class="w"> </span>crictl<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span><span class="k">$(</span>sudo<span class="w"> </span>crictl<span class="w"> </span>ps<span class="w"> </span>-q<span class="w"> </span>--name<span class="w"> </span>kube-apiserver<span class="k">)</span>
+<h3 id="etape-7-piloter-le-cluster-depuis-votre-poste">Étape 7 : Piloter le cluster depuis votre poste<a class="headerlink" href="#etape-7-piloter-le-cluster-depuis-votre-poste" title="Permanent link">&para;</a></h3>
+<h4 id="71-verifier-kubectl">7.1 Vérifier <code>kubectl</code><a class="headerlink" href="#71-verifier-kubectl" title="Permanent link">&para;</a></h4>
+<p><strong>Votre poste</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>kubectl<span class="w"> </span>version<span class="w"> </span>--client
 </span></code></pre></div>
-</li>
-<li>
-<p><strong><code>Permission denied (publickey)</code> ou délai dépassé</strong> : vérifiez l'IP (<code>terraform output control_plane_public_ip</code>) et les droits de la clé (étape 1 de l'exercice 3).</p>
-</li>
-<li><strong>Windows : « l'exécution de scripts est désactivée »</strong> : lancez d'abord <code>Set-ExecutionPolicy -Scope Process Bypass</code>.</li>
-<li><strong>Windows : « … n'est pas signé numériquement »</strong> (dépôt récupéré en <code>.zip</code>) : Windows marque les scripts comme téléchargés d'Internet. Débloquez-les une fois avec <code>Get-ChildItem -Recurse -Filter *.ps1 | Unblock-File</code>, ou utilisez <code>Set-ExecutionPolicy -Scope Process Bypass</code>.</li>
-</ul>
-</details>
-<h3 id="etape-2-utiliser-ce-kubeconfig-dans-votre-terminal">Étape 2 : Utiliser ce kubeconfig dans votre terminal<a class="headerlink" href="#etape-2-utiliser-ce-kubeconfig-dans-votre-terminal" title="Permanent link">&para;</a></h3>
-<p>Le chemin dépend du dossier courant. Placez-vous d'abord dans <code>labs/01-Installation-Cluster/terraform/</code> :</p>
+<p>Commande non reconnue ? Installez-la (<code>winget install Kubernetes.kubectl</code>, <code>brew install kubectl</code>, ou <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/">procédure Linux</a>), puis rouvrez votre terminal.</p>
+<h4 id="72-recuperer-les-enonces-et-ranger-le-kubeconfig">7.2 Récupérer les énoncés et ranger le kubeconfig<a class="headerlink" href="#72-recuperer-les-enonces-et-ranger-le-kubeconfig" title="Permanent link">&para;</a></h4>
+<p>Les ateliers suivants appliquent des fichiers du dépôt depuis votre poste. Clonez-le, puis rangez-y le kubeconfig (dossier ignoré par Git) :</p>
 <p><strong>Votre poste — Windows (PowerShell)</strong></p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="nb">cd </span><span class="p">&lt;</span><span class="n">racine-du-depot</span><span class="p">&gt;\</span><span class="n">labs</span><span class="p">\</span><span class="n">01-Installation-Cluster</span><span class="p">\</span><span class="n">terraform</span>
-</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="nv">$env:KUBECONFIG</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-Path</span> <span class="p">.\</span><span class="n">kubeconfig</span><span class="p">.</span><span class="n">yaml</span><span class="p">).</span><span class="n">Path</span>
-</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">nodes</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Rym28</span><span class="p">/</span><span class="n">Formation-Kubernetes</span><span class="p">--</span><span class="n">-Doussou</span><span class="p">.</span><span class="n">git</span> <span class="n">formation</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">cd </span><span class="n">formation</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nb">Move-Item</span> <span class="s2">"$HOME\Downloads\kubeconfig.yaml"</span> <span class="p">.\</span><span class="n">labs</span><span class="p">\</span><span class="n">01-Installation-Cluster</span><span class="p">\</span><span class="n">terraform</span><span class="p">\</span><span class="n">kubeconfig</span><span class="p">.</span><span class="n">yaml</span> <span class="n">-Force</span>
 </span></code></pre></div>
-<p><code>Resolve-Path</code> stocke le chemin absolu et s'arrête en erreur si <code>kubeconfig.yaml</code> n'est pas dans le dossier courant.</p>
 <p><strong>Votre poste — Linux / macOS (Bash)</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="nb">cd</span><span class="w"> </span>&lt;racine-du-depot&gt;/labs/01-Installation-Cluster/terraform
-</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span><span class="nv">$PWD</span>/kubeconfig.yaml
-</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Rym28/Formation-Kubernetes---Doussou.git<span class="w"> </span>formation
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nb">cd</span><span class="w"> </span>formation
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>mv<span class="w"> </span>~/Downloads/kubeconfig.yaml<span class="w"> </span>labs/01-Installation-Cluster/terraform/kubeconfig.yaml
 </span></code></pre></div>
+<h4 id="73-pointer-kubectl-sur-le-cluster">7.3 Pointer <code>kubectl</code> sur le cluster<a class="headerlink" href="#73-pointer-kubectl-sur-le-cluster" title="Permanent link">&para;</a></h4>
+<p>Depuis la racine du dépôt (<code>formation</code>) :</p>
+<p><strong>Votre poste — Windows (PowerShell)</strong></p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nv">$env:KUBECONFIG</span> <span class="p">=</span> <span class="s2">"$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">nodes</span>
+</span></code></pre></div>
+<p><strong>Votre poste — Linux / macOS (Bash)</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span><span class="nv">$PWD</span>/labs/01-Installation-Cluster/terraform/kubeconfig.yaml
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+</span></code></pre></div>
+<p>Résultat attendu : les 3 nœuds <code>Ready</code>, cette fois depuis votre poste.</p>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Une variable par terminal</strong></p>
-<p>Redéfinissez <code>KUBECONFIG</code> dans chaque nouveau terminal, aux ateliers suivants également.</p>
+<p>Redéfinissez <code>KUBECONFIG</code> dans chaque nouveau terminal, depuis la racine du dépôt, aux ateliers suivants également.</p>
 </div>
 <details class="tip">
-<summary><strong>Indice : <code>kubectl</code> tente de joindre <code>localhost:8080</code></strong></summary>
-<p>Le message <code>dial tcp [::1]:8080: ... actively refused it</code> (ou <code>connection refused</code>) ne vient pas du cluster : <code>kubectl</code> n'a trouvé aucun kubeconfig utilisable et se rabat sur <code>localhost:8080</code>. <code>KUBECONFIG</code> pointe vers un fichier inexistant, en général parce que la commande a été lancée depuis un autre dossier que celui prévu (<code>$PWD</code> vaut le dossier courant).</p>
-<p>Vérifiez, puis redéfinissez la variable depuis le bon dossier :</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="nv">$env:KUBECONFIG</span>                  <span class="c"># chemin utilisé</span>
-</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="nb">Test-Path</span> <span class="nv">$env:KUBECONFIG</span>        <span class="c"># doit afficher True</span>
-</span></code></pre></div>
+<summary><strong>Indice : <code>kubectl</code> ne joint pas le cluster</strong></summary>
+<ul>
+<li><strong><code>localhost:8080</code> refusé</strong> : <code>KUBECONFIG</code> pointe vers un fichier absent, en général parce que la commande a été lancée depuis un autre dossier que la racine du dépôt. Vérifiez avec <code>Test-Path $env:KUBECONFIG</code> (PowerShell) ou <code>ls $KUBECONFIG</code> (Bash).</li>
+<li><strong>Délai dépassé (<code>i/o timeout</code>)</strong> : les nœuds sont arrêtés (section « Reprendre le travail » en fin d'atelier), ou le réseau de votre entreprise filtre le port <code>6443</code>. Dans ce dernier cas, pilotez le cluster depuis CloudShell : <code>bootstrap</code> ouvre un terminal où <code>kubectl</code> est déjà configuré et le dépôt cloné dans <code>~/formation</code>.</li>
+<li><strong>Erreur <code>x509</code></strong> : le cluster a été recréé ; refaites l'étape 6 et la fin de l'étape 7.2 (rangement du fichier).</li>
+</ul>
 </details>
-<h3 id="etape-3-choisir-votre-modalite-de-travail-ateliers-03-a-07">Étape 3 : Choisir votre modalité de travail (Ateliers 03 à 07)<a class="headerlink" href="#etape-3-choisir-votre-modalite-de-travail-ateliers-03-a-07" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title"><strong>Ouvrir une application dans votre navigateur</strong></p>
+<p>Les NodePorts du cluster Kubeadm (<code>30080</code>, <code>30088</code>…) sont ouverts sur Internet : utilisez <code>http://&lt;IP publique d'un nœud&gt;:30088</code>. Un <code>kubectl port-forward</code> lancé sur votre poste s'ouvre, lui, sur <code>http://localhost:&lt;port&gt;</code>.</p>
+</div>
+<h3 id="etape-8-maitriser-le-budget">Étape 8 : Maîtriser le budget<a class="headerlink" href="#etape-8-maitriser-le-budget" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;"></th>
-<th style="text-align: left;"><strong>Option A : poste local (recommandée)</strong></th>
-<th style="text-align: left;"><strong>Option B : SSH sur <code>k8s-control</code></strong></th>
+<th style="text-align: left;">Moment</th>
+<th style="text-align: left;">Commande <strong>CloudShell</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Quand ?</td>
-<td style="text-align: left;"><code>kubectl</code> installé et port 6443 accessible</td>
-<td style="text-align: left;">Poste d'entreprise verrouillé</td>
+<td style="text-align: left;"><strong>Le soir</strong></td>
+<td style="text-align: left;"><code>bootstrap cluster-stop --all</code> (arrête les 3 nœuds, puis <code>bootstrap</code> une minute plus tard)</td>
 </tr>
 <tr>
-<td style="text-align: left;">Comment ?</td>
-<td style="text-align: left;"><code>kubectl</code> lancé depuis votre poste, avec <code>KUBECONFIG</code></td>
-<td style="text-align: left;">Commandes lancées dans la session SSH, manifests dans <code>~/labs/</code></td>
+<td style="text-align: left;"><strong>Le matin</strong></td>
+<td style="text-align: left;">Section « Reprendre le travail » à la fin de l'atelier</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fin de formation</strong></td>
+<td style="text-align: left;">1. <code>bootstrap cluster-destroy -y</code> (supprime les 3 nœuds) ; 2. la commande ci-dessous (supprime <code>bootstrap</code> et <code>bootstrap-sg</code>)</td>
 </tr>
 </tbody>
 </table>
+<p><strong>CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--destroy
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title"><strong>Ne supprimez pas <code>bootstrap</code> avant le cluster</strong></p>
+<p>L'état Terraform du cluster (<code>terraform.tfstate</code>) et la clé SSH des nœuds sont sur le disque de <code>bootstrap</code>. L'arrêter les conserve ; la <strong>résilier</strong> les supprime, et les 3 nœuds ne peuvent plus être détruits que par les commandes de l'indice <code>InvalidGroup.Duplicate</code> (étape 5).</p>
+</div>
 <hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>minikube status</code> indique un cluster en fonctionnement <em>(sauf poste verrouillé)</em>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>terraform output</code> affiche les IP des 3 instances.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>kubectl get nodes</code> affiche <code>k8s-control</code>, <code>k8s-worker-1</code> et <code>k8s-worker-2</code> à l'état <code>Ready</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>kubectl get pods -n kube-system</code> : <code>calico-node</code> et <code>coredns</code> sont <code>Running</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>kubectl get storageclass</code> affiche <code>local-path (default)</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>kubectl get pods -n ingress-nginx</code> : le contrôleur est <code>Running</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>kubectl get nodes</code> fonctionne depuis votre poste (Option A) ou depuis <code>k8s-control</code> (Option B).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>bootstrap aws sts get-caller-identity --query Arn --output text</code> (CloudShell) contient <code>LabRole</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Depuis votre poste, <code>kubectl get nodes</code> affiche <code>k8s-control</code>, <code>k8s-worker-1</code> et <code>k8s-worker-2</code> à l'état <code>Ready</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Depuis votre poste, <code>kubectl get pods -n kube-system</code> : <code>calico-node</code> et <code>coredns</code> sont <code>Running</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Depuis votre poste, <code>kubectl get pods -n ingress-nginx</code> : le contrôleur est <code>Running</code>.</li>
 </ul>
+<hr />
+<h2 id="reprendre-le-travail-chaque-matin-ou-apres-expiration-de-la-session-aws-academy">Reprendre le travail : chaque matin ou après expiration de la session AWS Academy<a class="headerlink" href="#reprendre-le-travail-chaque-matin-ou-apres-expiration-de-la-session-aws-academy" title="Permanent link">&para;</a></h2>
+<p>La session du Learner Lab dure 4 heures. Quand elle expire, ou le matin après <code>bootstrap cluster-stop --all</code>, vos instances, leurs disques et tout le cluster sont conservés. Ne recréez rien : les commandes ci-dessous ne font que redémarrer ce qui est arrêté.</p>
+<h3 id="etape-1-redemarrer-le-learner-lab">Étape 1 : Redémarrer le Learner Lab<a class="headerlink" href="#etape-1-redemarrer-le-learner-lab" title="Permanent link">&para;</a></h3>
+<p>Sur <strong>AWS Academy</strong> : <strong>Modules</strong> → <strong>Launch AWS Academy Learner Lab</strong> → <strong>Start Lab</strong>. Attendez le voyant <strong>vert</strong>, puis cliquez sur <strong>AWS</strong> pour ouvrir la console.</p>
+<h3 id="etape-2-rouvrir-cloudshell">Étape 2 : Rouvrir CloudShell<a class="headerlink" href="#etape-2-rouvrir-cloudshell" title="Permanent link">&para;</a></h3>
+<p>Cliquez sur l'icône <strong>CloudShell</strong> (<code>&gt;_</code>). Un ancien onglet CloudShell resté ouvert porte des identifiants expirés : fermez-le et ouvrez-en un nouveau.</p>
+<h3 id="etape-3-redemarrer-bootstrap">Étape 3 : Redémarrer <code>bootstrap</code><a class="headerlink" href="#etape-3-redemarrer-bootstrap" title="Permanent link">&para;</a></h3>
+<p><strong>CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
+</span></code></pre></div>
+<p>Résultat attendu : <code>bootstrap existe déjà (…) : redémarrage</code>, puis <code>bootstrap en marche</code>.</p>
+<h3 id="etape-4-redemarrer-les-nuds-du-cluster">Étape 4 : Redémarrer les nœuds du cluster<a class="headerlink" href="#etape-4-redemarrer-les-nuds-du-cluster" title="Permanent link">&para;</a></h3>
+<p><strong>CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>bootstrap<span class="w"> </span>cluster-create
+</span></code></pre></div>
+<p>Le script redémarre les 3 nœuds arrêtés et saute les étapes déjà faites : comptez 2 à 3 minutes. Résultat attendu : <code>Cluster prêt</code>.</p>
+<h3 id="etape-5-reprendre-la-main-depuis-votre-poste">Étape 5 : Reprendre la main depuis votre poste<a class="headerlink" href="#etape-5-reprendre-la-main-depuis-votre-poste" title="Permanent link">&para;</a></h3>
+<p>Le kubeconfig de la veille reste valable : <code>k8s-control</code> garde son IP publique (Elastic IP). Depuis la racine du dépôt (<code>formation</code>) :</p>
+<p><strong>Votre poste — Windows (PowerShell)</strong></p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nv">$env:KUBECONFIG</span> <span class="p">=</span> <span class="s2">"$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">nodes</span>
+</span></code></pre></div>
+<p><strong>Votre poste — Linux / macOS (Bash)</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span><span class="nv">$PWD</span>/labs/01-Installation-Cluster/terraform/kubeconfig.yaml
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+</span></code></pre></div>
+<p>Résultat attendu : les 3 nœuds <code>Ready</code> (comptez 1 à 2 minutes après le redémarrage), avec vos objets des ateliers précédents toujours en place.</p>
+<details class="tip">
+<summary><strong>Indice : la reprise échoue</strong></summary>
+<ul>
+<li><strong>« AWS refuse l'accès » dans CloudShell</strong> : la session n'est pas démarrée ou l'onglet CloudShell est ancien. Refaites les étapes 1 et 2.</li>
+<li><strong>Nœuds <code>NotReady</code> après 5 minutes</strong> : <code>bootstrap kubectl get pods -n kube-system</code> dans CloudShell, puis relancez <code>bootstrap cluster-create</code>.</li>
+<li><strong>Erreur <code>x509</code> ou kubeconfig perdu</strong> : refaites les étapes 6 et 7 de l'exercice 2.</li>
+</ul>
+</details>
 <hr />
 <p>👉 Rendez-vous à l'<a href="../02-pods-trois-briques/">Atelier 02 : Les Pods</a>.</p>
 
