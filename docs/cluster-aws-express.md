@@ -2,7 +2,7 @@
 
 Ce guide crée le **cluster de référence de la formation** sur AWS Academy (1 control plane, 2 workers, kubeadm, Calico, Ingress NGINX, StorageClass `local-path`) avec **une seule commande**. Votre seule action est de fournir vos identifiants AWS.
 
-Le résultat est identique au cluster construit pas à pas à l'[Atelier 01](labs/01-provisionnement-cluster.md) : les ateliers 02 à 08 fonctionnent sans adaptation.
+Le résultat est identique au cluster créé par l'instance `bootstrap` à l'[Atelier 01](labs/01-provisionnement-cluster.md) (exercice 2), qui lance ce même script : les ateliers 02 à 08 fonctionnent sans adaptation.
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Quand utiliser ce chemin express ?</strong></p>
@@ -11,7 +11,7 @@ Le résultat est identique au cluster construit pas à pas à l'[Atelier 01](lab
 * Rattraper un stagiaire absent ou bloqué à l'Atelier 01.
 * Préparer en 10 minutes le cluster de démonstration du formateur.
 
-Le parcours d'apprentissage reste l'**Atelier 01** : c'est en tapant `kubeadm init` et `kubeadm join` que l'on comprend comment un cluster s'assemble (chapitre 3 du programme, « Installation et configuration »).
+Le parcours de la formation reste l'**Atelier 01** : tout s'y fait depuis AWS CloudShell, sans rien installer sur votre poste. Ce guide sert à lancer le script depuis votre propre poste.
 
 </div>
 

@@ -11,8 +11,7 @@ Les ateliers sont organisés de manière progressive, de l'infrastructure de bas
 
 ```mermaid
 flowchart LR
-    Z["00 · Installation de l'Environnement"] --> A["01 · Provisionnement du Cluster"]
-    A --> B["02 · Les Pods"]
+    A["01 · Installation du Cluster"] --> B["02 · Les Pods"]
     B --> C["03 · Déploiements & Rollback"]
     C --> D["04 · Services & DNS"]
 
@@ -33,19 +32,11 @@ flowchart LR
 
 <div class="grid cards" markdown>
 
--   :material-laptop: __Atelier 00 : Installation de l'Environnement__
+-   :material-server-network: __Atelier 01 : Installation du Cluster__
     
     ---
     
-    Poste de travail EC2 `bootstrap` outillé automatiquement (Docker, Minikube, kubectl, Terraform, AWS CLI, Helm), lancé par la console AWS, CloudShell ou Terraform. Rien à installer sur votre poste.
-    
-    [:octicons-arrow-right-24: Accéder à l'Atelier 00](labs/00-installation-environnement.md)
-
--   :material-server-network: __Atelier 01 : Provisionnement du Cluster__
-    
-    ---
-    
-    Cluster local Minikube, puis 3 instances EC2 provisionnées par Terraform (AWS Learner Lab), cluster multi-nœuds Kubeadm / Calico et administration depuis votre poste.
+    Cluster local Minikube, puis cluster multi-nœuds Kubeadm / Calico créé automatiquement depuis AWS CloudShell par le poste de travail EC2 `bootstrap` (Terraform, AWS Learner Lab).
     
     [:octicons-arrow-right-24: Accéder à l'Atelier 01](labs/01-provisionnement-cluster.md)
 

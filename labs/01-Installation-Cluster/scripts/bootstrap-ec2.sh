@@ -11,9 +11,9 @@
 # « LabInstanceProfile » du Learner Lab ; AWS CLI et Terraform l'utilisent
 # automatiquement.
 #
-# Lancement : automatique au premier démarrage (User Data, voir l'Atelier 00 :
-# console, CloudShell ou Terraform). Relançable à la main :
-#   sudo bash ~/formation/labs/00-Installation-Environnement/scripts/bootstrap-ec2.sh
+# Lancement : automatique au premier démarrage (User Data posé par launch-bootstrap.sh, Atelier 01, exercice 2).
+# Relançable à la main sur l'instance :
+#   sudo bash ~/formation/labs/01-Installation-Cluster/scripts/bootstrap-ec2.sh
 #
 # Variables facultatives :
 #   AUTO_CREATE_CLUSTER=0   installe les outils sans créer le cluster
@@ -160,7 +160,7 @@ cat >/usr/local/bin/cluster-stop <<EOF
 set -euo pipefail
 bash "${LAB_DIR}/scripts/stop-session.sh"
 if [ "\${1:-}" = "--all" ]; then
-  echo "Arrêt de l'instance bootstrap dans 1 minute (redémarrez-la depuis la console EC2)."
+  echo "Arrêt de l'instance bootstrap dans 1 minute (le matin, relancez launch-bootstrap.sh dans CloudShell)."
   sudo shutdown -h +1
 fi
 EOF
@@ -187,7 +187,7 @@ if [ -z "$ROLE" ]; then
   echo ""
   echo "ATTENTION : aucun rôle IAM n'est attaché à cette instance."
   echo "  Console EC2 > bootstrap > Actions > Sécurité > Modifier le rôle IAM > LabInstanceProfile,"
-  echo "  puis lancez : cluster-create"
+  echo "  puis lancez dans CloudShell : bootstrap cluster-create"
   AUTO_CREATE_CLUSTER=0
 else
   echo "Rôle IAM détecté : ${ROLE}"
@@ -198,9 +198,9 @@ step 7 "Création du cluster kubeadm (environ 10 minutes)"
 # ------------------------------------------------------------------------------
 if [ "$AUTO_CREATE_CLUSTER" = "1" ]; then
   su - "$USER_NAME" -c "cluster-create ${REGION}" \
-    || echo "La création du cluster a échoué : connectez-vous et relancez « cluster-create » (étapes déjà faites sautées)."
+    || echo "La création du cluster a échoué : relancez dans CloudShell « bootstrap cluster-create » (étapes déjà faites sautées)."
 else
-  echo "Création automatique désactivée : lancez « cluster-create » une fois connecté."
+  echo "Création automatique désactivée : lancez dans CloudShell « bootstrap cluster-create »."
 fi
 
 echo ""

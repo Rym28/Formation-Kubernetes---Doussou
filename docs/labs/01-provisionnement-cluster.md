@@ -1,23 +1,22 @@
-# Atelier 01 : Provisionnement du Cluster — D'un cluster mono-nœud avec Minikube au cluster multi-nœuds avec Kubeadm
+# Atelier 01 : Installation du Cluster — De Minikube au cluster multi-nœuds Kubeadm
 
 ### Objectifs Pédagogiques :
-* **Installer** un cluster local **Minikube**.
-* **Provisionner** les 3 instances EC2 du cluster avec **Terraform**.
-* **Se connecter** aux 3 nœuds en **SSH**.
-* **Assembler** un cluster multi-nœuds avec **Kubeadm** et le CNI **Calico**.
-* **Administrer** le cluster depuis son poste avec `kubectl`.
+* **Installer** un cluster local mono-nœud avec **Minikube**.
+* **Lancer** depuis **AWS CloudShell** le poste de travail EC2 **`bootstrap`**, outillé automatiquement (Docker, Minikube, `kubectl`, Terraform, AWS CLI, Helm).
+* **Obtenir** par script un cluster **Kubeadm** multi-nœuds (1 control plane, 2 workers, CNI **Calico**) provisionné par **Terraform**.
+* **Administrer** le cluster depuis votre poste avec `kubectl` et maîtriser son coût (arrêt, redémarrage, destruction).
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
 
-Sur **votre poste**, les commandes sont données pour **Windows (PowerShell)** et **Linux/macOS (Bash)** lorsqu'elles diffèrent. Les **nœuds** sont sous **Ubuntu**.
+L'exercice 1 se fait sur **votre poste** (Windows, macOS ou Linux). À l'exercice 2, le cluster est créé depuis **AWS CloudShell**, qui pilote l'instance `bootstrap` (Ubuntu 24.04), puis administré depuis **votre poste** avec `kubectl`.
 
 </div>
 
 <div class="admonition note" markdown>
-<p class="admonition-title"><strong>Environnement : votre poste, puis les 3 nœuds du cluster</strong></p>
+<p class="admonition-title"><strong>Environnement : votre poste, puis CloudShell</strong></p>
 
-Le libellé en gras au-dessus de chaque bloc indique où lancer les commandes : **Votre poste**, ou un nœud dans une session SSH (**k8s-control — SSH**, **Les trois nœuds — SSH**…).
+Le libellé en gras au-dessus de chaque bloc indique où lancer les commandes : **Votre poste** ou **CloudShell** (terminal de la console AWS).
 
 </div>
 
@@ -25,39 +24,26 @@ Le libellé en gras au-dessus de chaque bloc indique où lancer les commandes : 
 
 ## Contexte Métier
 
-Le **Campus Summer Portal** (frontend Nginx, API Spring Boot, base PostgreSQL) se développe sur **Minikube**, mais s'éprouve sur un cluster **multi-nœuds** : 1 Control Plane et 2 Workers, que vous allez construire.
+Le **Campus Summer Portal** (frontend Nginx, API Spring Boot, base PostgreSQL) se développe sur **Minikube**, mais s'éprouve sur un cluster **multi-nœuds** : 1 Control Plane et 2 Workers. Les postes de l'équipe étant souvent verrouillés, ce cluster se pilote depuis un **poste de travail dans le cloud**, l'instance EC2 **`bootstrap`**, identique pour tous et recréable en quelques minutes.
 
 | Qui ? | Fait quoi ? |
 | :--- | :--- |
-| **Terraform** | Crée 3 instances EC2 sur AWS. |
-| **`bootstrap.sh`** (au démarrage des instances) | Installe `containerd`, `kubeadm`, `kubelet`, `kubectl`. |
-| **Vous** | Initialisez le Control Plane, installez Calico et raccordez les Workers. |
+| **Vous** (CloudShell) | Lancez `bootstrap` avec `launch-bootstrap.sh`. |
+| **`bootstrap-ec2.sh`** (premier démarrage de `bootstrap`) | Installe Docker, Minikube, `kubectl` v1.30, Terraform, AWS CLI v2, Helm ; clone le dépôt dans `~/formation`. |
+| **`create-cluster.sh`** (lancé par `bootstrap-ec2.sh`) | Crée les 3 nœuds avec Terraform, puis assemble le cluster : `kubeadm init`, Calico, `kubeadm join`, composants de la formation. |
 
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Budget AWS Academy : 50 $ pour toute la formation</strong></p>
 
-Éteignez vos instances chaque soir (encadré « Maîtriser le budget » de l'étape 6 de l'exercice 2).
+`bootstrap` (`t3.large`, environ 0,08 $/h) et les 3 nœuds du cluster sont facturés tant qu'ils tournent : arrêtez-les chaque soir (étape 8 de l'exercice 2).
 
 </div>
 
 ---
 
-## Étape 0 : Récupérer le dépôt de la formation
-
-**Votre poste**
-
-```bash
-git clone https://github.com/Rym28/kubernetes-training.git formation
-cd formation
-```
-
-Tous les chemins de l'atelier sont relatifs à ce dossier `formation`.
-
----
-
 ## Exercice 1 : Le cluster local avec Minikube
 
-### Étape 1 : Installer Minikube
+### Étape 1 : Vérifier Docker et Minikube
 
 Prérequis : 2 vCPU, 4 Go de RAM libres et **Docker Desktop** démarré.
 
@@ -68,7 +54,14 @@ docker ps
 minikube version
 ```
 
-Si `minikube` n'est pas reconnu :
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Poste verrouillé (pas de Docker, pas de droits admin) ?</strong></p>
+
+Passez directement à l'**exercice 2** : Minikube est aussi installé sur `bootstrap` (`bootstrap minikube start --driver=docker` dans CloudShell).
+
+</div>
+
+### Étape 2 : Installer Minikube (si `minikube` n'est pas reconnu)
 
 | Système | Commande |
 | :--- | :--- |
@@ -76,14 +69,7 @@ Si `minikube` n'est pas reconnu :
 | macOS | `brew install minikube` |
 | Linux | `curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 && sudo install minikube-linux-amd64 /usr/local/bin/minikube` |
 
-<div class="admonition info" markdown>
-<p class="admonition-title"><strong>Poste verrouillé (pas de Docker, pas de droits admin) ?</strong></p>
-
-Passez directement à l'**exercice 2**.
-
-</div>
-
-### Étape 2 : Démarrer le cluster
+### Étape 3 : Démarrer le cluster
 
 **Votre poste**
 
@@ -96,480 +82,158 @@ Résultat attendu : un seul nœud, `minikube`, à l'état `Ready`.
 
 ---
 
-## Exercice 2 : Provisionner l'infrastructure AWS avec Terraform
+## Exercice 2 : Le cluster multi-nœuds Kubeadm avec `bootstrap`
 
 ### Étape 1 : Démarrer le Learner Lab
 
-1. Connectez-vous à votre compte **AWS Academy**, entrez dans le cours **AWS Academy Learner Lab**, cliquez sur **Modules** dans le menu de gauche, puis sur **Launch AWS Academy Learner Lab**.
+1. Sur **AWS Academy**, ouvrez le cours **AWS Academy Learner Lab** → **Modules** → **Launch AWS Academy Learner Lab**.
 
-![AWS Academy : Modules puis Launch AWS Academy Learner Lab](img/aws-academy-modules.png)
+    ![AWS Academy : Modules puis Launch AWS Academy Learner Lab](img/aws-academy-modules.png)
 
-2. Cliquez sur **Start Lab**.
+2. Cliquez sur **Start Lab** et attendez que le voyant passe au **vert**.
 
-![Ecran AWS Academy Start Lab](img/img.png)
+    ![Voyant vert Ready](img/img_1.png)
 
-3. Attendez que le voyant passe au **vert** :
+3. Cliquez sur **AWS** (à côté du voyant) : la console AWS s'ouvre. Vérifiez la région en haut à droite : **N. Virginia (`us-east-1`)** ou **Oregon (`us-west-2`)**, seules régions autorisées.
 
-![Voyant vert Ready](img/img_1.png)
+### Étape 2 : Ouvrir CloudShell
 
-### Étape 2 : Récupérer la clé SSH
+Dans la barre du haut de la console AWS, cliquez sur l'icône **CloudShell** (`>_`). Un terminal s'ouvre en bas de page, déjà connecté à votre Learner Lab : l'AWS CLI y est installée, aucun identifiant n'est à copier.
 
-Cliquez sur **AWS Details** :
+### Étape 3 : Lancer `bootstrap` et la création du cluster
 
-![Panneau AWS Details](img/pem.png)
+**CloudShell**
 
-1. **Download SSH Key** : enregistrez `labsuser.pem` dans `labs/01-Installation-Cluster/terraform/`.
-2. **AWS CLI → Show** : gardez cette fenêtre ouverte pour l'étape 5.
+```bash
+curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | bash
+```
 
-<div class="admonition warning" markdown>
-<p class="admonition-title"><strong>Sécurité</strong></p>
+En une minute, le script :
 
-Ne committez et ne partagez jamais la clé `.pem` ni les identifiants AWS.
+1. crée le groupe de sécurité `bootstrap-sg` (SSH) ;
+2. lance l'instance `bootstrap` (Ubuntu 24.04, `t3.large`, 30 Gio, rôle IAM **`LabInstanceProfile`**) ;
+3. installe dans CloudShell la commande **`bootstrap`**, qui pilote l'instance par SSH (EC2 Instance Connect, sans clé à télécharger) ;
+4. affiche le journal d'installation de l'instance (étape 4).
+
+| Commande **CloudShell** | Effet |
+| :--- | :--- |
+| `bootstrap logs` | Suit le journal d'installation ; s'arrête seul à la fin |
+| `bootstrap <commande>` | Exécute une commande sur `bootstrap`, par exemple `bootstrap kubectl get nodes` |
+| `bootstrap` | Ouvre un terminal sur `bootstrap` (sortie : `exit`) |
+
+<div class="admonition tip" markdown>
+<p class="admonition-title"><strong>Commande relançable</strong></p>
+
+Si `bootstrap` existe déjà, le script la redémarre au lieu d'en créer une seconde : c'est aussi la commande du matin.
 
 </div>
 
-### Étape 3 : Installer Terraform et l'AWS CLI
+<details class="tip" markdown>
+<summary><strong>Indice : le lanceur échoue</strong></summary>
 
-**Votre poste**
+* « AWS refuse l'accès » ou `ExpiredToken` : le Learner Lab n'est pas démarré ou la session a expiré. Relancez **Start Lab**, puis rouvrez CloudShell.
+* Profil `LabInstanceProfile` ou type d'instance refusé : vérifiez la région (`us-east-1` ou `us-west-2`) et essayez `t3.medium` : `| bash -s -- --type t3.medium`.
 
-```bash
-terraform version
-aws --version
-```
+</details>
 
-Si une commande n'est pas reconnue, installez l'outil puis **rouvrez votre terminal** :
+### Étape 4 : Suivre l'installation
 
-| Système | Terraform | AWS CLI |
-| :--- | :--- | :--- |
-| Windows (PowerShell) | `winget install HashiCorp.Terraform` | `winget install Amazon.AWSCLI` |
-| macOS | `brew tap hashicorp/tap && brew install hashicorp/tap/terraform` | `brew install awscli` |
-| Linux | [Procédure APT HashiCorp](https://developer.hashicorp.com/terraform/install#linux) | [Procédure AWS](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) |
+Le lanceur affiche déjà le journal. Si vous l'avez quitté (`Ctrl+C`) ou si CloudShell s'est fermé, reprenez le suivi :
 
-### Étape 4 : Se placer dans le dossier Terraform
-
-**Votre poste**
+**CloudShell**
 
 ```bash
-cd labs/01-Installation-Cluster/terraform
-ls
+bootstrap logs
 ```
 
-Résultat attendu :
+Comptez 3 minutes pour les outils, puis environ 10 minutes pour le cluster. Le suivi s'arrête seul sur :
 
 ```text
-labsuser.pem  main.tf  outputs.tf  provider.tf  scripts  terraform.tfvars.example  variables.tf
+==> Instance bootstrap prête. Journal complet : /var/log/bootstrap-ec2.log
 ```
-
-### Étape 5 : Enregistrer les identifiants AWS
-
-Terraform a besoin de vos identifiants AWS pour créer les instances.
-
-**1. Fixer la région** (une seule fois) :
-
-**Votre poste**
-
-```bash
-aws configure set region us-east-1
-```
-
-**2. Enregistrer les identifiants :** dans **AWS Details → AWS CLI → Show**, copiez **tout le bloc** (de `[default]` à la fin de `aws_session_token=...`), puis collez-le à la place de tout le contenu du fichier `credentials`, et enregistrez :
-
-| Système | Fichier |
-| :--- | :--- |
-| Windows | `C:\Users\<votre_nom>\.aws\credentials` |
-| macOS / Linux | `~/.aws/credentials` |
-
-```ini
-[default]
-aws_access_key_id=ASI...
-aws_secret_access_key=...
-aws_session_token=...
-```
-
-Le fichier n'existe pas ? Créez-le, nommé exactement `credentials`, **sans extension**.
-
-**3. Vérifier :**
-
-**Votre poste**
-
-```bash
-aws sts get-caller-identity
-```
-
-Résultat attendu : un `Arn` contenant `voclabs`.
 
 <details class="tip" markdown>
-<summary><strong>Indice : <code>ExpiredToken</code> alors que le fichier vient d'être mis à jour</strong></summary>
+<summary><strong>Indice : la commande <code>bootstrap</code> ne répond pas ou est introuvable</strong></summary>
 
-Des variables d'environnement `AWS_*` sont définies dans votre terminal et priment sur le fichier. Ouvrez un nouveau terminal, ou supprimez-les :
-
-* PowerShell : `Remove-Item Env:AWS_ACCESS_KEY_ID, Env:AWS_SECRET_ACCESS_KEY, Env:AWS_SESSION_TOKEN -ErrorAction SilentlyContinue`
-* Bash : `unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN`
-
-</details>
-
-<details class="warning" markdown>
-<summary><strong>Session AWS expirée (après 4 h) ? Rafraîchissez les identifiants</strong></summary>
-
-1. Sur AWS Academy, ouvrez le cours **AWS Academy Learner Lab** → **Modules** → **Launch AWS Academy Learner Lab**, puis cliquez sur **Start Lab** et attendez le voyant vert.
-2. Copiez le nouveau bloc **AWS Details → AWS CLI → Show** à la place du contenu du fichier `credentials`.
-3. Vérifiez avec `aws sts get-caller-identity`, puis relancez vos instances si besoin (`start-session`).
+* `bootstrap: command not found` : relancez la commande de l'étape 3, qui la réinstalle dans CloudShell.
+* « Attente de SSH » qui dure : attendez 1 à 2 minutes après le lancement (premier démarrage).
+* « aucune instance bootstrap en marche » : l'instance est arrêtée ; relancez la commande de l'étape 3.
 
 </details>
 
-### Étape 6 : Lancer le provisionnement
+### Étape 5 : Vérifier les outils et le cluster
 
-**Votre poste**
-
-```bash
-terraform init
-terraform apply -auto-approve
-terraform output
-```
-
-Résultat attendu : en 1 minute environ, les 3 instances sont créées et `terraform output` affiche leurs IP publiques et privées.
-
-<details class="tip" markdown>
-<summary><strong>Indice : <code>terraform apply</code> échoue</strong></summary>
-
-* `ExpiredToken` / `InvalidClientTokenId` : identifiants expirés ou incomplets (encadré « Session AWS expirée » de l'étape 5).
-* `UnauthorizedOperation` : seules les régions `us-east-1` et `us-west-2` sont autorisées.
-* `InvalidKeyPair.NotFound` : la paire de clés doit s'appeler `vockey`.
-
-</details>
-
-<details class="note" markdown>
-<summary><strong>Maîtriser le budget : pause du soir et destruction finale</strong></summary>
-
-**Le soir**, éteignez les instances (le cluster est conservé). Depuis le dossier `terraform/` :
-
-**Votre poste — Windows (PowerShell)**
-
-```powershell
-..\scripts\stop-session.ps1
-```
-
-**Votre poste — Linux / macOS (Bash)**
+**CloudShell**
 
 ```bash
-bash ../scripts/stop-session.sh
+bootstrap "docker --version; minikube version --short; kubectl version --client; terraform version; helm version --short"
+bootstrap kubectl get nodes -o wide
+bootstrap kubectl get pods -n kube-system
+bootstrap kubectl get pods -n ingress-nginx
 ```
 
-**Le matin**, relancez-les, toujours depuis le dossier `terraform/` :
-
-**Votre poste — Windows (PowerShell)**
-
-```powershell
-..\scripts\start-session.ps1
-```
-
-**Votre poste — Linux / macOS (Bash)**
-
-```bash
-bash ../scripts/start-session.sh
-```
-
-Résultat attendu : un tableau liste les 3 instances avec leurs IP privées et publiques, suivi de la commande SSH vers `k8s-control`. Les **workers changent d'IP publique** : utilisez les adresses de ce tableau. `k8s-control` garde la sienne (Elastic IP).
-
-**En fin de formation**, supprimez tout :
-
-```bash
-terraform destroy -auto-approve
-```
-
-</details>
-
-<details class="note" markdown>
-<summary><strong>Reprendre après l'arrêt du Learner Lab, sans rien réinstaller</strong></summary>
-
-Fin de session (minuteur de 4 h écoulé ou **End Lab**) : vos instances, leurs disques, l'Elastic IP de `k8s-control` et donc tout le cluster sont conservés. Ne relancez **ni** `terraform apply`, **ni** `create-cluster`, **ni** les scripts d'installation : trois gestes suffisent.
-
-**1. Rouvrir la session AWS**
-
-Sur AWS Academy, cliquez sur **Start Lab**, attendez le voyant vert, puis recopiez le nouveau bloc **AWS Details → AWS CLI → Show** dans le fichier `credentials` (étape 5). Ces identifiants ne servent qu'à la commande `aws` : `kubectl`, lui, s'authentifie avec le certificat contenu dans `kubeconfig.yaml`.
-
-**2. Démarrer les instances si elles sont arrêtées**
-
-Depuis le dossier `terraform/` :
-
-```powershell
-..\scripts\start-session.ps1          # Windows (PowerShell)
-```
-
-```bash
-bash ../scripts/start-session.sh      # Linux / macOS (Bash)
-```
-
-Le script démarre uniquement les instances arrêtées. Si elles tournent déjà, il affiche « Aucune instance arrêtée trouvée » puis le tableau des 3 instances : c'est normal, passez à la suite.
-
-**3. Reconnecter `kubectl`**
-
-Toujours depuis `terraform/` :
-
-```powershell
-$env:KUBECONFIG = (Resolve-Path .\kubeconfig.yaml).Path      # Windows (PowerShell)
-kubectl get nodes
-```
-
-```bash
-export KUBECONFIG=$PWD/kubeconfig.yaml                       # Linux / macOS (Bash)
-kubectl get nodes
-```
-
-Résultat attendu : les 3 nœuds `Ready`, avec vos Deployments, Services et volumes des ateliers précédents toujours en place (`kubectl get all -A`). Juste après un démarrage, comptez 1 à 2 minutes avant que les nœuds repassent `Ready`.
-
-<details class="tip" markdown>
-<summary><strong>Indice : <code>kubectl</code> ne répond pas après la reprise</strong></summary>
-
-* **`localhost:8080` refusé** : `KUBECONFIG` n'est pas défini dans ce terminal, ou pointe vers un fichier absent. Refaites l'étape 3 depuis `terraform/`.
-* **Délai dépassé (`i/o timeout`)** : les instances ne tournent pas encore, ou la session AWS n'est pas démarrée. Refaites les étapes 1 et 2.
-* **Nœuds `NotReady`** pendant plus de 5 minutes : connectez-vous en SSH sur `k8s-control` (commande affichée par `start-session`) et lancez `kubectl get pods -n kube-system`.
-* **`kubeconfig.yaml` perdu ou erreur `x509`** : régénérez-le sans toucher au cluster avec `..\scripts\get-kubeconfig.ps1` (Windows) ou `bash ../scripts/get-kubeconfig.sh` (Linux / macOS).
-
-</details>
-
-</details>
-
----
-
-## Exercice 3 : Installer le cluster avec Kubeadm
-
-### Étape 1 : Ouvrir une session SSH sur chaque nœud
-
-Depuis le dossier `terraform/`, restreignez les droits de la clé (une seule fois), puis connectez-vous à `k8s-control` :
-
-**Votre poste — Windows (PowerShell)**
-
-```powershell
-icacls .\labsuser.pem /inheritance:r
-icacls .\labsuser.pem /grant:r "$($env:USERNAME):(R)"
-ssh -i .\labsuser.pem ubuntu@<IP_PUBLIQUE_CONTROL>
-```
-
-**Votre poste — Linux / macOS (Bash)**
-
-```bash
-chmod 400 labsuser.pem
-ssh -i labsuser.pem ubuntu@<IP_PUBLIQUE_CONTROL>
-```
-
-Ouvrez **deux autres terminaux** (ou onglets) : un pour `k8s-worker-1`, un pour `k8s-worker-2`.
-
-<div class="admonition warning" markdown>
-<p class="admonition-title"><strong>Dans chaque nouveau terminal, replacez-vous d'abord dans <code>labs/01-Installation-Cluster/terraform</code></strong></p>
-
-Un nouveau terminal démarre dans votre dossier personnel, où `labsuser.pem` n'existe pas. Sans ce `cd`, `ssh` échoue avec `Identity file ... not accessible` puis `Permission denied (publickey)`.
-
-</div>
-
-**Votre poste — Windows (PowerShell)** — terminal 2 (`k8s-worker-1`) :
-
-```powershell
-cd <CHEMIN>\formation\labs\01-Installation-Cluster\terraform
-ssh -i .\labsuser.pem ubuntu@<IP_PUBLIQUE_WORKER_1>
-```
-
-Terminal 3 (`k8s-worker-2`) :
-
-```powershell
-cd <CHEMIN>\formation\labs\01-Installation-Cluster\terraform
-ssh -i .\labsuser.pem ubuntu@<IP_PUBLIQUE_WORKER_2>
-```
-
-**Votre poste — Linux / macOS (Bash)** — terminal 2 (`k8s-worker-1`) :
-
-```bash
-cd <CHEMIN>/formation/labs/01-Installation-Cluster/terraform
-ssh -i labsuser.pem ubuntu@<IP_PUBLIQUE_WORKER_1>
-```
-
-Terminal 3 (`k8s-worker-2`) :
-
-```bash
-cd <CHEMIN>/formation/labs/01-Installation-Cluster/terraform
-ssh -i labsuser.pem ubuntu@<IP_PUBLIQUE_WORKER_2>
-```
-
-`<CHEMIN>` est le dossier où vous avez cloné le dépôt à l'étape 0. Les IP sont données par `terraform output` :
-
-| Nœud | IP (`terraform output`) | Prompt attendu |
-| :--- | :--- | :--- |
-| `k8s-control` | `control_plane_public_ip` | `ubuntu@k8s-control:~$` |
-| `k8s-worker-1` | `worker_1_public_ip` | `ubuntu@k8s-worker-1:~$` |
-| `k8s-worker-2` | `worker_2_public_ip` | `ubuntu@k8s-worker-2:~$` |
-
-Le prompt affiche `ubuntu@ip-172-31-…` ? L'installation n'est pas terminée : reconnectez-vous dans une minute.
-
-### Étape 2 : Vérifier que les nœuds sont prêts
-
-**Les trois nœuds — SSH**
-
-```bash
-cloud-init status --wait
-kubeadm version -o short
-```
-
-Résultat attendu : `status: done` et `v1.30.x` sur chaque nœud.
-
-### Étape 3 : Initialiser le Control Plane
-
-Remplacez `<IP_PUBLIQUE_CONTROL>` par la valeur `control_plane_public_ip` de `terraform output` :
-
-**k8s-control — SSH**
-
-```bash
-sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-cert-extra-sans=<IP_PUBLIQUE_CONTROL>
-```
-
-| Option | Rôle |
-| :--- | :--- |
-| `--pod-network-cidr` | Plage d'adresses des Pods (Calico) |
-| `--apiserver-cert-extra-sans` | Ajoute l'IP publique au certificat de l'API Server, pour que `kubectl` la joigne depuis votre poste (étape 1 de l'exercice 4) |
-
-<div class="admonition warning" markdown>
-<p class="admonition-title"><strong>Ne copiez pas la commande <code>kubeadm join …</code> affichée par <code>kubeadm init</code></strong></p>
-
-Elle est coupée sur **deux lignes** (avec un `\` et une tabulation). Copiée-collée depuis le terminal, elle arrive cassée et provoque des erreurs du type `accepts at most 1 arg(s), received 2` ou `--discovery-token-ca-cert-hash: command not found`. À l'étape 4, vous générerez une version **sur une seule ligne**.
-
-</div>
-
-### Étape 4 : Raccorder les Workers
-
-**1. Générer la commande `join` sur une seule ligne**
-
-**k8s-control — SSH**
-
-```bash
-sudo kubeadm token create --print-join-command
-```
-
-Résultat attendu : **une seule ligne** commençant par `kubeadm join 172.31.…:6443 --token …`. Copiez-la entièrement.
-
-**2. Exécuter la commande sur chaque worker**
-
-Dans le terminal de `k8s-worker-1`, puis dans celui de `k8s-worker-2` (connectés depuis `labs/01-Installation-Cluster/terraform`, étape 1), tapez `sudo ` puis collez la ligne copiée :
-
-**k8s-worker-1 et k8s-worker-2 — SSH**
-
-```bash
-sudo kubeadm join <IP_PRIVEE_CONTROL>:6443 --token <token> --discovery-token-ca-cert-hash sha256:<hash>
-```
-
-Résultat attendu : `This node has joined the cluster`.
-
-<details class="tip" markdown>
-<summary><strong>Indice : le <code>join</code> échoue au collage</strong></summary>
-
-* `accepts at most 1 arg(s)` ou `command not found` : la commande a été collée sur plusieurs lignes. Régénérez-la (point 1) et collez-la sur une seule ligne.
-* `Permission denied` / `must be run as root` : vous avez oublié `sudo`.
-* `[ERROR FileAvailable--etc-kubernetes-kubelet.conf]` ou `Port 10250 is in use` : un `join` précédent a échoué à mi-chemin. Nettoyez le worker puis relancez le `join` :
-
-  ```bash
-  sudo kubeadm reset -f
-  ```
-
-* Le token expire au bout de 24 h : relancez simplement le point 1.
-
-</details>
-
-### Étape 5 : Donner à `kubectl` l'accès au cluster
-
-`kubeadm init` a créé le fichier de connexion administrateur `/etc/kubernetes/admin.conf` (**kubeconfig**). Copiez-le là où `kubectl` le cherche :
-
-**k8s-control — SSH**
-
-```bash
-mkdir -p $HOME/.kube
-sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-sudo chown $(id -u):$(id -g) $HOME/.kube/config
-kubectl get nodes
-```
-
-Résultat attendu : les 3 nœuds (`k8s-control`, `k8s-worker-1`, `k8s-worker-2`) apparaissent en `NotReady`, car aucun plugin réseau (CNI) n'est encore installé.
-
-### Étape 6 : Installer le plugin réseau Calico (CNI)
-
-**k8s-control — SSH**
-
-```bash
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/calico.yaml
-kubectl get nodes -w
-```
-
-Résultat attendu : après 30 secondes à 1 minute, les 3 nœuds passent `Ready`. Quittez avec `Ctrl + C`.
-
-### Étape 7 : Valider le cluster
-
-**k8s-control — SSH**
-
-```bash
-kubectl get nodes -o wide
-kubectl get pods -n kube-system
-```
-
-Résultat attendu : les 3 nœuds sont `Ready` (en 1 minute environ), et les pods `calico-node` et `coredns` sont `Running`.
+Résultat attendu : les 3 nœuds sont `Ready`, les pods `calico-node`, `coredns` et le contrôleur Ingress NGINX sont `Running`.
 
 ```text
 NAME           STATUS   ROLES           AGE   VERSION
-k8s-control    Ready    control-plane   3m    v1.30.x
-k8s-worker-1   Ready    <none>          1m    v1.30.x
-k8s-worker-2   Ready    <none>          1m    v1.30.x
+k8s-control    Ready    control-plane   6m    v1.30.x
+k8s-worker-1   Ready    <none>          4m    v1.30.x
+k8s-worker-2   Ready    <none>          4m    v1.30.x
 ```
 
-<details class="tip" markdown>
-<summary><strong>Indice : un worker reste <code>NotReady</code></strong></summary>
+<details class="example" markdown>
+<summary><strong>Ce que <code>create-cluster.sh</code> a fait à votre place</strong></summary>
 
-* Sur le worker, `cloud-init status` doit afficher `done` ; sinon, relancez le `join` une fois l'installation terminée.
-* Le pod `calico-node` du worker doit être `Running` : `kubectl get pods -n kube-system -o wide | grep calico-node`.
+| Étape | Commande clé | Où |
+| :--- | :--- | :--- |
+| 3 instances EC2 (`k8s-control`, `k8s-worker-1`, `k8s-worker-2`) | `terraform apply` | `bootstrap` |
+| `containerd`, `kubeadm`, `kubelet`, `kubectl` | `bootstrap.sh` (User Data des nœuds) | Les 3 nœuds |
+| Initialisation du Control Plane | `sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-cert-extra-sans=<IP_PUBLIQUE_CONTROL>` | `k8s-control` |
+| Plugin réseau (CNI) | `kubectl create -f …/calico.yaml` | `k8s-control` |
+| Raccordement des Workers | `sudo kubeadm join <IP_PRIVEE_CONTROL>:6443 --token … --discovery-token-ca-cert-hash sha256:…` (généré par `kubeadm token create --print-join-command`) | Les 2 workers |
+| Composants de la formation | `setup-addons.sh` (`local-path`, Ingress NGINX sur le NodePort `30080`, Helm, alias `k`) | `k8s-control` |
+| Kubeconfig | Copie de `/etc/kubernetes/admin.conf` dans `~/.kube/config` | `bootstrap` |
+
+Le script est relançable : chaque étape déjà faite est sautée.
 
 </details>
 
-### Étape 8 : Installer les composants additionnels de la formation
-
-Le script installe l'outil de stockage `local-path`, Ingress NGINX (NodePort `30080`), Helm et l'alias `k` :
-
-**k8s-control — SSH**
-
-```bash
-bash ~/labs/01-Installation-Cluster/scripts/setup-addons.sh
-source ~/.bashrc
-kubectl get storageclass
-kubectl get pods -n ingress-nginx
-```
-
-Résultat attendu : `local-path (default)` et le contrôleur Ingress `Running`.
-
 <details class="tip" markdown>
-<summary><strong>Indice : le dossier <code>~/labs</code> n'existe pas</strong></summary>
+<summary><strong>Indice : le journal affiche « La création du cluster a échoué »</strong></summary>
 
-```bash
-git clone --depth 1 https://github.com/Rym28/kubernetes-training.git ~/formation
-ln -sfn ~/formation/labs ~/labs
-```
+* Relancez la création : `bootstrap cluster-create`. Elle reprend là où elle s'est arrêtée.
+* Aucun rôle IAM sur l'instance : console **EC2** → `bootstrap` → **Actions** → **Sécurité** → **Modifier le rôle IAM** → `LabInstanceProfile` → **Mettre à jour**, attendez 30 secondes, puis `bootstrap cluster-create`.
+* `InvalidGroup.Duplicate: The security group 'k8s-formation-sg' already exists` : un cluster a déjà été créé ailleurs (depuis votre PC, ou par une ancienne instance `bootstrap`), et son état Terraform n'est pas sur `bootstrap`. Supprimez ses restes, puis relancez `bootstrap cluster-create` :
+
+    **CloudShell**
+
+    ```bash
+    IDS=$(aws ec2 describe-instances --filters Name=tag:Project,Values=Kubernetes-Administration Name=instance-state-name,Values=pending,running,stopping,stopped --query "Reservations[].Instances[].InstanceId" --output text)
+    [ -n "$IDS" ] && aws ec2 terminate-instances --instance-ids $IDS >/dev/null && aws ec2 wait instance-terminated --instance-ids $IDS
+    for A in $(aws ec2 describe-addresses --filters Name=tag:Project,Values=Kubernetes-Administration --query "Addresses[].AllocationId" --output text); do aws ec2 release-address --allocation-id "$A"; done
+    aws ec2 delete-security-group --group-name k8s-formation-sg
+    ```
 
 </details>
 
----
+### Étape 6 : Récupérer le kubeconfig du cluster
 
-## Exercice 4 : Administrer le cluster depuis votre poste
+Le **kubeconfig** est le fichier qui donne à `kubectl` l'adresse de l'API Server et votre certificat d'administrateur. Le script l'a préparé sur `bootstrap`, avec l'IP publique de `k8s-control` (fixe : Elastic IP).
 
-### Étape 1 : Récupérer le kubeconfig sur votre poste
+#### 6.1 L'extraire dans CloudShell
 
-Le script `get-kubeconfig` copie le kubeconfig de `k8s-control` dans `terraform/kubeconfig.yaml`, y remplace l'IP privée de l'API Server par l'IP publique, puis teste la connexion. Depuis le dossier `terraform/` :
-
-**Votre poste — Windows (PowerShell)**
-
-```powershell
-..\scripts\get-kubeconfig.ps1
-```
-
-**Votre poste — Linux / macOS (Bash)**
+**CloudShell**
 
 ```bash
-bash ../scripts/get-kubeconfig.sh
+bootstrap cat formation/labs/01-Installation-Cluster/terraform/kubeconfig.yaml > kubeconfig.yaml
+head -n 5 kubeconfig.yaml
 ```
 
-Résultat attendu : le script affiche les 3 nœuds `Ready`.
+Résultat attendu : le fichier commence par `apiVersion: v1` et contient `server: https://<IP publique>:6443`.
+
+#### 6.2 Le télécharger sur votre poste
+
+Dans CloudShell : **Actions** (en haut à droite) → **Télécharger le fichier** → chemin `kubeconfig.yaml` → **Télécharger**. Le navigateur l'enregistre dans votre dossier **Téléchargements**.
 
 <div class="admonition warning" markdown>
 <p class="admonition-title"><strong>Ce fichier donne tous les droits sur votre cluster</strong></p>
@@ -578,84 +242,174 @@ Ne committez et ne partagez jamais `kubeconfig.yaml`.
 
 </div>
 
-<details class="tip" markdown>
-<summary><strong>Indice : le script échoue</strong></summary>
+### Étape 7 : Piloter le cluster depuis votre poste
 
-* **`x509: certificate is valid for …, not <IP_PUBLIQUE>`** : le cluster a été initialisé sans `--apiserver-cert-extra-sans`. Sur `k8s-control`, régénérez le certificat de l'API Server, puis relancez le script :
+#### 7.1 Vérifier `kubectl`
 
-    ```bash
-    sudo mv /etc/kubernetes/pki/apiserver.{crt,key} ~/
-    sudo kubeadm init phase certs apiserver --apiserver-cert-extra-sans=<IP_PUBLIQUE_CONTROL>
-    sudo crictl rm -f $(sudo crictl ps -q --name kube-apiserver)
-    ```
+**Votre poste**
 
-* **`Permission denied (publickey)` ou délai dépassé** : vérifiez l'IP (`terraform output control_plane_public_ip`) et les droits de la clé (étape 1 de l'exercice 3).
-* **Windows : « l'exécution de scripts est désactivée »** : lancez d'abord `Set-ExecutionPolicy -Scope Process Bypass`.
-* **Windows : « … n'est pas signé numériquement »** (dépôt récupéré en `.zip`) : Windows marque les scripts comme téléchargés d'Internet. Débloquez-les une fois avec `Get-ChildItem -Recurse -Filter *.ps1 | Unblock-File`, ou utilisez `Set-ExecutionPolicy -Scope Process Bypass`.
+```bash
+kubectl version --client
+```
 
-</details>
+Commande non reconnue ? Installez-la (`winget install Kubernetes.kubectl`, `brew install kubectl`, ou [procédure Linux](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/)), puis rouvrez votre terminal.
 
-### Étape 2 : Utiliser ce kubeconfig dans votre terminal
+#### 7.2 Récupérer les énoncés et ranger le kubeconfig
 
-Le chemin dépend du dossier courant. Placez-vous d'abord dans `labs/01-Installation-Cluster/terraform/` :
+Les ateliers suivants appliquent des fichiers du dépôt depuis votre poste. Clonez-le, puis rangez-y le kubeconfig (dossier ignoré par Git) :
 
 **Votre poste — Windows (PowerShell)**
 
 ```powershell
-cd <racine-du-depot>\labs\01-Installation-Cluster\terraform
-$env:KUBECONFIG = (Resolve-Path .\kubeconfig.yaml).Path
-kubectl get nodes
+git clone https://github.com/Rym28/Formation-Kubernetes---Doussou.git formation
+cd formation
+Move-Item "$HOME\Downloads\kubeconfig.yaml" .\labs\01-Installation-Cluster\terraform\kubeconfig.yaml -Force
 ```
-
-`Resolve-Path` stocke le chemin absolu et s'arrête en erreur si `kubeconfig.yaml` n'est pas dans le dossier courant.
 
 **Votre poste — Linux / macOS (Bash)**
 
 ```bash
-cd <racine-du-depot>/labs/01-Installation-Cluster/terraform
-export KUBECONFIG=$PWD/kubeconfig.yaml
+git clone https://github.com/Rym28/Formation-Kubernetes---Doussou.git formation
+cd formation
+mv ~/Downloads/kubeconfig.yaml labs/01-Installation-Cluster/terraform/kubeconfig.yaml
+```
+
+#### 7.3 Pointer `kubectl` sur le cluster
+
+Depuis la racine du dépôt (`formation`) :
+
+**Votre poste — Windows (PowerShell)**
+
+```powershell
+$env:KUBECONFIG = "$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"
 kubectl get nodes
 ```
+
+**Votre poste — Linux / macOS (Bash)**
+
+```bash
+export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml
+kubectl get nodes
+```
+
+Résultat attendu : les 3 nœuds `Ready`, cette fois depuis votre poste.
 
 <div class="admonition warning" markdown>
 <p class="admonition-title"><strong>Une variable par terminal</strong></p>
 
-Redéfinissez `KUBECONFIG` dans chaque nouveau terminal, aux ateliers suivants également.
+Redéfinissez `KUBECONFIG` dans chaque nouveau terminal, depuis la racine du dépôt, aux ateliers suivants également.
 
 </div>
 
 <details class="tip" markdown>
-<summary><strong>Indice : <code>kubectl</code> tente de joindre <code>localhost:8080</code></strong></summary>
+<summary><strong>Indice : <code>kubectl</code> ne joint pas le cluster</strong></summary>
 
-Le message `dial tcp [::1]:8080: ... actively refused it` (ou `connection refused`) ne vient pas du cluster : `kubectl` n'a trouvé aucun kubeconfig utilisable et se rabat sur `localhost:8080`. `KUBECONFIG` pointe vers un fichier inexistant, en général parce que la commande a été lancée depuis un autre dossier que celui prévu (`$PWD` vaut le dossier courant).
-
-Vérifiez, puis redéfinissez la variable depuis le bon dossier :
-
-```powershell
-$env:KUBECONFIG                  # chemin utilisé
-Test-Path $env:KUBECONFIG        # doit afficher True
-```
+* **`localhost:8080` refusé** : `KUBECONFIG` pointe vers un fichier absent, en général parce que la commande a été lancée depuis un autre dossier que la racine du dépôt. Vérifiez avec `Test-Path $env:KUBECONFIG` (PowerShell) ou `ls $KUBECONFIG` (Bash).
+* **Délai dépassé (`i/o timeout`)** : les nœuds sont arrêtés (section « Reprendre le travail » en fin d'atelier), ou le réseau de votre entreprise filtre le port `6443`. Dans ce dernier cas, pilotez le cluster depuis CloudShell : `bootstrap` ouvre un terminal où `kubectl` est déjà configuré et le dépôt cloné dans `~/formation`.
+* **Erreur `x509`** : le cluster a été recréé ; refaites l'étape 6 et la fin de l'étape 7.2 (rangement du fichier).
 
 </details>
 
-### Étape 3 : Choisir votre modalité de travail (Ateliers 03 à 07)
+<div class="admonition note" markdown>
+<p class="admonition-title"><strong>Ouvrir une application dans votre navigateur</strong></p>
 
-| | **Option A : poste local (recommandée)** | **Option B : SSH sur `k8s-control`** |
-| :--- | :--- | :--- |
-| Quand ? | `kubectl` installé et port 6443 accessible | Poste d'entreprise verrouillé |
-| Comment ? | `kubectl` lancé depuis votre poste, avec `KUBECONFIG` | Commandes lancées dans la session SSH, manifests dans `~/labs/` |
+Les NodePorts du cluster Kubeadm (`30080`, `30088`…) sont ouverts sur Internet : utilisez `http://<IP publique d'un nœud>:30088`. Un `kubectl port-forward` lancé sur votre poste s'ouvre, lui, sur `http://localhost:<port>`.
+
+</div>
+
+### Étape 8 : Maîtriser le budget
+
+| Moment | Commande **CloudShell** |
+| :--- | :--- |
+| **Le soir** | `bootstrap cluster-stop --all` (arrête les 3 nœuds, puis `bootstrap` une minute plus tard) |
+| **Le matin** | Section « Reprendre le travail » à la fin de l'atelier |
+| **Fin de formation** | 1. `bootstrap cluster-destroy -y` (supprime les 3 nœuds) ; 2. la commande ci-dessous (supprime `bootstrap` et `bootstrap-sg`) |
+
+**CloudShell**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | bash -s -- --destroy
+```
+
+<div class="admonition warning" markdown>
+<p class="admonition-title"><strong>Ne supprimez pas <code>bootstrap</code> avant le cluster</strong></p>
+
+L'état Terraform du cluster (`terraform.tfstate`) et la clé SSH des nœuds sont sur le disque de `bootstrap`. L'arrêter les conserve ; la **résilier** les supprime, et les 3 nœuds ne peuvent plus être détruits que par les commandes de l'indice `InvalidGroup.Duplicate` (étape 5).
+
+</div>
 
 ---
 
 ## Critères de Validation (Checklist)
 
 - [ ] `minikube status` indique un cluster en fonctionnement *(sauf poste verrouillé)*.
-- [ ] `terraform output` affiche les IP des 3 instances.
-- [ ] `kubectl get nodes` affiche `k8s-control`, `k8s-worker-1` et `k8s-worker-2` à l'état `Ready`.
-- [ ] `kubectl get pods -n kube-system` : `calico-node` et `coredns` sont `Running`.
-- [ ] `kubectl get storageclass` affiche `local-path (default)`.
-- [ ] `kubectl get pods -n ingress-nginx` : le contrôleur est `Running`.
-- [ ] `kubectl get nodes` fonctionne depuis votre poste (Option A) ou depuis `k8s-control` (Option B).
+- [ ] `bootstrap aws sts get-caller-identity --query Arn --output text` (CloudShell) contient `LabRole`.
+- [ ] Depuis votre poste, `kubectl get nodes` affiche `k8s-control`, `k8s-worker-1` et `k8s-worker-2` à l'état `Ready`.
+- [ ] Depuis votre poste, `kubectl get pods -n kube-system` : `calico-node` et `coredns` sont `Running`.
+- [ ] Depuis votre poste, `kubectl get pods -n ingress-nginx` : le contrôleur est `Running`.
+
+---
+
+## Reprendre le travail : chaque matin ou après expiration de la session AWS Academy
+
+La session du Learner Lab dure 4 heures. Quand elle expire, ou le matin après `bootstrap cluster-stop --all`, vos instances, leurs disques et tout le cluster sont conservés. Ne recréez rien : les commandes ci-dessous ne font que redémarrer ce qui est arrêté.
+
+### Étape 1 : Redémarrer le Learner Lab
+
+Sur **AWS Academy** : **Modules** → **Launch AWS Academy Learner Lab** → **Start Lab**. Attendez le voyant **vert**, puis cliquez sur **AWS** pour ouvrir la console.
+
+### Étape 2 : Rouvrir CloudShell
+
+Cliquez sur l'icône **CloudShell** (`>_`). Un ancien onglet CloudShell resté ouvert porte des identifiants expirés : fermez-le et ouvrez-en un nouveau.
+
+### Étape 3 : Redémarrer `bootstrap`
+
+**CloudShell**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | bash
+```
+
+Résultat attendu : `bootstrap existe déjà (…) : redémarrage`, puis `bootstrap en marche`.
+
+### Étape 4 : Redémarrer les nœuds du cluster
+
+**CloudShell**
+
+```bash
+bootstrap cluster-create
+```
+
+Le script redémarre les 3 nœuds arrêtés et saute les étapes déjà faites : comptez 2 à 3 minutes. Résultat attendu : `Cluster prêt`.
+
+### Étape 5 : Reprendre la main depuis votre poste
+
+Le kubeconfig de la veille reste valable : `k8s-control` garde son IP publique (Elastic IP). Depuis la racine du dépôt (`formation`) :
+
+**Votre poste — Windows (PowerShell)**
+
+```powershell
+$env:KUBECONFIG = "$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"
+kubectl get nodes
+```
+
+**Votre poste — Linux / macOS (Bash)**
+
+```bash
+export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml
+kubectl get nodes
+```
+
+Résultat attendu : les 3 nœuds `Ready` (comptez 1 à 2 minutes après le redémarrage), avec vos objets des ateliers précédents toujours en place.
+
+<details class="tip" markdown>
+<summary><strong>Indice : la reprise échoue</strong></summary>
+
+* **« AWS refuse l'accès » dans CloudShell** : la session n'est pas démarrée ou l'onglet CloudShell est ancien. Refaites les étapes 1 et 2.
+* **Nœuds `NotReady` après 5 minutes** : `bootstrap kubectl get pods -n kube-system` dans CloudShell, puis relancez `bootstrap cluster-create`.
+* **Erreur `x509` ou kubeconfig perdu** : refaites les étapes 6 et 7 de l'exercice 2.
+
+</details>
 
 ---
 

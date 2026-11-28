@@ -1,6 +1,6 @@
 #!/bin/bash
 # ==============================================================================
-# Atelier 00 : pilote l'instance « bootstrap » depuis AWS CloudShell
+# Atelier 01, exercice 2 : pilote l'instance « bootstrap » depuis AWS CloudShell
 #
 # Installé dans CloudShell par launch-bootstrap.sh sous le nom « bootstrap ».
 # Passe par EC2 Instance Connect : une clé SSH propre à CloudShell est poussée
@@ -54,8 +54,10 @@ done
 aws ec2-instance-connect send-ssh-public-key --instance-id "$ID" \
   --instance-os-user "$OS_USER" --ssh-public-key "file://${KEY}.pub" >/dev/null
 
-TTY=(-t)
-[ -t 0 ] || TTY=(-T)
+# Pseudo-terminal seulement en usage interactif : une sortie redirigée
+# (bootstrap cat fichier > copie) doit rester intacte, sans \r ajoutés
+TTY=(-T)
+[ -t 0 ] && [ -t 1 ] && TTY=(-t)
 
 case "${1:-}" in
   "")

@@ -43,7 +43,7 @@ $WingetIds = [ordered]@{ terraform = "HashiCorp.Terraform"; aws = "Amazon.AWSCLI
 foreach ($tool in $WingetIds.Keys) {
   if (Get-Command $tool -ErrorAction SilentlyContinue) { Write-Host "   $tool : OK"; continue }
   if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
-    Stop-Script "$tool est absent et winget n'est pas disponible : installez-le (Atelier 01, exercice 2, étape 3)."
+    Stop-Script "$tool est absent et winget n'est pas disponible : installez-le (voir docs/cluster-aws-express.md)."
   }
   Write-Host "   $tool absent : installation via winget..." -ForegroundColor Yellow
   & winget install -e --id $WingetIds[$tool] --accept-source-agreements --accept-package-agreements --silent
@@ -131,7 +131,7 @@ if ($stopped -and $stopped.Trim()) {
 }
 
 & terraform "-chdir=$TfDir" apply -auto-approve -input=false
-if ($LASTEXITCODE -ne 0) { Stop-Script "terraform apply a échoué (voir les indices de l'Atelier 01, exercice 2, étape 6)." }
+if ($LASTEXITCODE -ne 0) { Stop-Script "terraform apply a échoué (voir les indices de l'Atelier 01, exercice 2, étape 5)." }
 
 $CtrlIp = (& terraform "-chdir=$TfDir" output -raw control_plane_public_ip).Trim()
 $W1Ip   = (& terraform "-chdir=$TfDir" output -raw worker_1_public_ip).Trim()

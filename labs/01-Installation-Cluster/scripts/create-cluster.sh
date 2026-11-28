@@ -46,7 +46,7 @@ ok() { printf '   \033[32m%s\033[0m\n' "$1"; }
 step 1 "Vérification des outils (terraform, aws, ssh, kubectl)"
 # ------------------------------------------------------------------------------
 for tool in terraform aws ssh scp; do
-  command -v "$tool" >/dev/null || die "$tool est absent : installez-le (Atelier 01, exercice 2, étape 3), puis relancez."
+  command -v "$tool" >/dev/null || die "$tool est absent : installez-le (voir docs/cluster-aws-express.md), puis relancez."
   echo "   $tool : OK"
 done
 HAS_KUBECTL=1
@@ -113,7 +113,7 @@ if [ -n "${stopped//[[:space:]]/}" ]; then
 fi
 
 terraform -chdir="$TF_DIR" apply -auto-approve -input=false \
-  || die "terraform apply a échoué (voir les indices de l'Atelier 01, exercice 2, étape 6)."
+  || die "terraform apply a échoué (voir les indices de l'Atelier 01, exercice 2, étape 5)."
 
 CTRL_IP="$(terraform -chdir="$TF_DIR" output -raw control_plane_public_ip)"
 W1_IP="$(terraform -chdir="$TF_DIR" output -raw worker_1_public_ip)"

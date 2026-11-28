@@ -1,14 +1,14 @@
 #!/bin/bash
 # ==============================================================================
-# Atelier 00 : lance l'instance EC2 « bootstrap » avec l'AWS CLI
+# Atelier 01, exercice 2 : lance l'instance EC2 « bootstrap » avec l'AWS CLI
 #
 # À exécuter dans AWS CloudShell (console AWS > icône >_ en haut) : l'AWS CLI
 # et les identifiants du Learner Lab y sont déjà présents. Rien à installer.
 #
-#   curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/00-Installation-Environnement/scripts/launch-bootstrap.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | bash
 #
 # Options (après « | bash -s -- ») :
-#   --tools-only        installe les outils sans créer le cluster (Atelier 01 pas à pas)
+#   --tools-only        installe les outils sans créer le cluster 
 #   --type <type>       type d'instance (défaut : t3.large ; t3.medium sans Minikube)
 #   --region <région>   us-east-1 ou us-west-2 (défaut : région de CloudShell)
 #   --destroy           résilie bootstrap et supprime son groupe de sécurité
@@ -28,8 +28,8 @@ SG_NAME="bootstrap-sg"
 PROJECT_TAG="Kubernetes-Bootstrap"
 PROFILE="LabInstanceProfile"
 REPO_URL="https://github.com/Rym28/Formation-Kubernetes---Doussou.git"
-RAW_URL="https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/00-Installation-Environnement/scripts"
-INSTALL_SCRIPT="/home/ubuntu/formation/labs/00-Installation-Environnement/scripts/bootstrap-ec2.sh"
+RAW_URL="https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts"
+INSTALL_SCRIPT="/home/ubuntu/formation/labs/01-Installation-Cluster/scripts/bootstrap-ec2.sh"
 
 while [ $# -gt 0 ]; do
   case "$1" in
