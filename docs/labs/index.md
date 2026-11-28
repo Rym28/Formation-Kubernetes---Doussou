@@ -23,24 +23,33 @@ Dans chaque atelier, vous trouverez des blocs d'indices progressifs pliables :
 
 ## Parcours des Ateliers
 
-### Partie 1 — Déploiement du Cluster & Fondations (Jour 1)
+### Jour 1 — Fondamentaux : Cluster, Pods & Déploiements
 
 | Atelier | Titre de l'atelier | Concepts Clés Traités |
 | :---: | :--- | :--- |
-| **[Atelier 01](01-provisionnement-cluster.md)** | **Installation du Cluster** | Ex. 1 : cluster local Minikube. Ex. 2 : poste de travail EC2 `bootstrap` lancé depuis AWS CloudShell (rôle IAM `LabInstanceProfile`, aucun identifiant à copier), qui crée par script le cluster multi-nœuds Kubeadm (Terraform, `kubeadm init`/`join`, Calico, Ingress NGINX, Helm) ; pilotage et budget depuis CloudShell. |
-| **[Atelier 02](02-pods-trois-briques.md)** | **Les Pods : les Trois Briques du Campus Summer Portal** | Manifest d'un Pod, cycle de vie, `describe`, `port-forward`, diagnostic d'une erreur classique, flux déclaratif `--dry-run=client`, `kubectl exec`, limites du pod isolé. |
-| **[Atelier 03](03-deploiements-resilience-rollback.md)** | **Déploiements — Résilience & Rollback** | Base PostgreSQL de développement, contrôleur `Deployment`, ReplicaSets, Self-healing, mise à l'échelle impérative et déclarative, RollingUpdate (`maxSurge`/`maxUnavailable`), historique des révisions et Rollback. |
-| **[Atelier 04](04-reseau-services-dns.md)** | **Réseau, Services & Découverte DNS** | IP volatiles des pods, Service `ClusterIP` et Endpoints, découverte DNS, Service `NodePort` et ses 3 ports, accès depuis le navigateur. |
+| **[Atelier 01](01-provisionnement-cluster.md)** | **Installation du Cluster** | Ex. 1 : cluster local Minikube. Ex. 2 : poste de travail EC2 `bootstrap` lancé depuis AWS CloudShell (rôle IAM `LabInstanceProfile`, aucun identifiant à copier), qui crée par script le cluster multi-nœuds Kubeadm (Terraform, `kubeadm init`/`join`, Calico, Helm) ; pilotage et budget depuis CloudShell. |
+| **[Atelier 02](02-pods-trois-briques.md)** | **Les Pods : les Trois Briques du Campus Summer Portal** | Manifest d'un Pod, cycle de vie, `describe`, `port-forward`, diagnostic d'une erreur classique, flux déclaratif `--dry-run=client`, `kubectl exec`, limites du pod isolé, pilotage graphique avec Lens (FreeLens). |
+| **[Atelier 03](03-deploiements-resilience-rollback.md)** | **Déploiements — Résilience & Rollback** | Base PostgreSQL de développement, contrôleur `Deployment`, ReplicaSets, Self-healing, mise à l'échelle impérative et déclarative, RollingUpdate (`maxSurge`/`maxUnavailable`), historique des révisions et Rollback, tâches ponctuelles (`Job`) et planifiées (`CronJob`) : rapport des candidatures et sauvegarde de la base. |
 
 ---
 
-### Partie 2 — Persistance, Exploitation & Sécurité (Jour 2)
+### Jour 2 — Ressources : Services, Configuration, Stockage & Accès
 
 | Atelier | Titre de l'atelier | Concepts Clés Traités |
 | :---: | :--- | :--- |
-| **[Atelier 05](05-configuration-stockage-persistant.md)** | **Configuration & Stockage Persistant (PV / PVC / PostgreSQL)** | `ConfigMap` (literal/file), `Secret` encodé base64, `PersistentVolume` et `PersistentVolumeClaim`, PostgreSQL et crash-test de persistance SQL. |
-| **[Atelier 06](06-exploitation-observabilite-debugging.md)** | **Exploitation, Observabilité & Reverse Debugging** | `kubectl logs` et événements, `kubectl exec`, méthode de dépannage sur 3 incidents (`CrashLoopBackOff`, `OOMKilled`, Service sans réponse), Node Problem Detector et `cordon`, Metrics Server, Prometheus, Fluent Bit, Loki et Grafana, StackDriver. |
-| **[Atelier 07](07-securite-quotas-isolement-reseau.md)** | **Sécurité, Quotas & Isolement Réseau (NetworkPolicy)** | LimitRange et ResourceQuota, NetworkPolicies *Default Deny* et flux autorisés, ServiceAccount et RBAC (`kubectl auth can-i`), exposition réseau de l'API Server et d'etcd. |
+| **[Atelier 04](04-reseau-services-dns.md)** | **Réseau, Services & Découverte DNS** | IP volatiles des pods, Service `ClusterIP` et Endpoints, découverte DNS, Service `NodePort` et ses 3 ports, accès depuis le navigateur. |
+| **[Atelier 05](05-configuration-stockage-persistant.md)** | **Configuration & Stockage Persistant (PV / PVC / PostgreSQL)** | `ConfigMap` (literal/file), `Secret` encodé base64, `PersistentVolume` et `PersistentVolumeClaim`, PostgreSQL et crash-test de persistance SQL, `StorageClass` et provisionnement dynamique (sauvegardes planifiées conservées), `StatefulSet` et Service headless (bases de recette). |
+| **[Atelier 07](07-securite-quotas-isolement-reseau.md)** | **Ressources & Accès — Quotas, LimitRange et RBAC** | LimitRange et ResourceQuota (réserver et plafonner les ressources de calcul), ServiceAccount, Role et RoleBinding, audit des droits avec `kubectl auth can-i`. |
+
+---
+
+### Jour 3 — Gestion, Supervision & Projet
+
+| Atelier | Titre de l'atelier | Concepts Clés Traités |
+| :---: | :--- | :--- |
+| **[Atelier 06](06-exploitation-observabilite-debugging.md)** | **Exploitation, Observabilité & Reverse Debugging** | `kubectl logs` et événements, `kubectl exec`, méthode de dépannage (`CrashLoopBackOff`, `OOMKilled`), Node Problem Detector et `cordon`, Metrics Server, Prometheus et Grafana. |
+| **[Atelier 08](08-helm.md)** | **Helm — Packager et livrer le Campus Summer Portal** | Structure d'un chart (`Chart.yaml`, `values.yaml`, `templates/`), `helm template`, release, `helm install` / `upgrade` / `rollback` / `uninstall`, fichier de valeurs, template conditionnel (sauvegarde planifiée). |
+| **[Atelier 09](09-projet-recapitulatif.md)** | **Projet Récapitulatif — Le Campus Summer Portal en production** | Déploiement autonome en binôme dans `campus-prod` : socle (Secret, ConfigMap, quotas), base persistante, API avec sondes, NodePort, sauvegarde planifiée, auto-évaluation et crash-test. |
 
 ---
 

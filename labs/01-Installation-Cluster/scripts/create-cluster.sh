@@ -171,9 +171,9 @@ node "$CTRL_IP" "kubectl wait --for=condition=Ready nodes --all --timeout=600s" 
   || die "Les nœuds ne sont pas Ready après 10 min : kubectl get pods -n calico-system sur k8s-control."
 
 # ------------------------------------------------------------------------------
-step 7 "Composants de la formation (Helm, local-path, Ingress NGINX, alias k)"
+step 7 "Composants de la formation (Helm, local-path, alias k)"
 # ------------------------------------------------------------------------------
-node "$CTRL_IP" "kubectl get namespace ingress-nginx >/dev/null 2>&1 && echo '   Composants deja installes.' || bash /tmp/setup-addons.sh >/tmp/setup-addons.log 2>&1 || { tail -n 30 /tmp/setup-addons.log; exit 1; }" \
+node "$CTRL_IP" "kubectl get storageclass local-path >/dev/null 2>&1 && echo '   Composants deja installes.' || bash /tmp/setup-addons.sh >/tmp/setup-addons.log 2>&1 || { tail -n 30 /tmp/setup-addons.log; exit 1; }" \
   || die "setup-addons.sh a échoué (journal complet : /tmp/setup-addons.log sur k8s-control)."
 ok "Composants installés."
 
@@ -200,8 +200,6 @@ echo "  export KUBECONFIG=\"${KUBECONFIG_OUT}\""
 echo ""
 echo "SSH sur le control plane (Option B) :"
 echo "  ssh -i \"${KEY}\" ubuntu@${CTRL_IP}"
-echo ""
-echo "Ingress NGINX : http://${CTRL_IP}:30080"
 echo ""
 echo "Le soir : bash labs/01-Installation-Cluster/scripts/stop-session.sh"
 echo "Le matin : relancez simplement ce script (il redémarre les instances)."

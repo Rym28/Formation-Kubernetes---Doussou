@@ -375,6 +375,68 @@ Redémarrage possible : sur une base neuve, les deux pods créent les tables en 
 
 ---
 
+## Exercice 6 — Conserver les sauvegardes grâce au stockage dynamique
+
+### Étape 1 — StorageClass du cluster
+
+```bash
+kubectl get storageclass
+```
+
+* Cluster Kubeadm : `local-path (default)`, provisioner `rancher.io/local-path` (installé par `setup-addons.sh` à l'Atelier 01). Minikube : `standard (default)`, provisioner `k8s.io/minikube-hostpath`.
+* `RECLAIMPOLICY` = `Delete` : le PV est détruit avec son PVC. `pv-postgres` est en `Retain` : son contenu est conservé après suppression du PVC.
+* `VOLUMEBINDINGMODE` = `WaitForFirstConsumer` (`local-path`) ; `Immediate` sur Minikube.
+
+### Étape 2 — Demander le volume
+
+* Kubeadm : PVC `Pending`, aucun PV. `WaitForFirstConsumer` attend qu'un pod utilise le PVC pour créer le volume **sur le nœud où ce pod est placé** : avec un stockage local, un volume créé à l'avance pourrait se trouver sur un autre nœud que le pod.
+* Minikube (`Immediate`) : le PVC est `Bound` aussitôt.
+
+### Étape 3 — Sauvegarder sur le volume
+
+* PVC `Bound` ; PV nommé `pvc-<uid du PVC>`, créé par le provisioner `local-path` (pas par vous). Sur le nœud : `/opt/local-path-provisioner/pvc-…_campus-dev_campus-sauvegardes`.
+* Le dernier Job liste **plusieurs** fichiers `campus-AAAAMMJJ-HHMMSS.sql.gz` (le test manuel + un par déclenchement) : tous les pods montent le **même PVC**, les fichiers survivent aux pods qui les ont écrits.
+* Le mot de passe n'est plus dans le manifest : `PGPASSWORD` est lu par `secretKeyRef` dans `campus-db-credentials`. Le manifest peut être versionné sans risque.
+
+### Étape 4 — Libérer le volume
+
+* Le PV dynamique **disparaît** après la suppression du PVC (`reclaimPolicy: Delete`), données comprises.
+* `pv-postgres` est en `Retain` : une suppression accidentelle du PVC ne doit jamais effacer les candidatures ; l'administrateur décide de la suite. Pour des sauvegardes réelles, on choisirait aussi `Retain`, ou un stockage externe (S3, NFS).
+
+---
+
+## Exercice 7 — Bases de recette à identité stable (StatefulSet)
+
+### Étape 1 — Lire le manifest
+
+* `postgres` est un Service ClusterIP : une IP virtuelle unique qui **répartit** vers les pods. `campus-recette` est **headless** (`clusterIP: None`) : pas d'IP virtuelle, le DNS renvoie directement l'IP de chaque pod et crée un nom par pod. Le champ `serviceName: campus-recette` du StatefulSet y fait référence.
+* `volumes` du Deployment référence **un** PVC partagé par tous les pods ; `volumeClaimTemplates` est un **modèle** : un PVC par pod, soit 2 PVC. Les PV sont fournis dynamiquement par la StorageClass par défaut (exercice 6).
+
+### Étape 2 — Création ordonnée
+
+* Pods `campus-recette-0` puis `campus-recette-1`. Politique par défaut `OrderedReady` : le pod N+1 n'est créé que lorsque le pod N est `Running` **et** `Ready` (sonde `pg_isready`).
+* PVC `donnees-campus-recette-0` et `donnees-campus-recette-1` : `<nom du template>-<nom du pod>`. Chaque PVC est rattaché à un pod précis.
+
+### Étape 3 — Identité stable
+
+```text
+ equipe
+--------
+ stages
+(1 row)
+```
+
+* Le pod recréé s'appelle **`campus-recette-0`**, comme avant ; un pod de Deployment reçoit un nouveau suffixe aléatoire.
+* La ligne `stages` est toujours là : le nouveau pod a retrouvé **son** PVC, `donnees-campus-recette-0`.
+* `pg_isready` répond `campus-recette-0.campus-recette:5432 - accepting connections`. Modèle : `<pod>.<service headless>` (nom complet : `campus-recette-0.campus-recette.campus-dev.svc.cluster.local`).
+
+### Étape 4 — Réduire puis supprimer
+
+* La réduction supprime le pod au **plus grand numéro** : `campus-recette-1` (ordre inverse de la création).
+* Son PVC `donnees-campus-recette-1` est **conservé** : pour une application à état, les données valent plus que le pod. Une remontée à 2 réplicas recréerait `campus-recette-1` sur ce même volume. Il faut donc supprimer les PVC explicitement (`kubectl delete pvc -l app=campus-recette`).
+
+---
+
 ## Checklist de validation — commandes de contrôle
 
 ```bash

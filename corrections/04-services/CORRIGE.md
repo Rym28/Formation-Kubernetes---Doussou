@@ -185,7 +185,7 @@ postgres              ClusterIP   10.107.175.83   <none>        5432/TCP       7
 
 **4.** **`nodePort` (30088, sur le nœud) → `port` (80, sur le Service) → `targetPort` (8080, dans le pod).**
 
-Erreur fréquente : `nodePort: 30080` → `provided port is already allocated` (port réservé à l'Ingress NGINX). Une valeur hors de la plage 30000-32767 est refusée (`provided port is not in the valid range`).
+Erreur fréquente : un `nodePort` déjà pris par un autre Service du cluster (par exemple `30090`, si la release Helm de l'Atelier 08 tourne encore) → `provided port is already allocated`. Une valeur hors de la plage 30000-32767 est refusée (`provided port is not in the valid range`).
 
 ### Étape 3 — Accéder à l'application depuis votre navigateur
 

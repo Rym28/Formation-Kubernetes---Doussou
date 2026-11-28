@@ -1,6 +1,6 @@
 # Cluster AWS Academy en une commande
 
-Ce guide crée le **cluster de référence de la formation** sur AWS Academy (1 control plane, 2 workers, kubeadm, Calico, Ingress NGINX, StorageClass `local-path`) avec **une seule commande**. Votre seule action est de fournir vos identifiants AWS.
+Ce guide crée le **cluster de référence de la formation** sur AWS Academy (1 control plane, 2 workers, kubeadm, Calico, StorageClass `local-path`) avec **une seule commande**. Votre seule action est de fournir vos identifiants AWS.
 
 Le résultat est identique au cluster créé par l'instance `bootstrap` à l'[Atelier 01](labs/01-provisionnement-cluster.md) (exercice 2), qui lance ce même script : les ateliers 02 à 08 fonctionnent sans adaptation.
 
@@ -27,7 +27,7 @@ Le parcours de la formation reste l'**Atelier 01** : tout s'y fait depuis AWS Cl
 | 4 | Crée les 3 instances EC2 (ou redémarre celles arrêtées la veille) | 1 min |
 | 5 | Attend que `bootstrap.sh` ait installé containerd, kubeadm, kubelet et kubectl sur chaque nœud | 3 à 5 min |
 | 6 | `kubeadm init` + Calico sur `k8s-control`, puis `kubeadm join` sur les deux workers, et attend les 3 nœuds `Ready` | 2 à 3 min |
-| 7 | `setup-addons.sh` : Helm, StorageClass `local-path` (par défaut), Ingress NGINX (NodePort `30080`), alias `k` | 1 à 2 min |
+| 7 | `setup-addons.sh` : Helm, StorageClass `local-path` (par défaut), alias `k` | 1 à 2 min |
 | 8 | Copie le kubeconfig sur votre poste (`terraform/kubeconfig.yaml`) et affiche les nœuds | 10 s |
 
 Le script peut être **relancé à volonté** : chaque étape déjà faite est sautée.
@@ -204,4 +204,4 @@ cat /tmp/setup-addons.log                         # sur k8s-control : composants
 - [ ] `kubectl get nodes` affiche `k8s-control`, `k8s-worker-1` et `k8s-worker-2` à l'état `Ready`.
 - [ ] `kubectl get pods -n calico-system` : les pods `calico-node` sont `Running`.
 - [ ] `kubectl get storageclass` affiche `local-path (default)`.
-- [ ] `kubectl get pods -n ingress-nginx` : le contrôleur est `Running`.
+- [ ] `kubectl get storageclass` affiche `local-path (default)`.

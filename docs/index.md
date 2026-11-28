@@ -16,7 +16,7 @@ flowchart LR
     C --> D["04 · Services & DNS"]
 
     D --> E["05 · Configuration & Stockage Persistant"]
-    E --> G["07 · Sécurité, Quotas & Isolement Réseau"]
+    E --> G["07 · Ressources & Accès"]
     G --> F["06 · Exploitation & Reverse Debugging"]
 ```
 
@@ -76,15 +76,15 @@ flowchart LR
     
     ---
     
-    Logs et événements, `kubectl exec`, dépannage de 3 incidents, Node Problem Detector, Metrics Server, Prometheus, Fluent Bit, Loki et Grafana.
+    Logs et événements, `kubectl exec`, dépannage de 2 incidents, Node Problem Detector, Metrics Server, Prometheus et Grafana.
     
     [:octicons-arrow-right-24: Accéder à l'Atelier 06](labs/06-exploitation-observabilite-debugging.md)
 
--   :material-shield-lock: __Atelier 07 : Sécurité, Quotas & Isolement Réseau (NetworkPolicy)__
+-   :material-shield-lock: __Atelier 07 : Ressources & Accès — Quotas, LimitRange et RBAC__
     
     ---
     
-    LimitRange et ResourceQuota, NetworkPolicies Zéro-Trust, RBAC et ServiceAccounts, exposition réseau de l'API Server et d'etcd.
+    LimitRange et ResourceQuota, RBAC et ServiceAccounts : réserver les ressources de calcul et contrôler les accès à l'API.
     
     [:octicons-arrow-right-24: Accéder à l'Atelier 07](labs/07-securite-quotas-isolement-reseau.md)
 

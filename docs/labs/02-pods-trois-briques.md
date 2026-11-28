@@ -8,6 +8,7 @@
 * Générer un manifest déclaratif avec `--dry-run=client -o yaml`.
 * Inspecter l'intérieur du conteneur avec `kubectl exec`.
 * Constater les limites de résilience d'un Pod isolé (*bare pod*).
+* Piloter le cluster en mode graphique avec **Lens (FreeLens)** et faire le lien entre chaque action et sa commande `kubectl`.
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
@@ -428,6 +429,61 @@ Pour qu'un pod supprimé soit recréé automatiquement, il faut le confier à un
 
 ---
 
+## Exercice 7 : Piloter le cluster en mode graphique avec Lens (FreeLens)
+
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+
+[**FreeLens**](https://freelensapp.github.io/), version libre de Lens, est une interface graphique installée sur **votre poste**. Comme `kubectl`, elle s'adresse à l'**API Server** avec votre **kubeconfig** : chaque clic correspond à une commande que vous connaissez déjà.
+
+</div>
+
+### Étape 1 : Installer FreeLens et ouvrir Minikube
+
+1. Installez FreeLens depuis [freelensapp.github.io](https://freelensapp.github.io/), puis lancez-le.
+2. FreeLens lit automatiquement votre kubeconfig (`~/.kube/config`, celui que `minikube start` a complété) : ouvrez **Catalog → Clusters**, puis le cluster **minikube**.
+3. En haut de la liste des ressources, choisissez le namespace **`campus-dev`**.
+
+![Cluster connecté dans FreeLens](img/freelens-cluster.png)
+
+<details class="tip" markdown>
+<summary><strong>Indice : le cluster minikube n'apparaît pas ou ne répond pas</strong></summary>
+
+* Vérifiez que Minikube tourne : `minikube status`, sinon `minikube start`.
+* Ajoutez le fichier à la main : **File → Preferences → Kubernetes → Kubeconfig Syncs → Sync file(s)**, puis sélectionnez `~/.kube/config` (Windows : `C:\Users\<vous>\.kube\config`).
+
+</details>
+
+### Étape 2 : Retrouver les commandes de l'atelier
+
+Recréez le pod du frontend, supprimé à l'exercice 6, avec la commande de l'étape 3 de l'exercice 5. Retrouvez-le dans FreeLens, puis comparez :
+
+| Dans FreeLens | Équivalent `kubectl` |
+| :--- | :--- |
+| **Workloads → Pods** : liste, statut, nœud | `kubectl get pods -o wide` |
+| Clic sur le pod : détails et **Events** | `kubectl describe pod` |
+| Icône **Logs** du pod | `kubectl logs` |
+| Icône **Shell** du pod | `kubectl exec -it … -- sh` |
+| Menu **⋮** → **Delete** | `kubectl delete pod` |
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Dans le détail du pod `campus-frontend`, retrouvez son image, son IP et les événements de son démarrage. Sont-ils identiques à ceux de `kubectl describe pod campus-frontend` ?
+2. Ouvrez un **Shell** dans le pod et lancez `cat /etc/hosts` : retrouvez-vous l'entrée `campus-backend` ajoutée par `hostAliases` (exercice 1) ?
+3. Supprimez le pod depuis FreeLens. Que montre `kubectl get pods` ? Le pod revient-il, cette fois encore ?
+
+</div>
+
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Le même outil pour le cluster multi-nœuds</strong></p>
+
+FreeLens pilote aussi le cluster Kubeadm de l'Atelier 01 : synchronisez le fichier `labs/01-Installation-Cluster/terraform/kubeconfig.yaml` (**File → Preferences → Kubernetes → Kubeconfig Syncs**). Vous pouvez ensuite l'utiliser dans tous les ateliers, en complément de `kubectl`.
+
+</div>
+
+---
+
 ## Critères de Validation (Checklist)
 
 - [ ] Votre namespace courant est `campus-dev` et tous vos objets y sont créés (aucun objet applicatif dans `default`).
@@ -436,3 +492,4 @@ Pour qu'un pod supprimé soit recréé automatiquement, il faut le confier à un
 - [ ] Vous maîtrisez la génération rapide de manifest avec `--dry-run=client -o yaml`.
 - [ ] Vous savez exécuter une commande à l'intérieur du conteneur avec `kubectl exec` et expliquer le rôle de `hostAliases` dans ce lab.
 - [ ] Vous avez constaté par vous-même l'absence de haute disponibilité d'un pod nu.
+- [ ] FreeLens affiche le cluster `minikube` et vous savez y retrouver les équivalents de `get`, `describe`, `logs`, `exec` et `delete`.

@@ -1,1 +1,0 @@
---8<-- "corrections/05-volumes-longue/CORRIGE.md"

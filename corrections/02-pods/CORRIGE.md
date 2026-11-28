@@ -170,3 +170,23 @@ kubectl get pods
 
 * Le pod **ne revient pas** : un Pod isolé (*bare pod*) n'est rattaché à aucun contrôleur. S'il plante, meurt ou est supprimé, il est définitivement perdu.
 * L'énoncé annonce ensuite les **Deployments** (Atelier 03) : en ouvrant l'atelier 03, on peut montrer que le Deployment (via son ReplicaSet) recrée le pod supprimé.
+
+---
+
+## Exercice 7 — Piloter le cluster en mode graphique avec Lens (FreeLens)
+
+### Étape 1 — Ouvrir Minikube
+
+FreeLens détecte les contextes de `~/.kube/config` : `minikube start` y a ajouté le contexte `minikube`, rien à importer. Si le cluster ne répond pas, Minikube est arrêté (`minikube start`).
+
+### Étape 2 — Retrouver les commandes de l'atelier
+
+```bash
+kubectl apply -f pod-frontend.yaml
+```
+
+1. Oui : image `regaieg/campus:frontend-1.0.0`, IP du pod et événements `Scheduled`, `Pulled`, `Created`, `Started` identiques à `kubectl describe pod campus-frontend`. FreeLens lit les mêmes objets que `kubectl`, par les mêmes appels à l'API Server, avec les droits du kubeconfig.
+2. Oui : la ligne `192.0.2.1 campus-backend` figure dans `/etc/hosts`, ajoutée par `hostAliases`. Le bouton **Shell** est l'équivalent de `kubectl exec -it campus-frontend -- sh`.
+3. `kubectl get pods` ne liste plus `campus-frontend`, et il ne revient pas : supprimer depuis l'interface envoie la même requête `DELETE` que `kubectl delete pod`, et un pod nu n'a aucun contrôleur pour le recréer (exercice 6).
+
+Point de vigilance à rappeler : les modifications faites dans l'interface (**Edit**) ne remplacent pas la correction du manifest versionné.

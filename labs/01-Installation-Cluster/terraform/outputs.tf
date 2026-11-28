@@ -32,16 +32,3 @@ output "ssh_control_plane_command" {
   description = "Commande SSH directe pour se connecter au poste de travail (control plane)"
   value       = "ssh -i labsuser.pem ubuntu@${aws_eip.control_plane_eip.public_ip}"
 }
-
-output "ingress_nodeport_url" {
-  description = "Point d'accès HTTP Ingress NodePort fixe (Control Plane)"
-  value       = "http://${aws_eip.control_plane_eip.public_ip}:30080"
-}
-
-output "ingress_nodeport_worker_urls" {
-  description = "Points d'accès HTTP Ingress NodePort sur les workers"
-  value = [
-    "http://${aws_instance.worker_1.public_ip}:30080",
-    "http://${aws_instance.worker_2.public_ip}:30080"
-  ]
-}

@@ -5,9 +5,7 @@
 * Exécuter une commande dans un conteneur avec `kubectl exec` pour vérifier la configuration qu'il a reçue.
 * Appliquer une méthode de dépannage, du général au détail, sur 2 incidents classiques : `CrashLoopBackOff` et `OOMKilled`.
 * Détecter une panne du système d'un nœud avec **Node Problem Detector** et retirer ce nœud du service (`kubectl cordon`).
-* Mesurer la consommation avec **Metrics Server** (`kubectl top`), collecter métriques et logs avec **Prometheus**, **Fluent Bit** et **Loki**, et les consulter dans **Grafana**.
-* *(Optionnel)* Superviser et dépanner le cluster depuis votre poste avec l'IDE graphique **FreeLens**, connecté par votre kubeconfig.
-* Situer cette pile par rapport aux services managés des clouds, dont **StackDriver** (aujourd'hui Google Cloud Observability).
+* Mesurer la consommation avec **Metrics Server** (`kubectl top`), collecter les métriques avec **Prometheus** et les consulter dans **Grafana**.
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
@@ -21,7 +19,7 @@ Les commandes de cet atelier sont **rigoureusement identiques** sous **Windows (
 
 Node Problem Detector surveille les **workers**, et l'étape 3 de l'exercice 3 en retire un du service : réalisez ce lab sur ce cluster, piloté au choix :
 
-* **Option A (Recommandée - Confort DevOps Local) :** depuis votre machine locale, avec votre `kubectl` et votre `kubeconfig`. Dans **chaque nouveau terminal**, placé à la racine du dépôt, pointez d'abord `kubectl` vers le fichier `kubeconfig.yaml` récupéré à l'étape 1 de l'exercice 4 de l'Atelier 01 :
+* **Option A (Recommandée - Confort DevOps Local) :** depuis votre machine locale, avec votre `kubectl` et votre `kubeconfig`. Dans **chaque nouveau terminal**, placé à la racine du dépôt, pointez d'abord `kubectl` vers le fichier `kubeconfig.yaml` récupéré à l'étape 6 de l'exercice 2 de l'Atelier 01 :
     * Windows (PowerShell) : `$env:KUBECONFIG = "$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"`
     * Linux / macOS (Bash) : `export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml`
     * Vérification : `kubectl get nodes` doit afficher les 3 nœuds à l'état `Ready`.
@@ -41,11 +39,11 @@ Ce lab est **indépendant des autres** : son étape 0 crée `campus-dev` s'il n'
 ---
 
 ## Contexte Métier
-Le Campus Summer Portal est en production. L'administrateur doit trouver la cause d'une panne de pod ou de nœud, puis suivre en continu la consommation et les logs de tout le cluster. Il se pose trois questions ; on commence toujours par `kubectl`, puis on outille : historique, alertes, tableaux de bord.
+Le Campus Summer Portal est en production. L'administrateur doit trouver la cause d'une panne de pod ou de nœud, puis suivre en continu la consommation et les logs de tout le cluster. Il se pose trois questions ; on commence toujours par `kubectl`, puis on outille : historique des métriques et tableaux de bord.
 
 | Question | Outils de base | Outils de supervision |
 | :--- | :--- | :--- |
-| **Logs** : que raconte l'application ? | `kubectl logs`, `kubectl exec` | Fluent Bit + Loki |
+| **Logs** : que raconte l'application ? | `kubectl logs`, `kubectl exec` | — |
 | **État** : le nœud est-il sain ? | `kubectl describe node`, événements | Node Problem Detector |
 | **Métriques** : combien consomme-t-elle ? | `kubectl top` (Metrics Server) | Prometheus + Grafana |
 
@@ -79,7 +77,7 @@ Créez le namespace `campus-dev` s'il n'existe pas encore, sélectionnez-le, pui
 kubectl create namespace campus-dev --dry-run=client -o yaml | kubectl apply -f -   # sans effet s'il existe déjà
 kubectl config set-context --current --namespace=campus-dev
 kubectl create secret generic campus-db-credentials --from-literal=POSTGRES_DB=campus --from-literal=POSTGRES_USER=campus --from-literal='POSTGRES_PASSWORD=CampusSecret2026!' --dry-run=client -o yaml | kubectl apply -f -
-kubectl delete networkpolicy,resourcequota,limitrange --all   # contraintes de l'Atelier 07 : elles bloqueraient les incidents simulés
+kubectl delete resourcequota,limitrange --all   # contraintes de l'Atelier 07 : elles bloqueraient les incidents simulés
 kubectl apply -f "labs/06-Administration & Supervision/starter/"
 kubectl rollout status deployment/campus-postgres --timeout=180s
 kubectl rollout status deployment/campus-backend --timeout=300s
@@ -103,10 +101,10 @@ kubectl delete pv pv-postgres --ignore-not-found   # le PV n'appartient à aucun
 
 Placez-vous ensuite dans le dossier du lab, qui contient les fichiers `manifests/`, `npd/` et `monitoring/` utilisés plus loin : `cd "labs/06-Administration & Supervision"` (Option A) ou `cd ~/"labs/06-Administration & Supervision"` (Option B).
 
-Lancez enfin **dès maintenant** la pile de supervision de l'exercice 4. Elle télécharge ses images et démarre pendant que vous faites les exercices 1 à 3 ; elle enregistrera aussi les logs des incidents de l'exercice 2. Inutile d'attendre : passez directement à l'exercice 1.
+Lancez enfin **dès maintenant** la pile de supervision de l'exercice 4. Elle télécharge ses images et démarre pendant que vous faites les exercices 1 à 3. Inutile d'attendre : passez directement à l'exercice 1.
 
 ```bash
-kubectl apply -f monitoring/00-namespace.yaml -f monitoring/01-metrics-server.yaml -f monitoring/02-loki.yaml -f monitoring/03-fluentbit.yaml -f monitoring/04-prometheus.yaml -f monitoring/05-grafana.yaml
+kubectl apply -f monitoring/00-namespace.yaml -f monitoring/01-metrics-server.yaml -f monitoring/04-prometheus.yaml -f monitoring/05-grafana.yaml
 ```
 
 ---
@@ -158,7 +156,7 @@ kubectl get events --sort-by=.metadata.creationTimestamp
 
 Un pod crée successivement les événements `Scheduled` (placé sur un nœud), `Pulled` (image disponible), `Created` puis `Started` (conteneur lancé).
 
-Les logs d'un pod **meurent avec lui**. En production, on les centralise hors du cluster : c'est le rôle de Fluent Bit et Loki (exercice 4).
+Les logs d'un pod **meurent avec lui**. En production, on les recopie hors du cluster avec un outil de centralisation des logs.
 
 </details>
 
@@ -327,19 +325,18 @@ kubectl uncordon k8s-worker-1
 
 ---
 
-## Exercice 4 : Mesurer la consommation et centraliser les logs
+## Exercice 4 : Mesurer la consommation avec Prometheus et Grafana
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
-Pour suivre un cluster en continu, il faut collecter régulièrement les **métriques** (mémoire, CPU…) et les **logs** de tous les conteneurs, les conserver, et pouvoir les consulter après coup. C'est le rôle d'une pile de supervision.
+Pour suivre un cluster en continu, il faut collecter régulièrement les **métriques** (mémoire, CPU…) de tous les conteneurs, les conserver, et pouvoir les consulter après coup. C'est le rôle d'une pile de supervision.
 
 </div>
 
 | | Collecte | Stockage dans le temps | Consultation |
 | :--- | :--- | :--- | :--- |
 | **Métriques** | **Metrics Server** : consommation actuelle, affichée par `kubectl top` (pas installé par défaut avec kubeadm) | **Prometheus** | **Grafana** |
-| **Logs** | **Fluent Bit** : un agent par nœud (DaemonSet) | **Loki** | **Grafana** |
 
 ### Étape 1 : Vérifier la pile de supervision
 
@@ -353,15 +350,15 @@ kubectl get pods -n kube-system -l k8s-app=metrics-server
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Tous les pods sont-ils `Running` ? Quel objet Kubernetes a créé les pods `fluent-bit` ?
-2. Combien de pods `fluent-bit` voyez-vous ? NPD (exercice 3) n'en a que 2 : pourquoi Fluent Bit en a-t-il un de plus ?
+1. Tous les pods sont-ils `Running` ? Quels outils de la pile reconnaissez-vous ?
+2. Pourquoi Metrics Server est-il placé dans `kube-system`, et non dans `monitoring` ?
 
 </div>
 
 <details class="tip" markdown>
 <summary><strong>Indice : aucun pod dans <code>monitoring</code></strong></summary>
 
-Vous avez sauté la dernière commande de l'étape 0 : lancez-la maintenant et attendez que les pods soient `Running` (1 à 2 minutes). Fluent Bit ne collecte que les lignes écrites **après** son démarrage : rejouez `crash-app` (étape 1 de l'exercice 2) pour avoir des logs à retrouver à l'étape 3.
+Vous avez sauté la dernière commande de l'étape 0 : lancez-la maintenant et attendez que les pods soient `Running` (1 à 2 minutes).
 
 </details>
 
@@ -383,27 +380,19 @@ kubectl top pods
 
 </div>
 
-### Étape 3 : Consulter métriques et logs dans Grafana
+### Étape 3 : Consulter les métriques dans Grafana
 
-Ouvrez **`http://<IP_PUBLIQUE_CONTROL>:30300`** (`control_plane_public_ip` de `terraform output`, la même IP que dans votre kubeconfig ; un NodePort répond sur tous les nœuds) et connectez-vous avec `admin` / `admin2026`. Grafana est déjà relié à Prometheus et à Loki. Ouvrez le menu **Explore**, puis :
+Ouvrez **`http://<IP_PUBLIQUE_CONTROL>:30300`** (`control_plane_public_ip` de `terraform output`, la même IP que dans votre kubeconfig ; un NodePort répond sur tous les nœuds) et connectez-vous avec `admin` / `admin2026`. Grafana est déjà relié à Prometheus. Ouvrez le menu **Explore**, choisissez la source **Prometheus** et exécutez cette requête, qui additionne la mémoire utilisée par les conteneurs de `campus-dev`, pod par pod :
 
-* choisissez la source **Prometheus** et exécutez cette requête, qui additionne la mémoire utilisée par les conteneurs de `campus-dev`, pod par pod :
-
-    ```promql
-    sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) by (pod)
-    ```
-
-* choisissez ensuite la source **Loki** et exécutez cette requête, qui sélectionne les logs du pod `crash-app` de l'exercice 2 (`kubectl run` lui a posé le label `run=crash-app`) :
-
-    ```logql
-    {run="crash-app"}
-    ```
+```promql
+sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) by (pod)
+```
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. Combien de courbes affiche la requête Prometheus ? Retrouvez-vous l'ordre de grandeur de `kubectl top pods` ?
-2. Dans Loki, retrouvez-vous les messages `Demarrage` et `Erreur fatale` de `crash-app` ? Ce pod a été supprimé à l'exercice 2 : pourquoi `kubectl logs crash-app` ne peut-il plus les afficher ?
+2. Contrairement à `kubectl top`, que permet Prometheus en plus ? Élargissez la période affichée (en haut à droite) pour répondre.
 
 </div>
 
@@ -412,60 +401,8 @@ Ouvrez **`http://<IP_PUBLIQUE_CONTROL>:30300`** (`control_plane_public_ip` de `t
 
 * Utilisez l'IP **publique** du control plane : c'est une Elastic IP, fixe d'une session AWS à l'autre. Celles des workers changent à chaque redémarrage, et `terraform output` peut alors afficher d'anciennes valeurs.
 * Si le port 30300 est filtré par votre réseau d'entreprise (Option A) : `kubectl port-forward svc/grafana 3000:3000 -n monitoring`, puis `http://localhost:3000`.
-* Loki vide : Fluent Bit ne collecte que les logs écrits après son démarrage (étape 0). Élargissez la période en haut à droite (*Last 15 minutes* → *Last 1 hour*).
 
 </details>
-
-<div class="admonition info" markdown>
-<p class="admonition-title"><strong>StackDriver et les clouds</strong></p>
-
-Sur un cluster managé, cette pile est fournie par le cloud. Chez Google, ce service s'appelait **StackDriver** ; il se nomme aujourd'hui **Google Cloud Observability** (Cloud Logging pour les logs, Cloud Monitoring pour les métriques) et il est activé par défaut sur GKE. Les équivalents sont **CloudWatch** chez AWS et **Azure Monitor** chez Microsoft. Les principes sont les mêmes : un agent par nœud collecte logs et métriques, une interface les interroge.
-
-</div>
-
----
-
-## Exercice 5 (optionnel, ~10 min) : Superviser le cluster avec FreeLens
-
-<div class="admonition abstract" markdown>
-<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
-
-[**FreeLens**](https://freelensapp.github.io/) est une interface graphique installée sur **votre poste**. Comme `kubectl`, elle se connecte à l'API Server avec votre **kubeconfig** : elle affiche en clics ce que vous avez fait en ligne de commande.
-
-</div>
-
-### Étape 1 : Installer FreeLens et le connecter au cluster
-
-1. Installez FreeLens depuis [freelensapp.github.io](https://freelensapp.github.io/), puis lancez-le.
-2. Donnez-lui votre kubeconfig, `labs/01-Installation-Cluster/terraform/kubeconfig.yaml` (Atelier 01), au choix :
-    * **File → Preferences → Kubernetes → Kubeconfig Syncs → Sync file(s)**, puis sélectionnez le fichier (recommandé : FreeLens suit le fichier quand vous le régénérez avec `get-kubeconfig`) ;
-    * ou **Catalog → + → Add from kubeconfig**, puis collez le contenu du fichier.
-3. Ouvrez le cluster dans **Catalog → Clusters** et choisissez le namespace `campus-dev`.
-
-![Cluster connecté dans FreeLens](img/freelens-cluster.png)
-
-<details class="tip" markdown>
-<summary><strong>Indice : FreeLens ne se connecte pas</strong></summary>
-
-* Testez le même fichier avec `kubectl get nodes`. S'il échoue aussi, l'IP publique a changé : régénérez le kubeconfig avec `get-kubeconfig`.
-* Sinon, votre réseau bloque le port 6443 (fréquent en Option B) : contentez-vous de Grafana.
-
-</details>
-
-### Étape 2 : Retrouver les commandes du lab
-
-| Dans FreeLens | Équivalent `kubectl` |
-| :--- | :--- |
-| **Workloads → Pods**, clic sur un pod : état, **Events**, icônes **Logs** et **Shell** | `get pods`, `describe pod`, `logs`, `exec -it` |
-| **Nodes**, clic sur un nœud : **Conditions** ; menu **⋮** → **Cordon** / **Uncordon** | `describe node`, `cordon` / `uncordon` |
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Rejouez `crash-app` (étape 1 de l'exercice 2) : où lisez-vous dans FreeLens qu'il redémarre en boucle, et son message `Erreur fatale` ?
-2. Faites **Cordon** sur `k8s-worker-1` depuis FreeLens : que renvoie `kubectl get nodes` ? Remettez le nœud en service avec **Uncordon**.
-
-</div>
 
 ---
 
@@ -476,6 +413,4 @@ Sur un cluster managé, cette pile est fournie par le cloud. Chez Google, ce ser
 - [ ] Vous avez diagnostiqué `CrashLoopBackOff` (`Exit Code`) et `OOMKilled` (`Reason`), en suivant la méthode get → describe → logs → exec → nœud.
 - [ ] Vous avez déployé Node Problem Detector, constaté la condition `KernelDeadlock=True` et retiré le nœud du service avec `kubectl cordon`, puis l'avez remis en service.
 - [ ] `kubectl top nodes` et `kubectl top pods` affichent la consommation (Metrics Server).
-- [ ] Vous avez retrouvé dans Grafana la mémoire des pods (Prometheus) et les logs du pod supprimé `crash-app` (Loki).
-- [ ] Vous savez citer l'équivalent managé de cette pile chez Google (StackDriver, aujourd'hui Google Cloud Observability), AWS et Azure.
-- [ ] *(Optionnel)* FreeLens est connecté au cluster par votre kubeconfig ; vous y avez suivi `crash-app` et fait `Cordon` / `Uncordon` sur un nœud.
+- [ ] Vous avez retrouvé dans Grafana la mémoire des pods de `campus-dev` (Prometheus).

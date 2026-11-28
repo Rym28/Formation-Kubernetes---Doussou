@@ -6,6 +6,7 @@
 * Déployer l'API `campus-backend` en haute disponibilité (plusieurs réplicas).
 * Configurer finement la stratégie de mise à jour progressive (*Rolling Update*) avec `maxSurge` et `maxUnavailable`.
 * Réagir à une livraison défectueuse : vérifier que `maxUnavailable: 0` préserve le service, puis revenir à une révision saine (*Rollback* ciblé).
+* Distinguer une application **à long terme** (Deployment) d'une tâche **à court terme** : rapport ponctuel avec un **Job**, sauvegarde planifiée avec un **CronJob**.
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
@@ -19,7 +20,7 @@ Toutes les commandes de cet atelier (`kubectl create deployment`, `kubectl scale
 
 Réalisez ce lab sur ce cluster, piloté au choix :
 
-* **Option A (Recommandée - Confort DevOps Local) :** depuis votre machine locale, avec votre `kubectl` et votre `kubeconfig`. Dans **chaque nouveau terminal**, placé à la racine du dépôt, pointez d'abord `kubectl` vers le fichier `kubeconfig.yaml` récupéré à l'étape 1 de l'exercice 4 de l'Atelier 01 :
+* **Option A (Recommandée - Confort DevOps Local) :** depuis votre machine locale, avec votre `kubectl` et votre `kubeconfig`. Dans **chaque nouveau terminal**, placé à la racine du dépôt, pointez d'abord `kubectl` vers le fichier `kubeconfig.yaml` récupéré à l'étape 6 de l'exercice 2 de l'Atelier 01 :
     * Windows (PowerShell) : `$env:KUBECONFIG = "$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"`
     * Linux / macOS (Bash) : `export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml`
     * Vérification : `kubectl get nodes` doit afficher les 3 nœuds à l'état `Ready`.
@@ -39,7 +40,7 @@ Ce lab est **indépendant des autres** : son étape 0 crée `campus-dev` s'il n'
 ---
 
 ## Contexte Métier
-L'API métier du campus (`campus-backend`) traite les offres de stages et les candidatures pour 25 000 étudiants. Elle ne peut souffrir d'aucune interruption de service. Vous devez la déployer sous forme d'un **Deployment** avec au moins 2 réplicas, vérifier sa résistance aux pannes, tester une montée de version applicative, ajuster les garde-fous de disponibilité et maîtriser la procédure d'urgence de retour en arrière.
+L'API métier du campus (`campus-backend`) traite les offres de stages et les candidatures pour 25 000 étudiants. Elle ne peut souffrir d'aucune interruption de service. Vous devez la déployer sous forme d'un **Deployment** avec au moins 2 réplicas, vérifier sa résistance aux pannes, tester une montée de version applicative, ajuster les garde-fous de disponibilité et maîtriser la procédure d'urgence de retour en arrière. Le service des stages vous demande enfin deux tâches qui ne tournent pas en permanence : un rapport des candidatures et une sauvegarde régulière de la base.
 
 * Image Backend v1 : `regaieg/campus:backend-1.0.0`
 * Port d'écoute : `8080`
@@ -587,6 +588,257 @@ kubectl rollout undo deployment/campus-backend
 
 ---
 
+## Exercice 5 : Tâches ponctuelles et planifiées avec Job et CronJob
+
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+
+Un **Deployment** gère une application **à long terme** : ses pods doivent tourner en permanence et sont recréés s'ils s'arrêtent. Un **Job** gère une tâche **à court terme** : son pod s'exécute jusqu'au succès, puis s'arrête. Un **CronJob** crée un Job à intervalles réguliers.
+
+</div>
+
+Le service des stages du campus a deux besoins qui ne sont pas des applications permanentes :
+
+* **ponctuellement**, un rapport du nombre de candidatures par statut ;
+* **régulièrement**, une sauvegarde de la base PostgreSQL du portail.
+
+Les deux tâches utilisent l'image `postgres:16-alpine`, qui contient les clients `psql` et `pg_dump`, et joignent la base par son Service `postgres`.
+
+### Étape 1 : Générer le Job du rapport de candidatures
+
+Générez le squelette du Job sans l'envoyer au cluster. Tout ce qui suit `--` est la commande exécutée par le conteneur :
+
+```bash
+kubectl create job campus-rapport-candidatures --image=postgres:16-alpine --dry-run=client -o yaml -- psql -h postgres -U campus -d campus -c "SELECT status, count(*) FROM candidate_applications GROUP BY status;" > job-rapport.yaml
+```
+
+Ouvrez `job-rapport.yaml` et complétez-le pour obtenir ce manifest (les lignes ajoutées sont commentées) :
+
+```yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: campus-rapport-candidatures
+  labels:
+    app: campus-rapport                # ajouté
+spec:
+  backoffLimit: 2                      # ajouté : 2 nouvelles tentatives au plus en cas d'échec
+  ttlSecondsAfterFinished: 600         # ajouté : Job et pod supprimés 10 min après la fin
+  template:
+    metadata:
+      labels:
+        app: campus-rapport            # ajouté
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: campus-rapport-candidatures
+        image: postgres:16-alpine
+        command:
+        - psql
+        - -h
+        - postgres
+        - -U
+        - campus
+        - -d
+        - campus
+        - -c
+        - SELECT status, count(*) FROM candidate_applications GROUP BY status;
+        env:                           # ajouté : mot de passe de la base de développement
+        - name: PGPASSWORD
+          value: "campus"              # en clair, comme postgres-dev.yaml : corrigé à l'Atelier 05
+        resources:                     # ajouté
+          requests:
+            cpu: 50m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 64Mi
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Quelle valeur de `restartPolicy` a été générée ? Pourquoi un Job n'accepte-t-il pas la valeur `Always`, celle des pods d'un Deployment ?
+2. Que fait Kubernetes si la commande `psql` échoue (code de retour différent de 0) ? Combien de pods au maximum seront créés avec `backoffLimit: 2` ?
+
+</div>
+
+### Étape 2 : Exécuter le Job et lire le rapport
+
+Appliquez le manifest, puis suivez le Job et son pod jusqu'à la fin :
+
+```bash
+kubectl apply -f job-rapport.yaml
+kubectl get job,pods -l app=campus-rapport
+```
+
+Quand la colonne `COMPLETIONS` affiche `1/1`, lisez le rapport :
+
+```bash
+kubectl logs job/campus-rapport-candidatures
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Quel statut affiche le pod une fois la tâche terminée ? Est-il recréé, comme un pod du backend que vous avez supprimé à l'exercice 2 ?
+2. Combien de candidatures compte chaque statut ? D'où viennent ces données ?
+3. Relancez `kubectl apply -f job-rapport.yaml` : un nouveau rapport est-il produit ? Comment obtenir un nouveau rapport ?
+
+</div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : le pod échoue avec <code>relation "candidate_applications" does not exist</code></strong></summary>
+
+La base de développement est vide : ses tables et ses données de démonstration sont créées par le backend **à son démarrage**. Si le pod `campus-postgres` a été recréé depuis (volume `emptyDir`), redémarrez le backend, attendez qu'il soit prêt, puis supprimez et relancez le Job :
+
+```bash
+kubectl rollout restart deployment/campus-backend
+kubectl rollout status deployment/campus-backend
+kubectl delete job campus-rapport-candidatures
+kubectl apply -f job-rapport.yaml
+```
+
+</details>
+
+### Étape 3 : Planifier la sauvegarde de la base avec un CronJob
+
+L'offre de stage « Sauvegarde PostgreSQL et restauration » du portail le rappelle : les candidatures doivent être sauvegardées régulièrement. Générez un CronJob qui lance `pg_dump` **toutes les 2 minutes** (en production, ce serait plutôt chaque nuit, par exemple `0 2 * * *`) :
+
+```bash
+kubectl create cronjob campus-sauvegarde --image=postgres:16-alpine --schedule="*/2 * * * *" --dry-run=client -o yaml -- sh -c "pg_dump -h postgres -U campus campus | gzip > /tmp/campus.sql.gz && ls -lh /tmp/campus.sql.gz" > cronjob-sauvegarde.yaml
+```
+
+Complétez `cronjob-sauvegarde.yaml` pour obtenir ce manifest :
+
+```yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: campus-sauvegarde
+  labels:
+    app: campus-sauvegarde             # ajouté
+spec:
+  schedule: "*/2 * * * *"
+  concurrencyPolicy: Forbid            # ajouté : jamais deux sauvegardes en même temps
+  successfulJobsHistoryLimit: 3        # ajouté : garde les 3 derniers Jobs réussis
+  failedJobsHistoryLimit: 1            # ajouté : et le dernier Job en échec
+  jobTemplate:
+    metadata:
+      labels:
+        app: campus-sauvegarde         # ajouté : étiquette recopiée sur chaque Job créé
+    spec:
+      backoffLimit: 1                  # ajouté
+      template:
+        metadata:
+          labels:
+            app: campus-sauvegarde     # ajouté
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: campus-sauvegarde
+            image: postgres:16-alpine
+            command:
+            - sh
+            - -c
+            - pg_dump -h postgres -U campus campus | gzip > /tmp/campus.sql.gz && ls -lh /tmp/campus.sql.gz
+            env:                       # ajouté
+            - name: PGPASSWORD
+              value: "campus"
+            resources:                 # ajouté
+              requests:
+                cpu: 50m
+                memory: 32Mi
+              limits:
+                cpu: 200m
+                memory: 64Mi
+```
+
+Appliquez-le :
+
+```bash
+kubectl apply -f cronjob-sauvegarde.yaml
+kubectl get cronjob campus-sauvegarde
+```
+
+<div class="admonition warning" markdown>
+<p class="admonition-title"><strong>Cette sauvegarde n'est pas encore conservée</strong></p>
+
+Le fichier `/tmp/campus.sql.gz` est écrit dans le conteneur : il disparaît avec le pod. Ce CronJob vérifie que la sauvegarde **fonctionne** et mesure sa taille ; l'Atelier 05 vous apprendra à l'écrire sur un **volume persistant**.
+
+</div>
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Lisez l'expression `*/2 * * * *` champ par champ (minute, heure, jour du mois, mois, jour de la semaine). Quelle expression lancerait la sauvegarde chaque nuit à 2 h ?
+2. Quelle chaîne d'objets le CronJob crée-t-il à chaque déclenchement ? Comparez-la à la chaîne Deployment → ReplicaSet → Pods de l'exercice 1.
+
+</div>
+
+### Étape 4 : Observer les sauvegardes, puis en déclencher une à la demande
+
+Suivez la création des Jobs pendant 4 à 5 minutes, puis quittez avec `Ctrl + C` :
+
+```bash
+kubectl get jobs -l app=campus-sauvegarde -w
+```
+
+Lisez le résultat de la dernière sauvegarde (remplacez `<nom-du-job>` par un nom affiché ci-dessus) :
+
+```bash
+kubectl logs job/<nom-du-job>
+```
+
+Avant une opération à risque, l'équipe veut une sauvegarde **immédiate**, sans attendre le prochain créneau. Créez un Job à partir du modèle du CronJob :
+
+```bash
+kubectl create job campus-sauvegarde-manuelle --from=cronjob/campus-sauvegarde
+kubectl logs job/campus-sauvegarde-manuelle
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Comment le nom des Jobs créés par le CronJob est-il construit ?
+2. Quelle taille fait la sauvegarde compressée ?
+3. Après plusieurs déclenchements, combien de Jobs réussis restent visibles ? Quel champ du manifest l'explique ?
+
+</div>
+
+### Étape 5 : Suspendre puis supprimer le CronJob
+
+Pendant une maintenance, on **suspend** une tâche planifiée sans la supprimer. Ajoutez `suspend: true` sous `spec` dans `cronjob-sauvegarde.yaml` (au même niveau que `schedule`), puis appliquez le fichier :
+
+```yaml
+spec:
+  schedule: "*/2 * * * *"
+  suspend: true
+```
+
+```bash
+kubectl apply -f cronjob-sauvegarde.yaml
+kubectl get cronjob campus-sauvegarde
+```
+
+Cette sauvegarde de démonstration ne sert plus : supprimez le Job manuel puis le CronJob, pour qu'ils ne perturbent pas les ateliers suivants (quotas de l'Atelier 07) :
+
+```bash
+kubectl delete job campus-sauvegarde-manuelle
+kubectl delete cronjob campus-sauvegarde
+kubectl get jobs -l app=campus-sauvegarde
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Quelle colonne de `kubectl get cronjob` montre la suspension ?
+2. Que renvoie la dernière commande ? Que sont devenus les Jobs créés par le CronJob ?
+
+</div>
+
+---
+
 ## Critères de Validation (Checklist)
 
 - [ ] `kubectl get deployment campus-backend` affiche `3/3` et votre fichier `deployment-backend.yaml` contient `replicas: 3` et la stratégie `RollingUpdate`.
@@ -595,3 +847,6 @@ kubectl rollout undo deployment/campus-backend
 - [ ] Vous savez changer le nombre de réplicas de façon impérative (`scale`) et déclarative (`apply`).
 - [ ] Vous savez calculer, pour une valeur de `maxSurge` et de `maxUnavailable`, le nombre minimal et maximal de pods pendant une mise à jour.
 - [ ] Vous maîtrisez les commandes d'urgence : `kubectl rollout status`, `kubectl rollout history` et `kubectl rollout undo`.
+- [ ] `kubectl logs job/campus-rapport-candidatures` affiche le nombre de candidatures par statut.
+- [ ] Vous savez lire une expression `schedule` de CronJob, déclencher un Job à la demande avec `--from=cronjob/…` et suspendre un CronJob.
+- [ ] `kubectl get cronjob` ne liste plus `campus-sauvegarde` (supprimé en fin d'exercice).

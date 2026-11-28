@@ -169,10 +169,10 @@ Comptez 3 minutes pour les outils, puis environ 10 minutes pour le cluster. Le s
 bootstrap "docker --version; minikube version --short; kubectl version --client; terraform version; helm version --short"
 bootstrap kubectl get nodes -o wide
 bootstrap kubectl get pods -n kube-system
-bootstrap kubectl get pods -n ingress-nginx
+bootstrap kubectl get storageclass
 ```
 
-Résultat attendu : les 3 nœuds sont `Ready`, les pods `calico-node`, `coredns` et le contrôleur Ingress NGINX sont `Running`.
+Résultat attendu : les 3 nœuds sont `Ready`, les pods `calico-node` et `coredns` sont `Running`, et la StorageClass `local-path` est marquée `(default)`.
 
 ```text
 NAME           STATUS   ROLES           AGE   VERSION
@@ -191,7 +191,7 @@ k8s-worker-2   Ready    <none>          4m    v1.30.x
 | Initialisation du Control Plane | `sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-cert-extra-sans=<IP_PUBLIQUE_CONTROL>` | `k8s-control` |
 | Plugin réseau (CNI) | `kubectl create -f …/calico.yaml` | `k8s-control` |
 | Raccordement des Workers | `sudo kubeadm join <IP_PRIVEE_CONTROL>:6443 --token … --discovery-token-ca-cert-hash sha256:…` (généré par `kubeadm token create --print-join-command`) | Les 2 workers |
-| Composants de la formation | `setup-addons.sh` (`local-path`, Ingress NGINX sur le NodePort `30080`, Helm, alias `k`) | `k8s-control` |
+| Composants de la formation | `setup-addons.sh` (StorageClass `local-path`, Helm, alias `k`) | `k8s-control` |
 | Kubeconfig | Copie de `/etc/kubernetes/admin.conf` dans `~/.kube/config` | `bootstrap` |
 
 Le script est relançable : chaque étape déjà faite est sautée.
@@ -313,7 +313,7 @@ Redéfinissez `KUBECONFIG` dans chaque nouveau terminal, depuis la racine du dé
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Ouvrir une application dans votre navigateur</strong></p>
 
-Les NodePorts du cluster Kubeadm (`30080`, `30088`…) sont ouverts sur Internet : utilisez `http://<IP publique d'un nœud>:30088`. Un `kubectl port-forward` lancé sur votre poste s'ouvre, lui, sur `http://localhost:<port>`.
+Les NodePorts du cluster Kubeadm (`30088`, `30090`…) sont ouverts sur Internet : utilisez `http://<IP publique d'un nœud>:30088`. Un `kubectl port-forward` lancé sur votre poste s'ouvre, lui, sur `http://localhost:<port>`.
 
 </div>
 
@@ -346,7 +346,7 @@ L'état Terraform du cluster (`terraform.tfstate`) et la clé SSH des nœuds son
 - [ ] `bootstrap aws sts get-caller-identity --query Arn --output text` (CloudShell) contient `LabRole`.
 - [ ] Depuis votre poste, `kubectl get nodes` affiche `k8s-control`, `k8s-worker-1` et `k8s-worker-2` à l'état `Ready`.
 - [ ] Depuis votre poste, `kubectl get pods -n kube-system` : `calico-node` et `coredns` sont `Running`.
-- [ ] Depuis votre poste, `kubectl get pods -n ingress-nginx` : le contrôleur est `Running`.
+- [ ] Depuis votre poste, `kubectl get storageclass` affiche `local-path (default)`.
 
 ---
 

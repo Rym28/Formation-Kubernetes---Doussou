@@ -252,6 +252,74 @@ kubectl rollout history deployment/campus-backend
 
 ---
 
+## Exercice 5 — Tâches ponctuelles et planifiées avec Job et CronJob
+
+### Étape 1 — Générer le Job du rapport
+
+* `kubectl create job` génère `restartPolicy: Never`. Un Job n'accepte que `Never` ou `OnFailure` : avec `Always`, le conteneur serait relancé même après un succès, et la tâche ne se terminerait jamais. Un Job doit pouvoir **finir**.
+* Si `psql` échoue, le pod passe en `Error` et le contrôleur de Job crée un **nouveau pod** (avec `Never`, il ne relance pas le même). Avec `backoffLimit: 2` : 1 pod initial + 2 nouvelles tentatives, soit **3 pods au maximum**, avec un délai croissant entre les essais ; le Job passe ensuite en échec (`BackoffLimitExceeded`).
+
+### Étape 2 — Exécuter le Job et lire le rapport
+
+```bash
+kubectl apply -f job-rapport.yaml
+kubectl get job,pods -l app=campus-rapport
+kubectl logs job/campus-rapport-candidatures
+```
+
+```text
+  status   | count
+-----------+-------
+ ACCEPTED  |     1
+ SUBMITTED |     1
+(2 rows)
+```
+
+* Le pod passe à `Completed` et **n'est pas recréé** : la tâche a réussi, le contrôleur de Job a atteint son objectif (`COMPLETIONS 1/1`). Un pod de Deployment supprimé est recréé car l'objectif d'un Deployment est un nombre de pods **en cours d'exécution**.
+* 1 candidature `ACCEPTED`, 1 `SUBMITTED` : ce sont les données de démonstration insérées par le backend à son premier démarrage (`SeedDataConfiguration`). L'ordre des lignes peut varier (pas de `ORDER BY`).
+* Réappliquer le manifest affiche `job.batch/campus-rapport-candidatures unchanged` : le Job existe et est terminé, rien n'est relancé (le modèle de pod d'un Job est d'ailleurs non modifiable). Pour un nouveau rapport : `kubectl delete job campus-rapport-candidatures` puis `kubectl apply -f job-rapport.yaml`, ou attendre la suppression automatique (`ttlSecondsAfterFinished: 600`). En pratique, un rapport récurrent devient un CronJob.
+
+### Étape 3 — Planifier la sauvegarde avec un CronJob
+
+| Champ | Valeur | Sens |
+| :--- | :--- | :--- |
+| minute | `*/2` | toutes les 2 minutes |
+| heure | `*` | toutes les heures |
+| jour du mois | `*` | tous les jours |
+| mois | `*` | tous les mois |
+| jour de la semaine | `*` | tous les jours de la semaine |
+
+* Chaque nuit à 2 h : `0 2 * * *`.
+* Chaîne d'objets : **CronJob → Job → Pod**. Comme le Deployment délègue au ReplicaSet, qui crée les pods, le CronJob délègue à un Job à chaque créneau, qui crée le pod. Différence : le ReplicaSet maintient des pods en vie, le Job exécute un pod jusqu'au succès.
+
+### Étape 4 — Observer les sauvegardes et en déclencher une à la demande
+
+```bash
+kubectl get jobs -l app=campus-sauvegarde -w
+kubectl logs job/<nom-du-job>
+kubectl create job campus-sauvegarde-manuelle --from=cronjob/campus-sauvegarde
+kubectl logs job/campus-sauvegarde-manuelle
+```
+
+* Nom des Jobs : `campus-sauvegarde-<horodatage>`, où le suffixe est l'heure planifiée exprimée **en minutes depuis le 1er janvier 1970** (par exemple `campus-sauvegarde-29408640`).
+* Le log affiche une ligne `ls -lh` du type `-rw-r--r-- 1 root root 2.1K … /tmp/campus.sql.gz` : quelques Ko, la base de démonstration est très petite.
+* Au plus **3 Jobs réussis** planifiés restent visibles : `successfulJobsHistoryLimit: 3` (les plus anciens sont supprimés automatiquement par le contrôleur de CronJob).
+
+### Étape 5 — Suspendre puis supprimer le CronJob
+
+```bash
+kubectl apply -f cronjob-sauvegarde.yaml   # avec suspend: true
+kubectl get cronjob campus-sauvegarde
+kubectl delete job campus-sauvegarde-manuelle
+kubectl delete cronjob campus-sauvegarde
+kubectl get jobs -l app=campus-sauvegarde
+```
+
+* La colonne `SUSPEND` passe à `True` : plus aucun Job n'est créé, mais l'historique et la planification sont conservés.
+* La dernière commande répond `No resources found` : les Jobs créés par le CronJob lui appartiennent (`ownerReferences`) et sont **supprimés avec lui**, ainsi que leurs pods (suppression en cascade). `kubectl create job --from=cronjob/…` rattache aussi le Job manuel au CronJob : on le supprime d'abord pour que la commande ne réponde pas `NotFound`.
+
+---
+
 ## État attendu de `deployment-backend.yaml` en fin de l'Atelier 03
 
 ```yaml

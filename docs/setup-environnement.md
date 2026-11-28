@@ -49,7 +49,7 @@ C'est l'environnement de référence de la formation : un vrai cluster **Kubeadm
 | Clé SSH | Paire `vockey` ; fichier `labsuser.pem` téléchargé depuis *AWS Details* de **votre** session et placé dans `labs/01-Installation-Cluster/terraform/` (ne jamais le partager ni le versionner) |
 | Provisionnement | Terraform (`labs/01-Installation-Cluster/terraform`) + script d'amorçage `bootstrap.sh` (containerd, kubeadm, kubelet, kubectl **v1.30**, clonage du dépôt dans `~/formation`, raccourci `~/labs`) |
 | Amorçage | `kubeadm init` sur `k8s-control`, CNI **Calico**, puis `kubeadm join` sur les workers |
-| Composants additionnels | `setup-addons.sh` : Helm 3, StorageClass `local-path` (par défaut), Ingress NGINX en NodePort (HTTP `30080`, HTTPS `30443`), alias `k` |
+| Composants additionnels | `setup-addons.sh` : Helm 3, StorageClass `local-path` (par défaut), alias `k` |
 | Accès depuis votre poste | `get-kubeconfig.ps1` / `get-kubeconfig.sh` génère `terraform/kubeconfig.yaml` (à ne jamais versionner) |
 | Budget | 50 $ pour toute la formation : éteignez les instances chaque soir avec `stop-session`, relancez-les avec `start-session`, et `terraform destroy` en fin de formation |
 
@@ -57,7 +57,7 @@ La procédure complète (Learner Lab, CloudShell, instance `bootstrap`, créatio
 
 Le même script `create-cluster` peut aussi être lancé depuis votre propre poste, avec vos identifiants AWS : voir [Cluster AWS en une commande](cluster-aws-express.md).
 
-> 💡 **Pourquoi pas k3s ou microk8s ?** Ces distributions « tout-en-un » masquent le plan de contrôle (Static Pods, `etcd`, certificats). Or l'Atelier 01 l'installe avec `kubeadm` et l'Atelier 07 (exercice 5) inspecte les manifests statiques d'`etcd` et de l'API Server : seul un cluster Kubeadm permet de les manipuler tels qu'ils existent en production.
+> 💡 **Pourquoi pas k3s ou microk8s ?** Ces distributions « tout-en-un » masquent le plan de contrôle. Or l'Atelier 01 construit le cluster avec `kubeadm`, l'outil de référence du projet Kubernetes : on y retrouve les composants étudiés en cours (API Server, etcd, scheduler, kubelet) tels qu'ils existent en production.
 
 ---
 
@@ -112,7 +112,6 @@ Sur le cluster Kubeadm, vérifiez également les composants installés par `setu
 
 ```bash
 kubectl get storageclass            # local-path (default)
-kubectl get pods -n ingress-nginx   # contrôleur Running
 ```
 
 ### Créer votre namespace de travail

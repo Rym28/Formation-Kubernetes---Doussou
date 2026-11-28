@@ -1,6 +1,6 @@
 # Corrigé — Atelier 06 : Exploitation, Observabilité & Reverse Debugging
 
-> 🔒 **Confidentiel formateur.** À diffuser en fin d'atelier uniquement. Énoncé : `labs/06-Administration & Supervision/README.md` (version **simplifiée** du 24/11/2026 : 4 exercices + exercice 5 FreeLens optionnel). La version longue d'origine (14 étapes) et son corrigé sont archivés dans `corrections/06-supervision-longue/`.
+> 🔒 **Confidentiel formateur.** À diffuser en fin d'atelier uniquement. Énoncé : `labs/06-Administration & Supervision/README.md` (version **simplifiée** du 24/11/2026 : 4 exercices ; l'ancien exercice 5 FreeLens est passé à l'Atelier 02, exercice 7, le 28/11/2026). La version longue d'origine (14 étapes) et son corrigé sont archivés dans `corrections/06-supervision-longue/`.
 
 Toutes les commandes s'exécutent depuis le dossier du lab (`cd "labs/06-Administration & Supervision"`), namespace courant `campus-dev`.
 
@@ -17,6 +17,8 @@ Toutes les commandes s'exécutent depuis le dossier du lab (`cd "labs/06-Adminis
 
 Simplification du 24/11/2026 (énoncé en vigueur) : exercices 1 (logs, événements) et 2 (`exec`) fusionnés en un exercice 1 de 3 étapes, sans la question `--previous` (pratiquée à l'exercice 2) ni l'étape `wget` du frontend (Atelier 04) ; incident C (Service au sélecteur faux, Atelier 04) retiré ; encadré « Pod privilégié » et question `drain` retirés (le `drain` reste dans l'encadré info) ; une seule requête Loki (`{run="crash-app"}`) ; tableau des outils condensé. FreeLens devient l'exercice 5 optionnel (~10 min, 2 étapes), avec deux façons de charger le kubeconfig. Les exercices 3, 4, 5 deviennent 2, 3, 4. Gain estimé : ~15 min (durée indicative **~1 h 05** sans FreeLens).
 
+Retrait du 28/11/2026 (programme Doussou Formation) : Fluent Bit, Loki et l'encadré StackDriver sont retirés de l'énoncé, ainsi que la source Loki de Grafana ; la pile de supervision se limite à Metrics Server, Prometheus et Grafana. Les mentions de Loki ci-dessous, dans l'historique des versions, sont conservées pour mémoire.
+
 Objectifs pédagogiques et outils manipulés inchangés. Seule la requête Loki de l'exercice 5 change : `{app="campus-frontend"}` après rechargement du portail, au lieu de `{app="campus-backend"}`, vide quand on sort de l'Atelier 07 (voir l'étape 3 de l'exercice 5).
 
 Temps mesurés sur le cluster (commandes seules, hors lecture et réponses) : étape 0 = 75 s en partant de zéro (backend prêt en 53 s), 14 s en sortant de l'Atelier 07 (starter `unchanged`, test du 23/11/2026 enchaîné 05 → 07 → 06), incidents A + B = 45 s, déploiement NPD = 14 s, injection + `cordon` = 10 s.
@@ -29,9 +31,9 @@ Commandes données dans l'énoncé. Attendu :
 
 * `secret/campus-db-credentials created` (ou `configured`), puis les objets du starter : `configmap/campus-config`, `persistentvolume/pv-postgres`, `persistentvolumeclaim/pvc-postgres`, les Deployments `campus-postgres`, `campus-backend` (2 réplicas), `campus-frontend` (2 réplicas) et les Services `postgres`, `campus-backend`, `campus-frontend-svc` (NodePort 30088).
 * `rollout status` du backend rend la main quand les sondes sont vertes (≈ 1 min).
-* La dernière commande crée le namespace `monitoring`, Metrics Server (dans `kube-system`), Loki, le DaemonSet Fluent Bit, Prometheus et Grafana. Le stagiaire n'attend pas : la pile démarre pendant les exercices 1 à 4.
+* La dernière commande crée le namespace `monitoring`, Metrics Server (dans `kube-system`), Prometheus et Grafana. Le stagiaire n'attend pas : la pile démarre pendant les exercices 1 à 4.
 
-Piège : `kubectl apply -f monitoring/` (dossier entier) échoue sur `monitoring/dashboard-kubernetes.json`, qui n'est pas un objet Kubernetes (`apiVersion not set, kind not set`) ; les autres fichiers sont tout de même appliqués. D'où la liste explicite des 6 fichiers.
+Piège : `kubectl apply -f monitoring/` (dossier entier) échoue sur `monitoring/dashboard-kubernetes.json`, qui n'est pas un objet Kubernetes (`apiVersion not set, kind not set`) ; les autres fichiers sont tout de même appliqués. D'où la liste explicite des 4 fichiers.
 
 Erreur fréquente : oublier le Secret. Les pods backend restent alors en `CreateContainerConfigError` (`secret "campus-db-credentials" not found`), visible avec `kubectl describe pod`.
 
@@ -60,7 +62,7 @@ kubectl get events --sort-by=.metadata.creationTimestamp
 
 Question fréquente : des événements `Warning  Unhealthy … Startup probe failed: … connection refused` apparaissent pour les pods backend récents (constaté le 23/11/2026). C'est normal : la sonde de démarrage interroge l'API toutes les 5 s pendant que Spring Boot démarre (≈ 55 s avec la limite CPU de 500m) ; elle tolère 36 échecs avant de redémarrer le conteneur.
 
-**2.** Non : les logs d'un pod sont stockés sur le nœud avec le conteneur et **disparaissent avec le pod**. Pour les conserver, il faut les centraliser hors du pod : agent de collecte sur chaque nœud (Fluent Bit) + stockage (Loki), vus à l'exercice 4. Les événements eux-mêmes ne sont conservés qu'une heure par défaut.
+**2.** Non : les logs d'un pod sont stockés sur le nœud avec le conteneur et **disparaissent avec le pod**. Pour les conserver, il faut les centraliser hors du pod avec un outil dédié (non traité dans cette formation). Les événements eux-mêmes ne sont conservés qu'une heure par défaut.
 
 ### Étape 3 — Vérifier la configuration reçue par le backend
 
@@ -205,11 +207,11 @@ kubectl get pods -n monitoring -o wide
 kubectl get pods -n kube-system -l k8s-app=metrics-server
 ```
 
-**1.** Oui : la pile a été lancée à l'étape 0 et tourne depuis (pods `Running` en ~65 s lors du test). Les pods `fluent-bit` ont été créés par un **DaemonSet** (comme NPD) ; `loki`, `prometheus` et `grafana` par des Deployments.
+**1.** Oui : la pile a été lancée à l'étape 0 et tourne depuis (pods `Running` en ~65 s lors du test) : `prometheus` et `grafana` dans `monitoring`, `metrics-server` dans `kube-system`.
 
-**2.** **3 pods `fluent-bit`**, un par nœud y compris `k8s-control` : le DaemonSet Fluent Bit **tolère** la taint du control plane (bloc `tolerations` de `03-fluentbit.yaml`), pour collecter aussi les logs des composants système. NPD, lui, ne la tolère pas : 2 pods seulement (étape 1 de l'exercice 3).
+**2.** Metrics Server alimente l'API `metrics.k8s.io`, utilisée par `kubectl top` et par les composants du cluster (autoscaling) : c'est un composant **système**, rangé avec les autres dans `kube-system`. Prometheus et Grafana sont des outils de supervision, regroupés dans leur namespace.
 
-Stagiaire qui a sauté la commande de l'étape 0 : il la lance maintenant (1 à 2 minutes d'attente) et rejoue `crash-app` pour avoir des logs dans Loki (indice de l'énoncé).
+Stagiaire qui a sauté la commande de l'étape 0 : il la lance maintenant (1 à 2 minutes d'attente).
 
 ### Étape 2 — Mesurer la consommation
 
@@ -232,32 +234,12 @@ Si `error: Metrics API not available` ou `metrics not available yet` : Metrics S
 
 **1.** Requête Prometheus : **une courbe par pod** de `campus-dev`, soit 5 (1 `campus-postgres`, 2 `campus-backend`, 2 `campus-frontend`), plus des courbes interrompues pour les pods supprimés pendant la période affichée (`crash-app`, `oom-victim`). Les valeurs sont en octets (Grafana affiche par exemple `230 MB`) et du même ordre que `kubectl top pods`, qui affiche la même métrique (`working_set`).
 
-**2.** Oui : `{run="crash-app"}` affiche `Demarrage` et `Erreur fatale`, répétés à chaque redémarrage, alors que le pod a été supprimé à l'exercice 2. Le label `run=crash-app` a été posé par `kubectl run` ; Fluent Bit recopie les labels du pod en labels Loki (`Auto_Kubernetes_Labels on`), et le nom du pod, son namespace et son nœud se lisent dans la ligne elle-même (champ `kubernetes`). `kubectl logs crash-app` répond `pods "crash-app" not found` : les logs sont stockés sur le nœud avec le conteneur et disparaissent avec le pod ; Fluent Bit les a copiés dans Loki au fil de l'eau. Vérifié sur le cluster AWS le 23/11/2026 (labels Loki disponibles : `app`, `run`, `job`, `pod_template_hash`, `k8s_app`…).
-
-Requête retirée de l'énoncé simplifié, utilisable à l'oral : `{app="campus-frontend"}` affiche une ligne Nginx par requête reçue (`"GET / HTTP/1.1" 200 …`), avec le nom du pod frontend dans le champ `kubernetes`. Vérifié le 23/11/2026. On n'interroge plus `{app="campus-backend"}` : en sortant de l'Atelier 07, le starter laisse le backend `unchanged`, et Spring Boot n'écrit rien après son démarrage. Ses logs, antérieurs à Fluent Bit, ne sont donc pas dans Loki (résultat vide constaté sur AWS).
+**2.** Prometheus **conserve l'historique** : en élargissant la période (*Last 1 hour*), on voit l'évolution de la mémoire de chaque pod, y compris de pods supprimés (`crash-app`, `oom-victim`). `kubectl top` n'affiche que l'instant présent.
 
 Points de vigilance :
 
-* Loki vide : Fluent Bit a été démarré **après** l'incident A (commande de l'étape 0 sautée), ou la période affichée est trop courte (passer à *Last 1 hour*).
-* Pas de label `namespace` dans Loki avec cette configuration : sur un cluster partagé, `{app="campus-frontend"}` mélange les pods de tous les namespaces.
 * IP publique périmée après un redémarrage de la session AWS : relever l'IP actuelle d'un worker dans la console AWS.
 * Port filtré : `kubectl port-forward svc/grafana 3000:3000 -n monitoring`, puis `http://localhost:3000`.
-
-**StackDriver** : l'ancien nom de la suite de supervision de Google Cloud, aujourd'hui **Google Cloud Observability** (Cloud Logging + Cloud Monitoring), activée par défaut sur GKE. Équivalents : **CloudWatch** (Container Insights) chez AWS, **Azure Monitor** (Container Insights) chez Azure.
-
----
-
-## Exercice 5 (optionnel) — FreeLens
-
-### Étape 1 — Connexion par le kubeconfig
-
-*Kubeconfig Syncs* est plus robuste en Learner Lab : après un redémarrage de session, `get-kubeconfig` réécrit le fichier et FreeLens suit. *Add from kubeconfig* fige une copie, à recoller quand l'IP change. Échec : si `kubectl get nodes` échoue aussi avec ce fichier → kubeconfig périmé ; sinon → port 6443 filtré.
-
-### Étape 2 — Retrouver les commandes du lab
-
-**1.** Colonne `Restarts` qui augmente et statut `CrashLoopBackOff`. Le message `Erreur fatale` se lit dans **Logs**, case **Show previous terminated container** cochée (équivalent de `--previous`).
-
-**2.** `k8s-worker-1   Ready,SchedulingDisabled` : FreeLens envoie les mêmes requêtes à l'API Server que `kubectl`, avec les droits du kubeconfig. Comme pour `exec`, les modifications faites dans l'interface (**Edit**) ne remplacent pas la correction du manifest.
 
 ---
 
@@ -266,7 +248,7 @@ Points de vigilance :
 La pile de supervision consomme plusieurs centaines de Mo de mémoire sur les workers. Pour la retirer (fichiers listés un par un : `monitoring/dashboard-kubernetes.json` n'est pas un objet Kubernetes, `kubectl delete -f monitoring/` échouerait dessus) :
 
 ```bash
-kubectl delete -f monitoring/05-grafana.yaml -f monitoring/04-prometheus.yaml -f monitoring/03-fluentbit.yaml -f monitoring/02-loki.yaml -f monitoring/01-metrics-server.yaml -f monitoring/00-namespace.yaml
+kubectl delete -f monitoring/05-grafana.yaml -f monitoring/04-prometheus.yaml -f monitoring/01-metrics-server.yaml -f monitoring/00-namespace.yaml
 kubectl delete -f npd/npd.yaml
 ```
 

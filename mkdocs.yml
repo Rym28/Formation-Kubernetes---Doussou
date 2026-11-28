@@ -82,15 +82,18 @@ nav:
       - Cluster AWS en une commande: cluster-aws-express.md
   - Ateliers Pratiques:
       - Vue d'Ensemble: labs/index.md
-      - "Partie 1 — Déploiement du Cluster & Fondations (Jour 1)":
+      - "Jour 1 — Fondamentaux : Cluster, Pods & Déploiements":
           - "Atelier 01 : Installation du Cluster": labs/01-provisionnement-cluster.md
           - "Atelier 02 : Les Pods : les Trois Briques du Campus Summer Portal": labs/02-pods-trois-briques.md
           - "Atelier 03 : Déploiements — Résilience & Rollback": labs/03-deploiements-resilience-rollback.md
+      - "Jour 2 — Ressources : Services, Configuration, Stockage & Accès":
           - "Atelier 04 : Réseau, Services & Découverte DNS": labs/04-reseau-services-dns.md
-      - "Partie 2 — Persistance, Exploitation & Sécurité (Jour 2)":
           - "Atelier 05 : Configuration & Stockage Persistant (PV / PVC / PostgreSQL)": labs/05-configuration-stockage-persistant.md
+          - "Atelier 07 : Ressources & Accès — Quotas, LimitRange et RBAC": labs/07-securite-quotas-isolement-reseau.md
+      - "Jour 3 — Gestion, Supervision & Projet":
           - "Atelier 06 : Exploitation, Observabilité & Reverse Debugging": labs/06-exploitation-observabilite-debugging.md
-          - "Atelier 07 : Sécurité, Quotas & Isolement Réseau (NetworkPolicy)": labs/07-securite-quotas-isolement-reseau.md
+          - "Atelier 08 : Helm — Packager et livrer le Campus Summer Portal": labs/08-helm.md
+          - "Atelier 09 : Projet Récapitulatif": labs/09-projet-recapitulatif.md
   - Corrigés:
       - Vue d'Ensemble: corrections/index.md
       - "Corrigé Atelier 02 : Les Pods": corrections/02-pods.md
@@ -98,14 +101,8 @@ nav:
       - "Corrigé Atelier 04 : Services & DNS": corrections/04-services.md
       - "Corrigé Atelier 05 : Configuration & Stockage": corrections/05-volumes.md
       - "Corrigé Atelier 06 : Exploitation & Observabilité": corrections/06-supervision.md
-      - "Corrigé Atelier 07 : Sécurité & Isolement Réseau": corrections/07-securite.md
-      - Versions longues:
-          - "Atelier 04 (énoncé + corrigé)": corrections/04-services-version-longue.md
-          - "Atelier 05 : énoncé": corrections/05-volumes-longue-enonce.md
-          - "Atelier 05 : corrigé": corrections/05-volumes-longue-corrige.md
-          - "Atelier 06 : énoncé": corrections/06-supervision-longue-enonce.md
-          - "Atelier 06 : corrigé": corrections/06-supervision-longue-corrige.md
-          - "Atelier 07 : énoncé": corrections/07-securite-longue-enonce.md
-          - "Atelier 07 : corrigé": corrections/07-securite-longue-corrige.md
+      - "Corrigé Atelier 07 : Ressources & Accès": corrections/07-securite.md
+      - "Corrigé Atelier 08 : Helm": corrections/08-helm.md
+      - "Corrigé Atelier 09 : Projet Récapitulatif": corrections/09-projet.md
   - Support de Cours: support-cours.md
   - Évaluation des Acquis: evaluation.md

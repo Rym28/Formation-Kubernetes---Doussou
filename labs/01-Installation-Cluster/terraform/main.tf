@@ -41,7 +41,7 @@ resource "aws_security_group" "k8s_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  # 4. Plage NodePort : Ingress NGINX (30080/30443), frontend Atelier 04 (30088), Atelier 08 (30089), Grafana (Atelier 06)
+  # 4. Plage NodePort : frontend Atelier 04 (30088), Atelier 08 (30089), Grafana (Atelier 06)
   ingress {
     description = "Plage NodePort Kubernetes"
     from_port   = 30000

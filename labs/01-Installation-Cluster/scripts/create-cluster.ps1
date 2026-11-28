@@ -197,9 +197,9 @@ if ((Invoke-Node $CtrlIp "kubectl wait --for=condition=Ready nodes --all --timeo
 }
 
 # ------------------------------------------------------------------------------
-Write-Step 7 "Composants de la formation (Helm, local-path, Ingress NGINX, alias k)"
+Write-Step 7 "Composants de la formation (Helm, local-path, alias k)"
 # ------------------------------------------------------------------------------
-if ((Invoke-Node $CtrlIp "kubectl get namespace ingress-nginx >/dev/null 2>&1 && echo '   Composants deja installes.' || bash /tmp/setup-addons.sh >/tmp/setup-addons.log 2>&1 || { tail -n 30 /tmp/setup-addons.log; exit 1; }") -ne 0) {
+if ((Invoke-Node $CtrlIp "kubectl get storageclass local-path >/dev/null 2>&1 && echo '   Composants deja installes.' || bash /tmp/setup-addons.sh >/tmp/setup-addons.log 2>&1 || { tail -n 30 /tmp/setup-addons.log; exit 1; }") -ne 0) {
   Stop-Script "setup-addons.sh a échoué (journal complet : /tmp/setup-addons.log sur k8s-control)."
 }
 Write-Host "   Composants installés." -ForegroundColor Green
@@ -226,7 +226,6 @@ Write-Host "`nDans chaque terminal où vous utilisez kubectl :"
 Write-Host "  `$env:KUBECONFIG = `"$Kubeconfig`""
 Write-Host "`nSSH sur le control plane (Option B) :"
 Write-Host "  ssh -i `"$Key`" ubuntu@$CtrlIp"
-Write-Host "`nIngress NGINX : http://${CtrlIp}:30080"
 Write-Host "`nLe soir : .\labs\01-Installation-Cluster\scripts\stop-session.ps1"
 Write-Host "Le matin : relancez simplement ce script (il redémarre les instances)."
 Write-Host "Fin de formation : .\labs\01-Installation-Cluster\scripts\destroy-cluster.ps1 -AutoApprove"

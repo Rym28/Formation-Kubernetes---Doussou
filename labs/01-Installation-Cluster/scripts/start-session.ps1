@@ -39,6 +39,4 @@ $controlIp = aws ec2 describe-instances `
 Write-Host "`n------------------------------------------------------------------" -ForegroundColor Yellow
 Write-Host "Connexion SSH au Control Plane :"
 Write-Host "ssh -i .\labsuser.pem ubuntu@$controlIp"
-Write-Host "`nAccès Ingress NodePort HTTP :"
-Write-Host "http://${controlIp}:30080"
 Write-Host "------------------------------------------------------------------" -ForegroundColor Yellow

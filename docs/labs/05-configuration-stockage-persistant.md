@@ -7,6 +7,8 @@
 * Déployer une base de données relationnelle **PostgreSQL** avec stockage persistant.
 * Connecter l'API Spring Boot `campus-backend` à la base de données.
 * Réaliser un crash-test de persistance démontrant la survie des données après suppression du pod de base de données.
+* Provisionner du stockage **dynamiquement** avec une **StorageClass** pour conserver les sauvegardes planifiées de la base.
+* Déployer une application à état avec un **StatefulSet** (identité stable, Service headless, `volumeClaimTemplates`).
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
@@ -20,7 +22,7 @@ Les commandes de cet atelier sont **identiques** sous **Windows (PowerShell)**, 
 
 Réalisez ce lab sur ce cluster, piloté au choix :
 
-* **Option A (Recommandée - Confort DevOps Local) :** depuis votre machine locale, avec votre `kubectl` et votre `kubeconfig`. Dans **chaque nouveau terminal**, placé à la racine du dépôt, pointez d'abord `kubectl` vers le fichier `kubeconfig.yaml` récupéré à l'étape 1 de l'exercice 4 de l'Atelier 01 :
+* **Option A (Recommandée - Confort DevOps Local) :** depuis votre machine locale, avec votre `kubectl` et votre `kubeconfig`. Dans **chaque nouveau terminal**, placé à la racine du dépôt, pointez d'abord `kubectl` vers le fichier `kubeconfig.yaml` récupéré à l'étape 6 de l'exercice 2 de l'Atelier 01 :
     * Windows (PowerShell) : `$env:KUBECONFIG = "$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"`
     * Linux / macOS (Bash) : `export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml`
     * Vérification : `kubectl get nodes` doit afficher les 3 nœuds à l'état `Ready`.
@@ -45,7 +47,7 @@ Notre API s'appuie sur une base PostgreSQL de **développement** (`01-postgres-d
 * son mot de passe est écrit **en clair** dans le manifest, donc dans le dépôt Git ;
 * ses données vivent dans un volume `emptyDir` : **toutes les candidatures disparaissent** à la moindre recréation du pod.
 
-Dans cet atelier, vous externalisez la configuration (ConfigMap), protégez les identifiants (Secret) et rendez la base persistante (PVC), puis vous le prouvez par un crash-test.
+Dans cet atelier, vous externalisez la configuration (ConfigMap), protégez les identifiants (Secret) et rendez la base persistante (PVC), puis vous le prouvez par un crash-test. Vous conservez ensuite les sauvegardes de la base sur un volume créé à la demande (StorageClass), et vous offrez aux équipes de recette des bases PostgreSQL à identité stable (StatefulSet).
 
 <div class="admonition tip" markdown>
 <p class="admonition-title"><strong>Mode d'emploi</strong></p>
@@ -608,6 +610,209 @@ Les pods créent en même temps les tables de la base neuve : l'un d'eux peut é
 
 ---
 
+## Exercice 6 : Conserver les sauvegardes grâce au stockage dynamique (StorageClass)
+
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+
+À l'exercice 3, vous avez créé le PV **à la main** avant de le demander. Une **StorageClass** automatise cette offre : le PVC suffit, et le volume est fabriqué à la demande (**provisionnement dynamique**).
+
+</div>
+
+À l'Atelier 03, le CronJob de sauvegarde écrivait dans le conteneur : chaque sauvegarde disparaissait avec son pod. Le service des stages exige maintenant de **conserver** les sauvegardes horodatées de la base du Campus.
+
+### Étape 1 : Découvrir la StorageClass du cluster
+
+```bash
+kubectl get storageclass
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Quelle StorageClass porte la mention `(default)` ? Quel **provisioner** fabrique ses volumes ?
+2. Que valent ses colonnes `RECLAIMPOLICY` et `VOLUMEBINDINGMODE` ? Comparez la politique de libération avec celle du PV `pv-postgres` de l'exercice 3.
+
+</div>
+
+<div class="admonition note" markdown>
+<p class="admonition-title"><strong>Secours Minikube</strong></p>
+
+La StorageClass par défaut s'appelle `standard` (provisioner `k8s.io/minikube-hostpath`) : le reste de l'exercice est identique.
+
+</div>
+
+### Étape 2 : Demander le volume des sauvegardes
+
+Lisez `manifests/05-pvc-sauvegardes.yaml` : un PVC de 1 Gio **sans** `storageClassName`. Appliquez-le :
+
+```bash
+kubectl apply -f "labs/05-Les Volumes/manifests/05-pvc-sauvegardes.yaml"
+kubectl get pvc campus-sauvegardes
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Quel est le statut du PVC ? Un PV a-t-il été créé (`kubectl get pv`) ?
+2. Quel réglage de la StorageClass, lu à l'étape 1, explique ce statut ? Quel avantage présente-t-il sur un cluster à plusieurs nœuds ?
+
+</div>
+
+### Étape 3 : Sauvegarder la base sur ce volume
+
+Lisez `manifests/06-cronjob-sauvegarde.yaml` : c'est le CronJob de l'Atelier 03, qui lit maintenant ses identifiants dans le Secret `campus-db-credentials` et écrit des fichiers **horodatés** dans `/sauvegardes`, où est monté le PVC. Appliquez-le, puis déclenchez tout de suite une première sauvegarde :
+
+```bash
+kubectl apply -f "labs/05-Les Volumes/manifests/06-cronjob-sauvegarde.yaml"
+kubectl create job campus-sauvegarde-test --from=cronjob/campus-sauvegarde
+kubectl logs job/campus-sauvegarde-test
+kubectl get pvc campus-sauvegardes
+kubectl get pv
+```
+
+Attendez au moins un déclenchement planifié (2 minutes), puis lisez le journal du dernier Job :
+
+```bash
+kubectl get jobs -l app=campus-sauvegarde
+kubectl logs job/<nom-du-dernier-job>
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Quel est maintenant le statut du PVC ? Comment s'appelle le PV créé, et qui l'a créé ?
+2. Combien de fichiers de sauvegarde liste le dernier Job ? Pourquoi retrouve-t-il les fichiers écrits par les pods précédents ?
+3. Dans le manifest, où se trouve le mot de passe de la base ? Quelle amélioration par rapport à l'Atelier 03 ?
+
+</div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : le Job échoue avec <code>password authentication failed</code> ou <code>secret "campus-db-credentials" not found</code></strong></summary>
+
+Le Secret de l'exercice 2 est absent ou différent de celui de la base. Recréez-le avec la commande de l'étape 1 de l'exercice 2, puis relancez un Job de test (supprimez d'abord l'ancien : `kubectl delete job campus-sauvegarde-test`).
+
+</details>
+
+### Étape 4 : Arrêter les sauvegardes et libérer le volume
+
+Supprimez le Job de test, le CronJob, puis le PVC, et observez ce que devient le PV :
+
+```bash
+kubectl delete job campus-sauvegarde-test
+kubectl delete cronjob campus-sauvegarde
+kubectl delete pvc campus-sauvegardes
+kubectl get pv
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Le PV créé dynamiquement existe-t-il encore ? Quel réglage de la StorageClass l'explique ?
+2. Pourquoi a-t-on choisi `Retain` pour `pv-postgres`, la base principale du Campus ?
+
+</div>
+
+---
+
+## Exercice 7 : Des bases de recette à identité stable (StatefulSet)
+
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+
+Les pods d'un Deployment sont **interchangeables** : noms aléatoires, volume partagé. Un **StatefulSet** donne à chaque pod une **identité stable** : un nom ordonné, une adresse DNS fixe et **son propre volume**, qui le suit s'il est recréé. C'est le contrôleur des applications à état (bases de données, files de messages).
+
+</div>
+
+Les deux équipes de recette du Campus (stages et réseau) veulent chacune **leur** base PostgreSQL, joignable à une adresse fixe et dont les données survivent aux redémarrages.
+
+### Étape 1 : Lire le manifest du StatefulSet
+
+Lisez `manifests/07-statefulset-recette.yaml`.
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Le Service `campus-recette` a `clusterIP: None`. Quelle différence avec le Service `postgres` du Campus ? Quel champ du StatefulSet y fait référence ?
+2. Comparez `volumeClaimTemplates` avec la section `volumes` du Deployment `campus-postgres` (exercice 4) : combien de PVC le StatefulSet va-t-il créer ? Qui fournira les PV ?
+
+</div>
+
+### Étape 2 : Déployer et observer la création ordonnée
+
+Appliquez le manifest, puis suivez les pods en continu jusqu'à ce que les deux soient prêts (`Ctrl + C` pour quitter) :
+
+```bash
+kubectl apply -f "labs/05-Les Volumes/manifests/07-statefulset-recette.yaml"
+kubectl get pods -l app=campus-recette -w
+```
+
+Listez ensuite les volumes de la recette :
+
+```bash
+kubectl get pvc -l app=campus-recette
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Comment s'appellent les pods ? Dans quel ordre ont-ils été créés ? Pourquoi le second n'a-t-il démarré qu'une fois le premier `READY` ?
+2. Comment sont nommés les PVC ? Quel lien voyez-vous avec le nom des pods ?
+
+</div>
+
+### Étape 3 : Vérifier l'identité stable d'un pod
+
+Écrivez une donnée dans la base de l'équipe stages (pod `campus-recette-0`), puis joignez ce pod **par son nom DNS** depuis l'autre pod :
+
+```bash
+kubectl exec campus-recette-0 -- psql -U campus -d campus -c "CREATE TABLE recette (equipe text); INSERT INTO recette VALUES ('stages');"
+kubectl exec campus-recette-1 -- pg_isready -h campus-recette-0.campus-recette
+```
+
+Supprimez le pod `campus-recette-0`, attendez qu'il revienne `READY`, puis relisez la table :
+
+```bash
+kubectl delete pod campus-recette-0
+kubectl get pods -l app=campus-recette -w
+kubectl exec campus-recette-0 -- psql -U campus -d campus -c "SELECT * FROM recette;"
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Quel nom porte le pod recréé ? Comparez avec un pod du backend supprimé à l'Atelier 03.
+2. La ligne `stages` est-elle toujours là ? Quel PVC le nouveau pod a-t-il retrouvé ?
+3. Que répond `pg_isready` ? Sur quel modèle l'adresse `campus-recette-0.campus-recette` est-elle construite ?
+
+</div>
+
+### Étape 4 : Réduire, puis supprimer la recette
+
+Réduisez la recette à une seule base, puis regardez les pods et les volumes :
+
+```bash
+kubectl scale statefulset campus-recette --replicas=1
+kubectl get pods,pvc -l app=campus-recette
+```
+
+La recette est terminée. Supprimez le StatefulSet, son Service et ses volumes, pour qu'ils ne consomment pas les quotas de l'Atelier 07 :
+
+```bash
+kubectl delete -f "labs/05-Les Volumes/manifests/07-statefulset-recette.yaml"
+kubectl delete pvc -l app=campus-recette
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Quel pod a été supprimé par la réduction : `campus-recette-0` ou `campus-recette-1` ?
+2. Son PVC a-t-il été supprimé ? Pourquoi Kubernetes fait-il ce choix pour une application à état ?
+
+</div>
+
+---
+
 ## Critères de Validation (Checklist)
 
 - [ ] Les paramètres non sensibles sont découplés dans le ConfigMap `campus-config`.
@@ -616,3 +821,7 @@ Les pods créent en même temps les tables de la base neuve : l'un d'eux peut é
 - [ ] Le Service `postgres` (installé par le starter) pointe vers le nouveau pod PostgreSQL persistant (`kubectl get endpoints postgres`).
 - [ ] Le crash-test confirme que les données de `test_candidats` survivent à la suppression du pod PostgreSQL.
 - [ ] Le backend `campus-backend` lit sa configuration dans `campus-config` et ses identifiants dans `campus-db-credentials`.
+- [ ] Vous savez nommer la StorageClass par défaut du cluster et expliquer le statut `Pending` d'un PVC en mode `WaitForFirstConsumer`.
+- [ ] Les sauvegardes horodatées de la base s'accumulent sur le PVC `campus-sauvegardes` créé dynamiquement (puis supprimé en fin d'exercice).
+- [ ] Vous savez expliquer ce qu'un StatefulSet garantit qu'un Deployment ne garantit pas : nom ordonné, adresse DNS stable, volume propre à chaque pod.
+- [ ] `kubectl get statefulset,pvc -l app=campus-recette` ne renvoie plus rien (recette supprimée).

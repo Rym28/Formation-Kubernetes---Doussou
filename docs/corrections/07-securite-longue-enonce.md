@@ -1,1 +1,0 @@
---8<-- "corrections/07-securite-longue/README.md"

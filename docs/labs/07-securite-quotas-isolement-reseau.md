@@ -1,10 +1,8 @@
-# Atelier 07 : Sécurité, Quotas de Ressources & Isolement Réseau (NetworkPolicy)
+# Atelier 07 : Ressources & Accès — Quotas, LimitRange et RBAC
 
 ### Objectifs Pédagogiques :
 * Protéger le cluster contre la surconsommation et l'effet « Noisy Neighbor » avec le couple **ResourceQuota** et **LimitRange**.
-* Cloisonner le trafic réseau selon le modèle **Zéro-Trust** avec les **NetworkPolicies** : politique *Default Deny*, puis ouverture explicite des seuls flux légitimes (navigateur → frontend → backend → PostgreSQL).
 * Auditer les privilèges et déléguer des accès avec les **ServiceAccounts** et le modèle **RBAC** (`kubectl auth can-i`).
-* Vérifier que l'**API Server** est protégé par l'authentification et qu'**etcd** n'est pas joignable depuis Internet.
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
@@ -16,15 +14,15 @@ Les commandes de cet atelier (`kubectl apply`, `kubectl describe resourcequota`,
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Environnement : le cluster 3 nœuds (1 control plane + 2 workers) de l'Atelier 01</strong></p>
 
-Les NetworkPolicies exigent un plugin réseau qui les applique (Calico, installé à l'Atelier 01) : réalisez ce lab sur ce cluster, piloté au choix :
+Réalisez ce lab sur ce cluster, piloté au choix :
 
-* **Option A (Recommandée - Confort DevOps Local) :** depuis votre machine locale, avec votre `kubectl` et votre `kubeconfig`. Dans **chaque nouveau terminal**, placé à la racine du dépôt, pointez d'abord `kubectl` vers le fichier `kubeconfig.yaml` récupéré à l'étape 1 de l'exercice 4 de l'Atelier 01 :
+* **Option A (Recommandée - Confort DevOps Local) :** depuis votre machine locale, avec votre `kubectl` et votre `kubeconfig`. Dans **chaque nouveau terminal**, placé à la racine du dépôt, pointez d'abord `kubectl` vers le fichier `kubeconfig.yaml` récupéré à l'étape 6 de l'exercice 2 de l'Atelier 01 :
     * Windows (PowerShell) : `$env:KUBECONFIG = "$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"`
     * Linux / macOS (Bash) : `export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml`
     * Vérification : `kubectl get nodes` doit afficher les 3 nœuds à l'état `Ready`.
 * **Option B (PC d'entreprise verrouillé) :** en SSH sur `k8s-control` : l'outillage et les manifests sont pré-installés dans `~/labs/`.
 
-🛟 **Secours : Minikube sur votre poste** (session AWS indisponible). Les exercices 1 et 3 fonctionnent à l'identique. L'exercice 2 exige un Minikube démarré avec Calico (`minikube start --cni=calico`) : sans lui, les NetworkPolicies sont acceptées mais **n'ont aucun effet**. L'exercice 4 n'a pas d'équivalent sur Minikube.
+🛟 **Secours : Minikube sur votre poste** (session AWS indisponible). Les deux exercices fonctionnent à l'identique.
 
 </div>
 
@@ -38,7 +36,7 @@ Ce lab est **indépendant des autres** : son étape 0 crée `campus-dev` s'il n'
 ---
 
 ## Contexte Métier
-En environnement partagé ou de production réglementée (secteur bancaire, assurance, santé), laisser un conteneur consommer toute la mémoire d'un nœud ou permettre à n'importe quel conteneur compromis d'atteindre le port 5432 de PostgreSQL constitue une faille critique. Cet atelier verrouille les ressources, cloisonne le réseau et contrôle les droits d'accès à l'API.
+En environnement partagé ou de production réglementée (secteur bancaire, assurance, santé), laisser un conteneur consommer toute la mémoire d'un nœud, ou donner à un programme plus de droits qu'il n'en a besoin, constitue un risque majeur. Cet atelier plafonne les ressources de calcul du namespace et contrôle les droits d'accès à l'API.
 
 Tous les manifests de l'atelier sont **fournis** dans le dossier `labs/07-Sécurité Cluster/manifests/` : vous les lisez, les appliquez et observez leurs effets.
 
@@ -178,139 +176,7 @@ kubectl get pod pod-trop-gros
 
 ---
 
-## Exercice 2 : Cloisonner le réseau avec les NetworkPolicies
-
-<div class="admonition abstract" markdown>
-<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
-
-Par défaut, le réseau Kubernetes est **plat** : n'importe quel pod peut joindre n'importe quel autre. Le modèle Zéro-Trust consiste à **tout fermer**, puis à ouvrir uniquement les flux légitimes.
-
-</div>
-
-### Étape 1 : Constater que le réseau est ouvert
-
-Un pod de test, sans aucun label, tente de joindre PostgreSQL avec l'outil `pg_isready` (l'image `postgres:16-alpine` est déjà présente sur les nœuds) :
-
-```bash
-kubectl run rogue-pod --image=postgres:16-alpine --rm -i --restart=Never -- pg_isready -h postgres -p 5432 -t 3
-```
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Que répond `pg_isready` ?
-2. Ce pod n'a rien à voir avec l'application. Quel risque cela représente-t-il ?
-
-</div>
-
-### Étape 2 : Tout fermer (*Default Deny*)
-
-Le fichier `manifests/04-default-deny-ingress.yaml` refuse **tout** le trafic entrant vers **tous** les pods du namespace (`podSelector: {}`). Appliquez-le, puis relancez le pod de test de l'étape 1 :
-
-```bash
-kubectl apply -f manifests/04-default-deny-ingress.yaml
-kubectl run rogue-pod --image=postgres:16-alpine --rm -i --restart=Never -- pg_isready -h postgres -p 5432 -t 3
-```
-
-Rechargez ensuite le portail dans votre navigateur (`http://<IP_PUBLIQUE_WORKER>:30088`).
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Que répond maintenant `pg_isready` ?
-2. Le portail s'affiche-t-il encore ? Pourquoi ?
-3. Les pods restent `Running` et `READY` : pourquoi les sondes de santé du kubelet ne sont-elles pas bloquées ?
-
-</div>
-
-<details class="tip" markdown>
-<summary><strong>Indice : NetworkPolicy et sondes</strong></summary>
-
-Une NetworkPolicy `Ingress` vide (`podSelector: {}` sans règle `ingress`) bloque toutes les connexions entrantes. Le trafic du **nœud** qui héberge le pod, celui du `kubelet` qui exécute les sondes, reste toujours autorisé.
-
-</details>
-
-### Étape 3 : Ouvrir les trois flux légitimes
-
-```mermaid
-flowchart LR
-    Web["Navigateur<br/>(NodePort 30088)"] -->|"TCP 8080 ✅"| FE["campus-frontend"]
-    FE -->|"TCP 8080 ✅"| BE["campus-backend"]
-    BE -->|"TCP 5432 ✅"| DB["campus-postgres"]
-    Rogue["Pod non autorisé"] -.->|"❌ bloqué"| DB
-    Rogue -.->|"❌ bloqué"| BE
-```
-
-Le fichier `manifests/05-campus-networkpolicies.yaml` contient trois NetworkPolicies, une par flux. Appliquez-le, puis listez et décrivez les NetworkPolicies du namespace :
-
-```bash
-kubectl apply -f manifests/05-campus-networkpolicies.yaml
-kubectl get networkpolicy
-kubectl describe networkpolicy
-```
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Pour chacune des trois nouvelles règles, indiquez : les pods **protégés** (`podSelector`), les sources **autorisées** (`from`) et le **port** ouvert.
-2. La règle `allow-web-to-frontend` n'a pas de champ `from`. Que signifie cette absence ? Pourquoi est-elle nécessaire pour le NodePort ?
-
-</div>
-
-<details class="tip" markdown>
-<summary><strong>Indice : lire une NetworkPolicy</strong></summary>
-
-* `spec.podSelector` : les pods **auxquels la règle s'applique** (la destination).
-* `ingress[].from` : qui a le droit d'entrer. Absent = toutes les sources.
-* `ingress[].ports` : sur quel port.
-
-Les règles s'additionnent : un flux passe dès qu'une règle l'autorise.
-
-</details>
-
-### Étape 4 : Tester l'intrusion et les flux légitimes
-
-Relancez le pod de test de l'étape 1. Puis lancez un pod de test qui **porte le label du backend** :
-
-```bash
-kubectl run test-auth --image=postgres:16-alpine --labels='app=campus-backend' --rm -i --restart=Never -- pg_isready -h postgres -p 5432 -t 3
-```
-
-Testez enfin la chaîne complète à travers le frontend (ou rechargez le portail dans votre navigateur) :
-
-**Linux / macOS**
-
-```bash
-curl -s http://<IP_PUBLIQUE_WORKER>:30088/actuator/health
-```
-
-**Windows (PowerShell)**
-
-```powershell
-curl.exe -s http://<IP_PUBLIQUE_WORKER>:30088/actuator/health
-```
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Que répond `pg_isready` pour `rogue-pod` ? Et pour `test-auth` ? Pourquoi cette différence ?
-2. Le portail fonctionne-t-il de nouveau ? Que contient la réponse de `/actuator/health` ?
-3. `test-auth` a obtenu l'accès simplement en **se déclarant** backend. Quelle faiblesse cela révèle-t-il ? Quel mécanisme (exercice 3) permet de la limiter ?
-
-</div>
-
-<details class="tip" markdown>
-<summary><strong>Indice : le portail reste inaccessible</strong></summary>
-
-* Vérifiez les labels des pods : `kubectl get pods --show-labels`. Les règles reposent sur `app=campus-frontend`, `app=campus-backend` et `app=campus-postgres`.
-* Listez les règles actives et leur cible : `kubectl describe networkpolicy`.
-* Utilisez l'IP **publique** actuelle d'un worker : elle change à chaque redémarrage de la session AWS.
-
-</details>
-
----
-
-## Exercice 3 : Contrôler l'accès à l'API avec RBAC
+## Exercice 2 : Contrôler l'accès à l'API avec RBAC
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
@@ -367,72 +233,10 @@ kubectl auth can-i list pods -n kube-system --as=system:serviceaccount:campus-de
 
 ---
 
-## Exercice 4 : Protéger l'API Server et etcd
-
-<div class="admonition abstract" markdown>
-<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
-
-`etcd` contient **tout** l'état du cluster, Secrets compris. Quiconque le lit directement contourne le RBAC. Sa première protection est le **réseau** : etcd ne doit jamais être joignable depuis Internet ; seul l'API Server, protégé par l'authentification, y accède.
-
-</div>
-
-### Tester l'exposition réseau depuis votre poste
-
-Récupérez l'adresse de l'API Server inscrite dans votre kubeconfig, puis interrogez depuis **votre poste** l'API Server (port 6443) et etcd (port 2379) :
-
-```bash
-kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'
-```
-
-**Linux / macOS**
-
-```bash
-curl -sk https://<IP_PUBLIQUE_k8s-control>:6443/version
-curl -sk https://<IP_PUBLIQUE_k8s-control>:6443/api/v1/namespaces/campus-dev/secrets
-curl -sk --max-time 5 https://<IP_PUBLIQUE_k8s-control>:2379/version ; echo "Code retour : $?"
-```
-
-**Windows (PowerShell)**
-
-```powershell
-curl.exe -sk https://<IP_PUBLIQUE_k8s-control>:6443/version
-curl.exe -sk https://<IP_PUBLIQUE_k8s-control>:6443/api/v1/namespaces/campus-dev/secrets
-curl.exe -sk --max-time 5 https://<IP_PUBLIQUE_k8s-control>:2379/version ; echo "Code retour : $LASTEXITCODE"
-```
-
-*En Option B, lancez ces trois `curl` depuis votre poste (`curl` est présent sur Windows 10/11, macOS et Linux).*
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. L'API Server répond-il à `/version` sans authentification ? Et à la liste des Secrets ? Sous quelle identité votre requête a-t-elle été traitée ?
-2. etcd répond-il ? Que signifie le code retour `28` de `curl` ?
-
-</div>
-
-<details class="tip" markdown>
-<summary><strong>Indice : et le port 6443 ouvert à <code>0.0.0.0/0</code> ?</strong></summary>
-
-C'est un compromis de formation, pour que chacun utilise `kubectl` depuis son poste. En production, l'API Server n'est exposé qu'aux plages d'administration (VPN, bastion) ou via un endpoint privé. C'est le premier des « points à sécuriser » : **l'accès à l'API Kubernetes**.
-
-</details>
-
-<div class="admonition info" markdown>
-<p class="admonition-title"><strong>Synthèse : les points à sécuriser</strong></p>
-
-| Point à sécuriser | Mesure vue dans cet atelier |
-| :--- | :--- |
-| Accès à l'API Kubernetes | RBAC + ServiceAccounts dédiés (Ex. 3), exposition réseau du port 6443 (Ex. 4) |
-| Limitation des ressources | `LimitRange` + `ResourceQuota` (Ex. 1) |
-| Contrôle des accès réseau | `NetworkPolicy` *Default Deny* + flux autorisés (Ex. 2) |
-| Restriction des accès à `etcd` | Isolement réseau : port 2379 fermé depuis Internet (Ex. 4) |
-
-</div>
-
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Et pour l'Atelier 06 ?</strong></p>
 
-Laissez tout en place : l'étape 0 de l'Atelier 06 retire les NetworkPolicies, le ResourceQuota et le LimitRange, qui gêneraient ses incidents simulés.
+Laissez tout en place : l'étape 0 de l'Atelier 06 retire le ResourceQuota et le LimitRange, qui gêneraient ses incidents simulés.
 
 </div>
 
@@ -442,7 +246,4 @@ Laissez tout en place : l'étape 0 de l'Atelier 06 retire les NetworkPolicies, l
 
 - [ ] Le LimitRange `campus-default-limits` et le ResourceQuota `campus-compute-quota` sont actifs (`kubectl describe resourcequota campus-compute-quota`).
 - [ ] Le pod `pod-trop-gros` a été refusé par l'API Server (`exceeded quota`).
-- [ ] La politique `default-deny-ingress` est active et seuls les trois flux légitimes sont ouverts (`kubectl get networkpolicy` en liste 4).
-- [ ] `rogue-pod` n'atteint plus PostgreSQL, et le portail fonctionne toujours de bout en bout.
 - [ ] Vous savez auditer des droits avec `kubectl auth can-i` et déléguer un accès en lecture seule (ServiceAccount + Role + RoleBinding).
-- [ ] etcd ne répond pas depuis votre poste (`curl` sur le port `2379` : code retour `28`).
