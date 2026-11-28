@@ -18,7 +18,7 @@
         <link rel="prev" href="../06-supervision/">
       
       
-        <link rel="next" href="../04-services-version-longue/">
+        <link rel="next" href="../08-helm/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>Corrigé Atelier 07 : Sécurité & Isolement Réseau - Kubernetes & Orchestration — Ateliers Pratiques</title>
+        <title>Corrigé Atelier 07 : Ressources & Accès - Kubernetes & Orchestration — Ateliers Pratiques</title>
       
     
     
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#corrige-atelier-07-securite-quotas-de-ressources-isolement-reseau" class="md-skip">
+        <a href="#corrige-atelier-07-ressources-acces-quotas-limitrange-et-rbac" class="md-skip">
           Aller au contenu
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Corrigé Atelier 07 : Sécurité & Isolement Réseau
+              Corrigé Atelier 07 : Ressources & Accès
             
           </span>
         </div>
@@ -590,6 +590,8 @@
       
         
       
+        
+      
     
     
     
@@ -659,8 +661,6 @@
       
         
       
-        
-      
     
     
     
@@ -684,7 +684,7 @@
   <span class="md-ellipsis">
     
   
-    Partie 1 — Déploiement du Cluster & Fondations (Jour 1)
+    Jour 1 — Fondamentaux : Cluster, Pods & Déploiements
   
 
     
@@ -700,7 +700,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Partie 1 — Déploiement du Cluster & Fondations (Jour 1)
+    Jour 1 — Fondamentaux : Cluster, Pods & Déploiements
   
 
           </label>
@@ -790,6 +790,74 @@
 
               
             
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2 — Ressources : Services, Configuration, Stockage & Accès
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2 — Ressources : Services, Configuration, Stockage & Accès
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
                 
   
@@ -805,6 +873,62 @@
     
   
     Atelier 04 : Réseau, Services & Découverte DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/05-configuration-stockage-persistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 05 : Configuration & Stockage Persistant (PV / PVC / PostgreSQL)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/07-securite-quotas-isolement-reseau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 07 : Ressources & Accès — Quotas, LimitRange et RBAC
   
 
     
@@ -854,17 +978,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
         
           
-          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Partie 2 — Persistance, Exploitation & Sécurité (Jour 2)
+    Jour 3 — Gestion, Supervision & Projet
   
 
     
@@ -875,44 +999,16 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Partie 2 — Persistance, Exploitation & Sécurité (Jour 2)
+    Jour 3 — Gestion, Supervision & Projet
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../labs/05-configuration-stockage-persistant/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 05 : Configuration & Stockage Persistant (PV / PVC / PostgreSQL)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -949,14 +1045,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../../labs/07-securite-quotas-isolement-reseau/" class="md-nav__link">
+      <a href="../../labs/08-helm/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 07 : Sécurité, Quotas & Isolement Réseau (NetworkPolicy)
+    Atelier 08 : Helm — Packager et livrer le Campus Summer Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/09-projet-recapitulatif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 09 : Projet Récapitulatif
   
 
     
@@ -998,6 +1122,8 @@
       
         
           
+        
+      
         
       
         
@@ -1234,7 +1360,7 @@
   <span class="md-ellipsis">
     
   
-    Corrigé Atelier 07 : Sécurité & Isolement Réseau
+    Corrigé Atelier 07 : Ressources & Accès
   
 
     
@@ -1252,7 +1378,7 @@
   <span class="md-ellipsis">
     
   
-    Corrigé Atelier 07 : Sécurité & Isolement Réseau
+    Corrigé Atelier 07 : Ressources & Accès
   
 
     
@@ -1339,76 +1465,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-2-cloisonner-le-reseau-avec-les-networkpolicies" class="md-nav__link">
+  <a href="#exercice-2-controler-lacces-a-lapi-avec-rbac" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 2 — Cloisonner le réseau avec les NetworkPolicies
+        Exercice 2 — Contrôler l'accès à l'API avec RBAC
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 2 — Cloisonner le réseau avec les NetworkPolicies">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#etape-1-constater-que-le-reseau-est-ouvert" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 1 — Constater que le réseau est ouvert
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-2-tout-fermer-default-deny" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 2 — Tout fermer (Default Deny)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-3-ouvrir-les-trois-flux-legitimes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 3 — Ouvrir les trois flux légitimes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-4-tester-lintrusion-et-les-flux-legitimes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 4 — Tester l'intrusion et les flux légitimes
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-3-controler-lacces-a-lapi-avec-rbac" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 3 — Contrôler l'accès à l'API avec RBAC
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Exercice 3 — Contrôler l&#39;accès à l&#39;API avec RBAC">
+    <nav class="md-nav" aria-label="Exercice 2 — Contrôler l&#39;accès à l&#39;API avec RBAC">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1427,34 +1492,6 @@
     <span class="md-ellipsis">
       
         Étape 2 — Déléguer un accès en lecture seule
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-4-proteger-lapi-server-et-etcd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 4 — Protéger l'API Server et etcd
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Exercice 4 — Protéger l&#39;API Server et etcd">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#tester-lexposition-reseau-depuis-votre-poste" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tester l'exposition réseau depuis votre poste
       
     </span>
   </a>
@@ -1492,86 +1529,15 @@
   
   
   
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Versions longues
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Versions longues
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
-      <a href="../04-services-version-longue/" class="md-nav__link">
+      <a href="../08-helm/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 04 (énoncé + corrigé)
+    Corrigé Atelier 08 : Helm
   
 
     
@@ -1592,14 +1558,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../05-volumes-longue-enonce/" class="md-nav__link">
+      <a href="../09-projet/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 05 : énoncé
+    Corrigé Atelier 09 : Projet Récapitulatif
   
 
     
@@ -1608,154 +1574,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../05-volumes-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 05 : corrigé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../06-supervision-longue-enonce/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 06 : énoncé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../06-supervision-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 06 : corrigé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../07-securite-longue-enonce/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 07 : énoncé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../07-securite-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 07 : corrigé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -1910,76 +1728,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-2-cloisonner-le-reseau-avec-les-networkpolicies" class="md-nav__link">
+  <a href="#exercice-2-controler-lacces-a-lapi-avec-rbac" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 2 — Cloisonner le réseau avec les NetworkPolicies
+        Exercice 2 — Contrôler l'accès à l'API avec RBAC
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 2 — Cloisonner le réseau avec les NetworkPolicies">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#etape-1-constater-que-le-reseau-est-ouvert" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 1 — Constater que le réseau est ouvert
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-2-tout-fermer-default-deny" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 2 — Tout fermer (Default Deny)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-3-ouvrir-les-trois-flux-legitimes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 3 — Ouvrir les trois flux légitimes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-4-tester-lintrusion-et-les-flux-legitimes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 4 — Tester l'intrusion et les flux légitimes
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-3-controler-lacces-a-lapi-avec-rbac" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 3 — Contrôler l'accès à l'API avec RBAC
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Exercice 3 — Contrôler l&#39;accès à l&#39;API avec RBAC">
+    <nav class="md-nav" aria-label="Exercice 2 — Contrôler l&#39;accès à l&#39;API avec RBAC">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1998,34 +1755,6 @@
     <span class="md-ellipsis">
       
         Étape 2 — Déléguer un accès en lecture seule
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#exercice-4-proteger-lapi-server-et-etcd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 4 — Protéger l'API Server et etcd
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Exercice 4 — Protéger l&#39;API Server et etcd">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#tester-lexposition-reseau-depuis-votre-poste" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tester l'exposition réseau depuis votre poste
       
     </span>
   </a>
@@ -2068,11 +1797,11 @@
   
 
 
-<h1 id="corrige-atelier-07-securite-quotas-de-ressources-isolement-reseau">Corrigé — - Atelier 07 : Sécurité, Quotas de Ressources &amp; Isolement Réseau<a class="headerlink" href="#corrige-atelier-07-securite-quotas-de-ressources-isolement-reseau" title="Permanent link">&para;</a></h1>
+<h1 id="corrige-atelier-07-ressources-acces-quotas-limitrange-et-rbac">Corrigé — Atelier 07 : Ressources &amp; Accès — Quotas, LimitRange et RBAC<a class="headerlink" href="#corrige-atelier-07-ressources-acces-quotas-limitrange-et-rbac" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p>🔒 <strong>Confidentiel formateur.</strong> À diffuser en fin d'atelier uniquement. Énoncé : <code>labs/07-Sécurité Cluster/README.md</code> (version optimisée, testée sur AWS le 23/11/2026). Manifests fournis : <code>labs/07-Sécurité Cluster/manifests/</code>. L'ancienne version longue (commandes à retrouver, chemins complets) est archivée dans <code>corrections/07-securite-longue/</code>.</p>
-<p>⏱️ <strong>Durée indicative :</strong> 55 min (étape 0 : 5 min ; Ex. 1 : 10 min ; Ex. 2 : 20 min ; Ex. 3 (RBAC) : 10 min ; Ex. 4 (exposition API Server / etcd) : 5 min ; débrief : 5 min, mené au fil des exercices). Simplifié le 24/11/2026 (SecurityContext et démonstration formateur retirés) ; auparavant 1 h 15.</p>
-<p>📅 <strong>Ordre de passage : 05 → 07 → 06.</strong> L'Atelier 07 se fait avant l'Atelier 06 : son starter part de l'état de fin de l'Atelier 05 (plus les sondes), et le starter 06 apporte son propre backend avec <code>securityContext</code> (un <em>rolling update</em> du backend a donc lieu à l'étape 0 de l'Atelier 06). L'étape 0 de l'Atelier 06 supprime NetworkPolicies, ResourceQuota et LimitRange.</p>
+<p>⏱️ <strong>Durée indicative :</strong> 30 min (étape 0 : 5 min ; Ex. 1 : 10 min ; Ex. 2 (RBAC) : 10 min ; débrief : 5 min). Le 28/11/2026, les exercices NetworkPolicy et exposition API Server / etcd ont été retirés : hors du programme Doussou Formation. Simplifié le 24/11/2026 (SecurityContext et démonstration formateur retirés) ; auparavant 1 h 15.</p>
+<p>📅 <strong>Ordre de passage : 05 → 07 → 06.</strong> L'Atelier 07 se fait avant l'Atelier 06 : son starter part de l'état de fin de l'Atelier 05 (plus les sondes), et le starter 06 apporte son propre backend avec <code>securityContext</code> (un <em>rolling update</em> du backend a donc lieu à l'étape 0 de l'Atelier 06). L'étape 0 de l'Atelier 06 supprime ResourceQuota et LimitRange.</p>
 <p>✂️ <strong>Ce qui a été raccourci, sans toucher aux objectifs :</strong> chemins courts après <code>cd "labs/07-Sécurité Cluster"</code> (le chemin accentué était la première source d'erreurs de frappe) ; commandes <code>apply</code> / <code>describe</code> / <code>rollout status</code> données au lieu d'être demandées ; questions redondantes fusionnées (34 questions au lieu de 40, essentiellement les « Quelle commande… ? » sur des commandes déjà vues) ; lecture des manifests de l'exercice 1 pendant l'attente de l'étape 0.</p>
 <p>⏱️ <strong>Temps mesurés sur le cluster AWS le 23/11/2026</strong> (enchaînement 05 → 07) : étape 0 en 45 s ; toutes les autres commandes répondent en quelques secondes.</p>
 <p>✅ <strong>Sorties vérifiées sur le cluster de formation</strong> (kubeadm v1.30, Calico). Les compteurs <code>Used</code> du ResourceQuota (étape 2 de l'exercice 1) dépendent des pods présents au moment de la commande.</p>
@@ -2130,82 +1859,15 @@
 <li>Le refus a lieu <strong>avant</strong> tout placement : c'est le contrôleur d'admission <code>ResourceQuota</code> de l'API Server qui rejette la requête. Le Scheduler n'est jamais sollicité.</li>
 </ul>
 <hr />
-<h2 id="exercice-2-cloisonner-le-reseau-avec-les-networkpolicies">Exercice 2 — Cloisonner le réseau avec les NetworkPolicies<a class="headerlink" href="#exercice-2-cloisonner-le-reseau-avec-les-networkpolicies" title="Permanent link">&para;</a></h2>
-<h3 id="etape-1-constater-que-le-reseau-est-ouvert">Étape 1 — Constater que le réseau est ouvert<a class="headerlink" href="#etape-1-constater-que-le-reseau-est-ouvert" title="Permanent link">&para;</a></h3>
-<p>Commande donnée. Sortie : <code>postgres:5432 - accepting connections</code>, puis <code>pod "rogue-pod" deleted</code>.</p>
-<ul>
-<li>N'importe quel pod du cluster, même sans rapport avec l'application, atteint la base.</li>
-<li>Risque : un conteneur compromis (faille web, image piégée) peut attaquer PostgreSQL directement (force brute, exploitation d'une faille du serveur), sans passer par l'API.</li>
-</ul>
-<p>Note : grâce au LimitRange, ce pod sans <code>resources</code> est accepté malgré le quota.</p>
-<h3 id="etape-2-tout-fermer-default-deny">Étape 2 — Tout fermer (<em>Default Deny</em>)<a class="headerlink" href="#etape-2-tout-fermer-default-deny" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifests/04-default-deny-ingress.yaml
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>kubectl<span class="w"> </span>run<span class="w"> </span>rogue-pod<span class="w"> </span>--image<span class="o">=</span>postgres:16-alpine<span class="w"> </span>--rm<span class="w"> </span>-i<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>pg_isready<span class="w"> </span>-h<span class="w"> </span>postgres<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-t<span class="w"> </span><span class="m">3</span>
-</span></code></pre></div>
-<ul>
-<li><code>pg_isready</code> répond <code>postgres:5432 - no response</code> (code retour 2 : <code>kubectl</code> peut afficher <code>pod campus-dev/rogue-pod terminated (Error)</code>, c'est attendu).</li>
-<li>Le portail ne s'affiche plus (délai d'attente dépassé) : plus <strong>aucune</strong> connexion n'entre dans <strong>aucun</strong> pod du namespace, y compris le trafic du NodePort vers le frontend.</li>
-<li>Les pods restent <code>Running</code> et <code>READY</code> : Calico autorise toujours le trafic du nœud hôte vers ses pods, donc les sondes HTTP du kubelet passent.</li>
-</ul>
-<h3 id="etape-3-ouvrir-les-trois-flux-legitimes">Étape 3 — Ouvrir les trois flux légitimes<a class="headerlink" href="#etape-3-ouvrir-les-trois-flux-legitimes" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>manifests/05-campus-networkpolicies.yaml
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>networkpolicy
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>kubectl<span class="w"> </span>describe<span class="w"> </span>networkpolicy
-</span></code></pre></div>
-<p>Sortie attendue : 4 NetworkPolicies (<code>default-deny-ingress</code>, <code>allow-web-to-frontend</code>, <code>allow-frontend-to-backend</code>, <code>allow-only-backend-to-postgres</code>). La colonne <code>POD-SELECTOR</code> affiche <code>&lt;none&gt;</code> pour la première (tous les pods).</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Règle</th>
-<th style="text-align: left;">Pods protégés (<code>podSelector</code>)</th>
-<th style="text-align: left;">Sources autorisées (<code>from</code>)</th>
-<th style="text-align: left;">Port</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>allow-web-to-frontend</code></td>
-<td style="text-align: left;"><code>app=campus-frontend</code></td>
-<td style="text-align: left;">toutes (pas de <code>from</code>)</td>
-<td style="text-align: left;">TCP 8080</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>allow-frontend-to-backend</code></td>
-<td style="text-align: left;"><code>app=campus-backend</code></td>
-<td style="text-align: left;">pods <code>app=campus-frontend</code> du namespace</td>
-<td style="text-align: left;">TCP 8080</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>allow-only-backend-to-postgres</code></td>
-<td style="text-align: left;"><code>app=campus-postgres</code></td>
-<td style="text-align: left;">pods <code>app=campus-backend</code> du namespace</td>
-<td style="text-align: left;">TCP 5432</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>Absence de <code>from</code> = <strong>toutes les sources</strong>, mais seulement sur le port indiqué. Indispensable pour le NodePort : le trafic du navigateur arrive par n'importe quel nœud, avec une adresse source réécrite (SNAT) variable ; on ne peut pas le désigner par un sélecteur de pods.</li>
-</ul>
-<p>Erreur fréquente : croire que le <code>podSelector</code> désigne la <strong>source</strong>. Il désigne la <strong>destination</strong> protégée.</p>
-<h3 id="etape-4-tester-lintrusion-et-les-flux-legitimes">Étape 4 — Tester l'intrusion et les flux légitimes<a class="headerlink" href="#etape-4-tester-lintrusion-et-les-flux-legitimes" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>kubectl<span class="w"> </span>run<span class="w"> </span>rogue-pod<span class="w"> </span>--image<span class="o">=</span>postgres:16-alpine<span class="w"> </span>--rm<span class="w"> </span>-i<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>pg_isready<span class="w"> </span>-h<span class="w"> </span>postgres<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-t<span class="w"> </span><span class="m">3</span>
-</span></code></pre></div>
-<ul>
-<li><code>rogue-pod</code> : <code>postgres:5432 - no response</code>. Aucune règle n'autorise un pod sans label <code>app=campus-backend</code> à joindre la base.</li>
-<li><code>test-auth</code> : <code>postgres:5432 - accepting connections</code>. Il porte <code>app=campus-backend</code> : la règle <code>allow-only-backend-to-postgres</code> le laisse passer.</li>
-<li>Le portail fonctionne de nouveau, données comprises. <code>/actuator/health</code> renvoie <code>{"status":"UP","components":{"db":{"status":"UP",…}…}}</code> : la chaîne navigateur → frontend → backend → PostgreSQL est entièrement autorisée.</li>
-<li>Faiblesse : <strong>n'importe qui pouvant créer un pod peut poser n'importe quel label</strong>. Une NetworkPolicy fondée sur les labels n'est solide que si le droit de créer des pods est restreint : c'est le rôle du <strong>RBAC</strong> (exercice 3).</li>
-</ul>
-<hr />
-<h2 id="exercice-3-controler-lacces-a-lapi-avec-rbac">Exercice 3 — Contrôler l'accès à l'API avec RBAC<a class="headerlink" href="#exercice-3-controler-lacces-a-lapi-avec-rbac" title="Permanent link">&para;</a></h2>
+<h2 id="exercice-2-controler-lacces-a-lapi-avec-rbac">Exercice 2 — Contrôler l'accès à l'API avec RBAC<a class="headerlink" href="#exercice-2-controler-lacces-a-lapi-avec-rbac" title="Permanent link">&para;</a></h2>
 <h3 id="etape-1-auditer-les-droits">Étape 1 — Auditer les droits<a class="headerlink" href="#etape-1-auditer-les-droits" title="Permanent link">&para;</a></h3>
 <p>Commandes données. Sortie (vérifiée sur le cluster) :
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ATTRIBUTE   VALUE
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Username    kubernetes-admin
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>Groups      [kubeadm:cluster-admins system:authenticated]
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>yes
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>yes
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>no
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ATTRIBUTE   VALUE
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Username    kubernetes-admin
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Groups      [kubeadm:cluster-admins system:authenticated]
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>yes
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>yes
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>no
 </span></code></pre></div></p>
 <ul>
 <li>Vous êtes <code>kubernetes-admin</code>, membre du groupe <code>kubeadm:cluster-admins</code>, lié par kubeadm au ClusterRole <code>cluster-admin</code> : tous les droits sur tout le cluster, d'où les <code>yes</code>. Le kubeconfig récupéré à l'Atelier 01 est donc un <strong>secret critique</strong>.</li>
@@ -2222,23 +1884,11 @@
 <li>Pour un droit sur tout le cluster : un <strong>ClusterRole</strong> et un <strong>ClusterRoleBinding</strong>.</li>
 </ul>
 <hr />
-<h2 id="exercice-4-proteger-lapi-server-et-etcd">Exercice 4 — Protéger l'API Server et etcd<a class="headerlink" href="#exercice-4-proteger-lapi-server-et-etcd" title="Permanent link">&para;</a></h2>
-<h3 id="tester-lexposition-reseau-depuis-votre-poste">Tester l'exposition réseau depuis votre poste<a class="headerlink" href="#tester-lexposition-reseau-depuis-votre-poste" title="Permanent link">&para;</a></h3>
-<p>Sorties (vérifiées depuis un poste local) :</p>
-<ul>
-<li><code>/version</code> → JSON <code>{"major": "1", "minor": "30", "gitVersion": "v1.30.14", …}</code> : l'API Server répond <strong>sans authentification</strong> à cette route publique (accès anonyme limité à quelques routes d'information).</li>
-<li><code>/api/v1/namespaces/campus-dev/secrets</code> → <code>403 Forbidden</code> : <code>secrets is forbidden: User "system:anonymous" cannot list resource "secrets"…</code>. La requête sans certificat ni jeton est traitée sous l'identité <strong><code>system:anonymous</code></strong>, qui n'a aucun droit RBAC.</li>
-<li>Port 2379 → aucune réponse, <code>Code retour : 28</code> = <strong>délai d'attente dépassé</strong> (<code>curl</code> : operation timed out). Le pare-feu AWS rejette silencieusement le paquet.</li>
-<li>Pour info formateur (question retirée de l'énoncé le 24/11/2026) : le Security Group ouvre à <code>0.0.0.0/0</code> les ports <strong>22</strong> (SSH), <strong>6443</strong> (API Server) et <strong>30000-32767</strong> (NodePorts). Le port 2379 n'est couvert que par la règle <code>self = true</code> : seuls les membres du même Security Group (les nœuds du cluster) peuvent le joindre. De plus, etcd n'écoute que sur <code>127.0.0.1</code> et l'IP privée du nœud.</li>
-</ul>
-<p>Synthèse à faire reformuler par le groupe : les points à sécuriser du programme (tableau de synthèse de l'énoncé). Le SecurityContext, le TLS mutuel d'etcd et le chiffrement des Secrets au repos ont été retirés de l'atelier (simplification du 24/11/2026) : à évoquer oralement si le groupe le demande.</p>
-<hr />
 <h2 id="nettoyage">Nettoyage<a class="headerlink" href="#nettoyage" title="Permanent link">&para;</a></h2>
-<p>Rien à faire avant l'Atelier 06 : son étape 0 supprime NetworkPolicies, ResourceQuota et LimitRange (sinon <code>test-api</code>, sans label, ne joindrait pas le backend, et le quota compterait les pods des incidents). Pour tout retirer à la main :
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>networkpolicy<span class="w"> </span>--all
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>resourcequota<span class="w"> </span>campus-compute-quota
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>limitrange<span class="w"> </span>campus-default-limits
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>rolebinding<span class="w"> </span>read-pods<span class="w"> </span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span>delete<span class="w"> </span>role<span class="w"> </span>pod-reader<span class="w"> </span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span>delete<span class="w"> </span>serviceaccount<span class="w"> </span>campus-ci-runner
+<p>Rien à faire avant l'Atelier 06 : son étape 0 supprime ResourceQuota et LimitRange (sinon le quota compterait les pods des incidents). Pour tout retirer à la main :
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>resourcequota<span class="w"> </span>campus-compute-quota
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>limitrange<span class="w"> </span>campus-default-limits
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>rolebinding<span class="w"> </span>read-pods<span class="w"> </span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span>delete<span class="w"> </span>role<span class="w"> </span>pod-reader<span class="w"> </span><span class="p">;</span><span class="w"> </span>kubectl<span class="w"> </span>delete<span class="w"> </span>serviceaccount<span class="w"> </span>campus-ci-runner
 </span></code></pre></div></p>
 
 

@@ -1,0 +1,2354 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ateliers pratiques d'orchestration et déploiement de conteneurs avec Kubernetes.">
+      
+      
+        <meta name="author" content="Rym Regaieg">
+      
+      
+        <link rel="canonical" href="https://rym28.github.io/kubernetes-training/labs/09-projet-recapitulatif/">
+      
+      
+        <link rel="prev" href="../08-helm/">
+      
+      
+        <link rel="next" href="../../corrections/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Atelier 09 : Projet Récapitulatif - Kubernetes & Orchestration — Ateliers Pratiques</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#atelier-09-projet-recapitulatif-le-campus-summer-portal-en-production" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="Kubernetes &amp; Orchestration — Ateliers Pratiques" class="md-header__button md-logo" aria-label="Kubernetes & Orchestration — Ateliers Pratiques" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Kubernetes & Orchestration — Ateliers Pratiques
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Atelier 09 : Projet Récapitulatif
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="Passer au mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer au mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Passer au mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer au mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Rym28/kubernetes-training" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rym28/kubernetes-training
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../application/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture & Environnement
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ateliers Pratiques
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../corrections/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Corrigés
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../support-cours/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Support de Cours
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../evaluation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Évaluation des Acquis
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Kubernetes &amp; Orchestration — Ateliers Pratiques" class="md-nav__button md-logo" aria-label="Kubernetes & Orchestration — Ateliers Pratiques" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Kubernetes & Orchestration — Ateliers Pratiques
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Rym28/kubernetes-training" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rym28/kubernetes-training
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture & Environnement
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture & Environnement
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Fil Rouge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup-environnement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prérequis & Environnement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cluster-aws-express/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster AWS en une commande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ateliers Pratiques
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ateliers Pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1 — Fondamentaux : Cluster, Pods & Déploiements
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1 — Fondamentaux : Cluster, Pods & Déploiements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-provisionnement-cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01 : Installation du Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-pods-trois-briques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02 : Les Pods : les Trois Briques du Campus Summer Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-deploiements-resilience-rollback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 : Déploiements — Résilience & Rollback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2 — Ressources : Services, Configuration, Stockage & Accès
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2 — Ressources : Services, Configuration, Stockage & Accès
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-reseau-services-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 : Réseau, Services & Découverte DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-configuration-stockage-persistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 05 : Configuration & Stockage Persistant (PV / PVC / PostgreSQL)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-securite-quotas-isolement-reseau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 07 : Ressources & Accès — Quotas, LimitRange et RBAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3 — Gestion, Supervision & Projet
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 3 — Gestion, Supervision & Projet
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-exploitation-observabilite-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 06 : Exploitation, Observabilité & Reverse Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-helm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 08 : Helm — Packager et livrer le Campus Summer Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 09 : Projet Récapitulatif
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 09 : Projet Récapitulatif
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-isoler-et-configurer-lenvironnement-de-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Isoler et configurer l'environnement de production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 1 : Isoler et configurer l&#39;environnement de production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-creer-le-namespace-le-secret-et-le-configmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Créer le namespace, le Secret et le ConfigMap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-plafonner-les-ressources-du-namespace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Plafonner les ressources du namespace
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-deployer-la-base-persistante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Déployer la base persistante
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Déployer la base persistante">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-deployer-postgresql-sur-un-volume-persistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Déployer PostgreSQL sur un volume persistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-deployer-lapi-securisee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Déployer l'API sécurisée
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 3 : Déployer l&#39;API sécurisée">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-ecrire-le-deployment-de-lapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Écrire le Deployment de l'API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-exposer-lapi-sous-son-nom-impose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Exposer l'API sous son nom imposé
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-4-exposer-le-portail-et-valider-la-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 4 : Exposer le portail et valider la production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 4 : Exposer le portail et valider la production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-deployer-et-exposer-le-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Déployer et exposer le frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-lancer-lauto-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Lancer l'auto-évaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-crash-test-en-direct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Crash-test en direct
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-5-sauvegarder-la-production-chaque-nuit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 5 : Sauvegarder la production chaque nuit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 5 : Sauvegarder la production chaque nuit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-planifier-la-sauvegarde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Planifier la sauvegarde
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-verifier-la-sauvegarde-sous-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Vérifier la sauvegarde sous quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin-livrer-la-production-avec-helm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin : livrer la production avec Helm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cloture-de-la-formation-liberer-les-ressources-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clôture de la formation : libérer les ressources AWS
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../corrections/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrigés
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corrigés
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corrections/02-pods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrigé Atelier 02 : Les Pods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corrections/03-deploiements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrigé Atelier 03 : Déploiements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corrections/04-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrigé Atelier 04 : Services & DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corrections/05-volumes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrigé Atelier 05 : Configuration & Stockage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corrections/06-supervision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrigé Atelier 06 : Exploitation & Observabilité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corrections/07-securite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrigé Atelier 07 : Ressources & Accès
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corrections/08-helm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrigé Atelier 08 : Helm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../corrections/09-projet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corrigé Atelier 09 : Projet Récapitulatif
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../support-cours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support de Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Évaluation des Acquis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-isoler-et-configurer-lenvironnement-de-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Isoler et configurer l'environnement de production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 1 : Isoler et configurer l&#39;environnement de production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-creer-le-namespace-le-secret-et-le-configmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Créer le namespace, le Secret et le ConfigMap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-plafonner-les-ressources-du-namespace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Plafonner les ressources du namespace
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-deployer-la-base-persistante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Déployer la base persistante
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Déployer la base persistante">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-deployer-postgresql-sur-un-volume-persistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Déployer PostgreSQL sur un volume persistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-deployer-lapi-securisee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Déployer l'API sécurisée
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 3 : Déployer l&#39;API sécurisée">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-ecrire-le-deployment-de-lapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Écrire le Deployment de l'API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-exposer-lapi-sous-son-nom-impose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Exposer l'API sous son nom imposé
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-4-exposer-le-portail-et-valider-la-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 4 : Exposer le portail et valider la production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 4 : Exposer le portail et valider la production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-deployer-et-exposer-le-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Déployer et exposer le frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-lancer-lauto-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Lancer l'auto-évaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-crash-test-en-direct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Crash-test en direct
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-5-sauvegarder-la-production-chaque-nuit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 5 : Sauvegarder la production chaque nuit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 5 : Sauvegarder la production chaque nuit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-planifier-la-sauvegarde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Planifier la sauvegarde
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-verifier-la-sauvegarde-sous-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Vérifier la sauvegarde sous quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin-livrer-la-production-avec-helm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pour aller plus loin : livrer la production avec Helm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cloture-de-la-formation-liberer-les-ressources-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clôture de la formation : libérer les ressources AWS
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="atelier-09-projet-recapitulatif-le-campus-summer-portal-en-production">Atelier 09 : Projet Récapitulatif — Le Campus Summer Portal en production<a class="headerlink" href="#atelier-09-projet-recapitulatif-le-campus-summer-portal-en-production" title="Permanent link">&para;</a></h1>
+<h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Concevoir et déployer en autonomie</strong> l'architecture complète du Campus Summer Portal (frontend, API, base) dans un namespace de production.</li>
+<li><strong>Réinvestir</strong> les acquis des 3 jours : ConfigMap et Secret, PVC dynamique, quotas, sondes, Service NodePort, CronJob.</li>
+<li><strong>Valider</strong> le déploiement par un script d'auto-évaluation, puis <strong>prouver</strong> sa résilience par un crash-test en direct.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title"><strong>Compatibilité OS</strong></p>
+<p>Vous écrivez vos manifests dans votre éditeur et les appliquez avec <code>kubectl apply -f</code> : c'est <strong>identique</strong> sous Windows (PowerShell), Linux et macOS. Seul le script d'auto-évaluation demande <strong>Bash</strong> : Git Bash ou WSL sur votre poste, ou le terminal <code>bootstrap</code> ouvert depuis CloudShell.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><strong>Environnement : le cluster 3 nœuds de l'Atelier 01, piloté depuis votre poste</strong></p>
+<p>Dans chaque nouveau terminal, placé à la racine du dépôt :</p>
+<ul>
+<li>Windows (PowerShell) : <code>$env:KUBECONFIG = "$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"</code></li>
+<li>Linux / macOS (Bash) : <code>export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml</code></li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><strong>Namespace de travail : <code>campus-prod</code></strong></p>
+<p>Ce projet se déroule dans <strong><code>campus-prod</code></strong>, et non dans <code>campus-dev</code>. Vos manifests déclarent <code>metadata.namespace: campus-prod</code> et vos commandes utilisent <code>-n campus-prod</code> : votre environnement de développement reste intact.</p>
+</div>
+<hr />
+<h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
+<p>Les candidatures pour les stages d'été ouvrent lundi. La direction du numérique vous confie la mise en production du <strong>Campus Summer Portal</strong> : une architecture à trois niveaux, isolée dans son namespace, plafonnée en ressources, sauvegardée chaque nuit et capable de survivre à la perte de sa base.</p>
+<pre class="mermaid"><code>flowchart TD
+    User["Navigateur"] --&gt;|NodePort 30089| FESvc["Service campus-frontend-svc&lt;br/&gt;(NodePort 30089)"]
+    FESvc --&gt; FE["campus-frontend&lt;br/&gt;(2 réplicas)"]
+    FE --&gt;|HTTP 8080| BESvc["Service campus-backend&lt;br/&gt;(ClusterIP 8080)"]
+    BESvc --&gt; BE["campus-backend&lt;br/&gt;(2 réplicas, sondes)"]
+    BE --&gt;|TCP 5432| DBSvc["Service postgres&lt;br/&gt;(ClusterIP 5432)"]
+    DBSvc --&gt; DB["campus-postgres&lt;br/&gt;(PVC 1 Gio)"]
+    CJ["CronJob campus-sauvegarde"] --&gt;|TCP 5432| DBSvc
+
+    subgraph Gouvernance
+        CM["ConfigMap prod-backend-config"]
+        SEC["Secret prod-db-credentials"]
+        RQ["ResourceQuota prod-quota + LimitRange prod-limits"]
+    end</code></pre>
+<div class="admonition tip">
+<p class="admonition-title"><strong>Mode d'emploi du projet</strong></p>
+<ul>
+<li><strong>En binôme, 80 minutes</strong>, puis une restitution de 2 minutes par binôme (crash-test en direct).</li>
+<li>Chaque exercice est un <strong>cahier des charges</strong> : à vous d'écrire les manifests. Rangez-les dans un dossier <code>projet/</code> (<code>01-socle.yaml</code>, <code>02-base.yaml</code>…).</li>
+<li>Générez les squelettes avec <code>--dry-run=client -o yaml</code>, inspirez-vous des ateliers cités dans les indices, vérifiez avec <code>kubectl apply --dry-run=server -f</code>.</li>
+<li>Les <strong>indices</strong> renvoient vers l'atelier où la notion a été pratiquée ; ils ne donnent pas la solution.</li>
+</ul>
+</div>
+<hr />
+<h2 id="exercice-1-isoler-et-configurer-lenvironnement-de-production">Exercice 1 : Isoler et configurer l'environnement de production<a class="headerlink" href="#exercice-1-isoler-et-configurer-lenvironnement-de-production" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
+<p>Vous savez préparer un namespace de production : configuration externalisée, identifiants protégés, consommation plafonnée.</p>
+</div>
+<h3 id="etape-1-creer-le-namespace-le-secret-et-le-configmap">Étape 1 : Créer le namespace, le Secret et le ConfigMap<a class="headerlink" href="#etape-1-creer-le-namespace-le-secret-et-le-configmap" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Namespace <code>campus-prod</code>.</li>
+<li>Secret <code>prod-db-credentials</code> : <code>POSTGRES_DB=campus</code>, <code>POSTGRES_USER=campus</code>, <code>POSTGRES_PASSWORD=ProductionSecretKey2026!</code>. Il ne doit pas figurer dans un fichier versionné.</li>
+<li>ConfigMap <code>prod-backend-config</code> : <code>SPRING_PROFILES_ACTIVE=production</code>, <code>SERVER_PORT=8080</code>, <code>LOGGING_LEVEL_COM_OKDLAB=INFO</code>, <code>JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=75</code>.</li>
+</ol>
+<h3 id="etape-2-plafonner-les-ressources-du-namespace">Étape 2 : Plafonner les ressources du namespace<a class="headerlink" href="#etape-2-plafonner-les-ressources-du-namespace" title="Permanent link">&para;</a></h3>
+<ol>
+<li>ResourceQuota <code>prod-quota</code> : 8 pods au maximum ; <code>requests.cpu: 2</code>, <code>requests.memory: 2Gi</code> ; <code>limits.cpu: 4</code>, <code>limits.memory: 4Gi</code>.</li>
+<li>LimitRange <code>prod-limits</code> (type <code>Container</code>) : <code>default</code> = <code>cpu: 200m</code>, <code>memory: 256Mi</code> ; <code>defaultRequest</code> = <code>cpu: 50m</code>, <code>memory: 64Mi</code>.</li>
+</ol>
+<details class="tip">
+<summary><strong>Indice : où retrouver ces objets ?</strong></summary>
+<ul>
+<li>Secret et ConfigMap : Atelier 05, exercices 1 et 2 (<code>kubectl create … --dry-run=client -o yaml</code>).</li>
+<li>ResourceQuota et LimitRange : Atelier 07, exercice 1. Pourquoi le LimitRange est-il indispensable dès qu'un quota porte sur les <code>requests</code> et les <code>limits</code> ?</li>
+</ul>
+</details>
+<hr />
+<h2 id="exercice-2-deployer-la-base-persistante">Exercice 2 : Déployer la base persistante<a class="headerlink" href="#exercice-2-deployer-la-base-persistante" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
+<p>Vous savez déployer une base de données dont les données survivent au pod.</p>
+</div>
+<h3 id="etape-1-deployer-postgresql-sur-un-volume-persistant">Étape 1 : Déployer PostgreSQL sur un volume persistant<a class="headerlink" href="#etape-1-deployer-postgresql-sur-un-volume-persistant" title="Permanent link">&para;</a></h3>
+<ol>
+<li>PVC <code>prod-postgres-pvc</code> : 1 Gio, <code>ReadWriteOnce</code>, fourni <strong>dynamiquement</strong> par la StorageClass par défaut.</li>
+<li>Deployment <code>campus-postgres</code> (label <code>app: campus-postgres</code>, 1 réplica, stratégie <code>Recreate</code>, image <code>postgres:16-alpine</code>) : variables <code>POSTGRES_*</code> lues dans le Secret, <code>PGDATA=/var/lib/postgresql/data/pgdata</code>, volume monté sur <code>/var/lib/postgresql/data</code>, ressources <code>requests: cpu 100m, memory 256Mi</code> / <code>limits: cpu 250m, memory 512Mi</code>.</li>
+<li>Service ClusterIP <strong><code>postgres</code></strong>, port <code>5432</code>.</li>
+</ol>
+<details class="tip">
+<summary><strong>Indice : où retrouver ces objets ?</strong></summary>
+<ul>
+<li>PVC dynamique : Atelier 05, exercice 6 ; Deployment PostgreSQL : Atelier 05, exercice 4 (<code>manifests/03-postgres-deployment.yaml</code>).</li>
+</ul>
+</details>
+<hr />
+<h2 id="exercice-3-deployer-lapi-securisee">Exercice 3 : Déployer l'API sécurisée<a class="headerlink" href="#exercice-3-deployer-lapi-securisee" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
+<p>Vous savez déployer une API hautement disponible, surveillée par ses sondes et aux ressources maîtrisées.</p>
+</div>
+<h3 id="etape-1-ecrire-le-deployment-de-lapi">Étape 1 : Écrire le Deployment de l'API<a class="headerlink" href="#etape-1-ecrire-le-deployment-de-lapi" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Deployment <code>campus-backend</code> (label <code>app: campus-backend</code>), 2 réplicas, image <code>regaieg/campus:backend-1.0.0</code>, port <code>8080</code>.</li>
+<li><code>SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/campus</code> ; <code>SPRING_DATASOURCE_USERNAME</code> et <code>SPRING_DATASOURCE_PASSWORD</code> lus dans le Secret ; les autres variables chargées depuis le ConfigMap (<code>envFrom</code>).</li>
+<li>Sondes sur le port <code>8080</code> : <strong>startup</strong> et <strong>liveness</strong> sur <code>/actuator/health/liveness</code>, <strong>readiness</strong> sur <code>/actuator/health</code>. Avec 400m de CPU, Spring Boot peut mettre plus d'une minute à démarrer : la sonde de démarrage doit lui en laisser le temps.</li>
+<li>Ressources : <code>requests: cpu 150m, memory 256Mi</code> / <code>limits: cpu 400m, memory 512Mi</code>.</li>
+</ol>
+<h3 id="etape-2-exposer-lapi-sous-son-nom-impose">Étape 2 : Exposer l'API sous son nom imposé<a class="headerlink" href="#etape-2-exposer-lapi-sous-son-nom-impose" title="Permanent link">&para;</a></h3>
+<p>Service ClusterIP <strong><code>campus-backend</code></strong>, port <code>8080</code>. Ce nom n'est pas négociable : le Nginx du frontend relaie <code>/api/</code> vers <code>http://campus-backend:8080</code>.</p>
+<details class="tip">
+<summary><strong>Indice : où retrouver ces réglages ?</strong></summary>
+<ul>
+<li>Deployment et stratégie : Atelier 03 ; <code>env</code> / <code>envFrom</code> : Atelier 05, exercice 5 ; sondes : starter de l'Atelier 07 (<code>starter/03-backend.yaml</code>) ; ressources : Atelier 07, exercice 1.</li>
+<li>Le chart de l'Atelier 08 (<code>templates/backend.yaml</code>) contient aussi un backend complet : que lui manque-t-il pour ce cahier des charges ?</li>
+</ul>
+</details>
+<hr />
+<h2 id="exercice-4-exposer-le-portail-et-valider-la-production">Exercice 4 : Exposer le portail et valider la production<a class="headerlink" href="#exercice-4-exposer-le-portail-et-valider-la-production" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
+<p>Vous savez ouvrir le portail aux utilisateurs, vérifier votre déploiement point par point et démontrer qu'il survit à une panne.</p>
+</div>
+<h3 id="etape-1-deployer-et-exposer-le-frontend">Étape 1 : Déployer et exposer le frontend<a class="headerlink" href="#etape-1-deployer-et-exposer-le-frontend" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Deployment <code>campus-frontend</code> (label <code>app: campus-frontend</code>), 2 réplicas, image <code>regaieg/campus:frontend-1.0.0</code>, port <code>8080</code>, ressources <code>requests: cpu 50m, memory 64Mi</code> / <code>limits: cpu 150m, memory 128Mi</code>.</li>
+<li>Service NodePort <code>campus-frontend-svc</code> : <code>port: 80</code>, <code>targetPort: 8080</code>, <code>nodePort: 30089</code> (<code>30088</code> est pris par le portail de <code>campus-dev</code>, <code>30090</code> par celui de l'Atelier 08).</li>
+</ol>
+<h3 id="etape-2-lancer-lauto-evaluation">Étape 2 : Lancer l'auto-évaluation<a class="headerlink" href="#etape-2-lancer-lauto-evaluation" title="Permanent link">&para;</a></h3>
+<p><strong>Bash (Git Bash, WSL ou terminal <code>bootstrap</code>)</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>bash<span class="w"> </span>labs/09-Projet-Recapitulatif/verifier-projet.sh
+</span></code></pre></div>
+<p>Le script contrôle les exercices 1 à 5 et affiche <code>OK</code> ou <code>KO</code> pour chaque point. Corrigez les <code>KO</code> des exercices 1 à 4 avant de passer à l'étape 3.</p>
+<h3 id="etape-3-crash-test-en-direct">Étape 3 : Crash-test en direct<a class="headerlink" href="#etape-3-crash-test-en-direct" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Ouvrez <code>http://&lt;IP publique d'un nœud&gt;:30089</code>, déposez une candidature pour un stage et vérifiez qu'elle s'affiche.</li>
+<li>
+<p>Simulez la perte brutale de la base, puis attendez sa reconstruction :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>campus-postgres<span class="w"> </span>-n<span class="w"> </span>campus-prod<span class="w"> </span>--force<span class="w"> </span>--grace-period<span class="o">=</span><span class="m">0</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>ready<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>campus-postgres<span class="w"> </span>-n<span class="w"> </span>campus-prod<span class="w"> </span>--timeout<span class="o">=</span>90s
+</span></code></pre></div>
+</li>
+<li>
+<p>Rafraîchissez le portail.</p>
+</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>La candidature est-elle toujours là ? Quel objet l'a protégée ?</li>
+<li>Quels objets Kubernetes ont participé à la reconstruction, et dans quel ordre ?</li>
+<li>Un utilisateur a-t-il pu constater une coupure ? Sur quel composant, et pendant combien de temps environ ?</li>
+</ol>
+</div>
+<hr />
+<h2 id="exercice-5-sauvegarder-la-production-chaque-nuit">Exercice 5 : Sauvegarder la production chaque nuit<a class="headerlink" href="#exercice-5-sauvegarder-la-production-chaque-nuit" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
+<p>Vous savez planifier une tâche d'exploitation et la faire cohabiter avec les quotas de la production.</p>
+</div>
+<h3 id="etape-1-planifier-la-sauvegarde">Étape 1 : Planifier la sauvegarde<a class="headerlink" href="#etape-1-planifier-la-sauvegarde" title="Permanent link">&para;</a></h3>
+<p>CronJob <code>campus-sauvegarde</code> (labels <code>app: campus-sauvegarde</code> sur le CronJob <strong>et</strong> sur ses pods) :</p>
+<ul>
+<li>planification nocturne, <code>0 2 * * *</code> ; pour le tester tout de suite, déclenchez un Job manuel avec <code>--from=cronjob/…</code> ;</li>
+<li>image <code>postgres:16-alpine</code>, commande <code>pg_dump</code> vers la base <code>campus</code> du Service <code>postgres</code>, identifiants lus dans <code>prod-db-credentials</code> ;</li>
+<li><code>concurrencyPolicy: Forbid</code>, historique de 3 Jobs réussis.</li>
+</ul>
+<h3 id="etape-2-verifier-la-sauvegarde-sous-quota">Étape 2 : Vérifier la sauvegarde sous quota<a class="headerlink" href="#etape-2-verifier-la-sauvegarde-sous-quota" title="Permanent link">&para;</a></h3>
+<p>Déclenchez un Job manuel, lisez son journal, puis relancez l'auto-évaluation de l'étape 2 de l'exercice 4 : elle doit être entièrement au vert.</p>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Votre CronJob ne déclare pas forcément de <code>resources</code> : pourquoi son pod est-il quand même accepté par le ResourceQuota ? Quel objet les lui a fournies ?</li>
+<li>Pendant la sauvegarde, combien de pods sont comptés dans <code>kubectl describe resourcequota prod-quota -n campus-prod</code> ? Et une fois le Job terminé ?</li>
+</ol>
+</div>
+<details class="tip">
+<summary><strong>Indice : où retrouver ces notions ?</strong></summary>
+<ul>
+<li>CronJob et Job manuel : Atelier 03, exercice 5 ; identifiants depuis le Secret : Atelier 05, exercice 6.</li>
+<li>Diagnostic : <code>kubectl logs job/&lt;nom&gt;</code> et <code>kubectl describe job &lt;nom&gt;</code> (événements de refus par le quota).</li>
+</ul>
+</details>
+<hr />
+<h2 id="pour-aller-plus-loin-livrer-la-production-avec-helm">Pour aller plus loin : livrer la production avec Helm<a class="headerlink" href="#pour-aller-plus-loin-livrer-la-production-avec-helm" title="Permanent link">&para;</a></h2>
+<p>Le chart de l'Atelier 08 déploie déjà le portail. Dans un namespace neuf, <code>campus-prod-helm</code>, installez-le avec un fichier <code>values-prod.yaml</code> qui fixe <code>environment: production</code>, 2 réplicas, le NodePort <code>30091</code> et active la sauvegarde. Quels éléments du cahier des charges le chart ne couvre-t-il pas encore (PVC, quotas) ? Comment les y ajouteriez-vous ?</p>
+<hr />
+<h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>verifier-projet.sh</code> affiche uniquement des <code>OK</code> (exercices 1 à 5).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le portail répond sur <code>http://&lt;IP publique d'un nœud&gt;:30089</code> et accepte une candidature.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le crash-test de la base a été réalisé sans perte de données.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le binôme a présenté son déploiement et son crash-test lors de la restitution.</li>
+</ul>
+<hr />
+<h2 id="cloture-de-la-formation-liberer-les-ressources-aws">Clôture de la formation : libérer les ressources AWS<a class="headerlink" href="#cloture-de-la-formation-liberer-les-ressources-aws" title="Permanent link">&para;</a></h2>
+<p>À la fin de la formation, supprimez toute l'infrastructure pour ne laisser aucun coût sur votre compte AWS. Dans <strong>CloudShell</strong>, dans cet ordre :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bootstrap<span class="w"> </span>cluster-destroy<span class="w"> </span>-y
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--destroy
+</span></code></pre></div>
+<p>La première commande supprime les 3 nœuds du cluster (Terraform), leur Elastic IP et leur groupe de sécurité. La seconde résilie <code>bootstrap</code> et supprime <code>bootstrap-sg</code>. Ne les inversez pas : l'état Terraform du cluster est sur le disque de <code>bootstrap</code> (Atelier 01, exercice 2, étape 8).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rym Regaieg
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+    
+  </body>
+</html>

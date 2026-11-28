@@ -37,19 +37,7 @@
          <lastmod>2026-11-28</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/corrections/04-services-version-longue/</loc>
-         <lastmod>2026-11-28</lastmod>
-    </url>
-    <url>
          <loc>https://rym28.github.io/kubernetes-training/corrections/04-services/</loc>
-         <lastmod>2026-11-28</lastmod>
-    </url>
-    <url>
-         <loc>https://rym28.github.io/kubernetes-training/corrections/05-volumes-longue-corrige/</loc>
-         <lastmod>2026-11-28</lastmod>
-    </url>
-    <url>
-         <loc>https://rym28.github.io/kubernetes-training/corrections/05-volumes-longue-enonce/</loc>
          <lastmod>2026-11-28</lastmod>
     </url>
     <url>
@@ -57,27 +45,19 @@
          <lastmod>2026-11-28</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/corrections/06-supervision-longue-corrige/</loc>
-         <lastmod>2026-11-28</lastmod>
-    </url>
-    <url>
-         <loc>https://rym28.github.io/kubernetes-training/corrections/06-supervision-longue-enonce/</loc>
-         <lastmod>2026-11-28</lastmod>
-    </url>
-    <url>
          <loc>https://rym28.github.io/kubernetes-training/corrections/06-supervision/</loc>
          <lastmod>2026-11-28</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/corrections/07-securite-longue-corrige/</loc>
-         <lastmod>2026-11-28</lastmod>
-    </url>
-    <url>
-         <loc>https://rym28.github.io/kubernetes-training/corrections/07-securite-longue-enonce/</loc>
-         <lastmod>2026-11-28</lastmod>
-    </url>
-    <url>
          <loc>https://rym28.github.io/kubernetes-training/corrections/07-securite/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/kubernetes-training/corrections/08-helm/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/kubernetes-training/corrections/09-projet/</loc>
          <lastmod>2026-11-28</lastmod>
     </url>
     <url>
@@ -110,6 +90,14 @@
     </url>
     <url>
          <loc>https://rym28.github.io/kubernetes-training/labs/07-securite-quotas-isolement-reseau/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/kubernetes-training/labs/08-helm/</loc>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://rym28.github.io/kubernetes-training/labs/09-projet-recapitulatif/</loc>
          <lastmod>2026-11-28</lastmod>
     </url>
 </urlset>

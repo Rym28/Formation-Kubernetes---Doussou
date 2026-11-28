@@ -18,7 +18,7 @@
         <link rel="prev" href="../04-reseau-services-dns/">
       
       
-        <link rel="next" href="../06-exploitation-observabilite-debugging/">
+        <link rel="next" href="../07-securite-quotas-isolement-reseau/">
       
       
         
@@ -592,6 +592,8 @@
       
         
       
+        
+      
     
     
     
@@ -664,8 +666,6 @@
       
         
       
-        
-      
     
     
     
@@ -692,7 +692,7 @@
   <span class="md-ellipsis">
     
   
-    Partie 1 — Déploiement du Cluster & Fondations (Jour 1)
+    Jour 1 — Fondamentaux : Cluster, Pods & Déploiements
   
 
     
@@ -708,7 +708,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Partie 1 — Déploiement du Cluster & Fondations (Jour 1)
+    Jour 1 — Fondamentaux : Cluster, Pods & Déploiements
   
 
           </label>
@@ -798,34 +798,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../04-reseau-services-dns/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 04 : Réseau, Services & Découverte DNS
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -877,7 +849,7 @@
   <span class="md-ellipsis">
     
   
-    Partie 2 — Persistance, Exploitation & Sécurité (Jour 2)
+    Jour 2 — Ressources : Services, Configuration, Stockage & Accès
   
 
     
@@ -893,11 +865,39 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Partie 2 — Persistance, Exploitation & Sécurité (Jour 2)
+    Jour 2 — Ressources : Services, Configuration, Stockage & Accès
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-reseau-services-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 : Réseau, Services & Découverte DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1205,6 +1205,128 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#exercice-6-conserver-les-sauvegardes-grace-au-stockage-dynamique-storageclass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 6 : Conserver les sauvegardes grâce au stockage dynamique (StorageClass)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 6 : Conserver les sauvegardes grâce au stockage dynamique (StorageClass)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-decouvrir-la-storageclass-du-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Découvrir la StorageClass du cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-demander-le-volume-des-sauvegardes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Demander le volume des sauvegardes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-sauvegarder-la-base-sur-ce-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Sauvegarder la base sur ce volume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-arreter-les-sauvegardes-et-liberer-le-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Arrêter les sauvegardes et libérer le volume
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-7-des-bases-de-recette-a-identite-stable-statefulset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 7 : Des bases de recette à identité stable (StatefulSet)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 7 : Des bases de recette à identité stable (StatefulSet)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-lire-le-manifest-du-statefulset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Lire le manifest du StatefulSet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-deployer-et-observer-la-creation-ordonnee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Déployer et observer la création ordonnée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-verifier-lidentite-stable-dun-pod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Vérifier l'identité stable d'un pod
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-reduire-puis-supprimer-la-recette" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Réduire, puis supprimer la recette
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#criteres-de-validation-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1223,6 +1345,105 @@
   
 
               
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-securite-quotas-isolement-reseau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 07 : Ressources & Accès — Quotas, LimitRange et RBAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3 — Gestion, Supervision & Projet
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 3 — Gestion, Supervision & Projet
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -1259,14 +1480,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../07-securite-quotas-isolement-reseau/" class="md-nav__link">
+      <a href="../08-helm/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 07 : Sécurité, Quotas & Isolement Réseau (NetworkPolicy)
+    Atelier 08 : Helm — Packager et livrer le Campus Summer Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-projet-recapitulatif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 09 : Projet Récapitulatif
   
 
     
@@ -1306,6 +1555,8 @@
       
         
           
+        
+      
         
       
         
@@ -1530,103 +1781,7 @@
   <span class="md-ellipsis">
     
   
-    Corrigé Atelier 07 : Sécurité & Isolement Réseau
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Versions longues
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Versions longues
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/04-services-version-longue/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 04 (énoncé + corrigé)
+    Corrigé Atelier 07 : Ressources & Accès
   
 
     
@@ -1647,14 +1802,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../corrections/05-volumes-longue-enonce/" class="md-nav__link">
+      <a href="../../corrections/08-helm/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 05 : énoncé
+    Corrigé Atelier 08 : Helm
   
 
     
@@ -1675,14 +1830,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../corrections/05-volumes-longue-corrige/" class="md-nav__link">
+      <a href="../../corrections/09-projet/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 05 : corrigé
+    Corrigé Atelier 09 : Projet Récapitulatif
   
 
     
@@ -1691,126 +1846,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/06-supervision-longue-enonce/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 06 : énoncé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/06-supervision-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 06 : corrigé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/07-securite-longue-enonce/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 07 : énoncé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../corrections/07-securite-longue-corrige/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 07 : corrigé
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -2143,6 +2178,128 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#exercice-6-conserver-les-sauvegardes-grace-au-stockage-dynamique-storageclass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 6 : Conserver les sauvegardes grâce au stockage dynamique (StorageClass)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 6 : Conserver les sauvegardes grâce au stockage dynamique (StorageClass)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-decouvrir-la-storageclass-du-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Découvrir la StorageClass du cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-demander-le-volume-des-sauvegardes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Demander le volume des sauvegardes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-sauvegarder-la-base-sur-ce-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Sauvegarder la base sur ce volume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-arreter-les-sauvegardes-et-liberer-le-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Arrêter les sauvegardes et libérer le volume
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-7-des-bases-de-recette-a-identite-stable-statefulset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 7 : Des bases de recette à identité stable (StatefulSet)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 7 : Des bases de recette à identité stable (StatefulSet)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-lire-le-manifest-du-statefulset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Lire le manifest du StatefulSet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-deployer-et-observer-la-creation-ordonnee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Déployer et observer la création ordonnée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-verifier-lidentite-stable-dun-pod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Vérifier l'identité stable d'un pod
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-reduire-puis-supprimer-la-recette" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Réduire, puis supprimer la recette
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#criteres-de-validation-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2182,6 +2339,8 @@
 <li>Déployer une base de données relationnelle <strong>PostgreSQL</strong> avec stockage persistant.</li>
 <li>Connecter l'API Spring Boot <code>campus-backend</code> à la base de données.</li>
 <li>Réaliser un crash-test de persistance démontrant la survie des données après suppression du pod de base de données.</li>
+<li>Provisionner du stockage <strong>dynamiquement</strong> avec une <strong>StorageClass</strong> pour conserver les sauvegardes planifiées de la base.</li>
+<li>Déployer une application à état avec un <strong>StatefulSet</strong> (identité stable, Service headless, <code>volumeClaimTemplates</code>).</li>
 </ul>
 <div class="admonition info">
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
@@ -2191,7 +2350,7 @@
 <p class="admonition-title"><strong>Environnement : le cluster 3 nœuds (1 control plane + 2 workers) de l'Atelier 01</strong></p>
 <p>Réalisez ce lab sur ce cluster, piloté au choix :</p>
 <ul>
-<li><strong>Option A (Recommandée - Confort DevOps Local) :</strong> depuis votre machine locale, avec votre <code>kubectl</code> et votre <code>kubeconfig</code>. Dans <strong>chaque nouveau terminal</strong>, placé à la racine du dépôt, pointez d'abord <code>kubectl</code> vers le fichier <code>kubeconfig.yaml</code> récupéré à l'étape 1 de l'exercice 4 de l'Atelier 01 :<ul>
+<li><strong>Option A (Recommandée - Confort DevOps Local) :</strong> depuis votre machine locale, avec votre <code>kubectl</code> et votre <code>kubeconfig</code>. Dans <strong>chaque nouveau terminal</strong>, placé à la racine du dépôt, pointez d'abord <code>kubectl</code> vers le fichier <code>kubeconfig.yaml</code> récupéré à l'étape 6 de l'exercice 2 de l'Atelier 01 :<ul>
 <li>Windows (PowerShell) : <code>$env:KUBECONFIG = "$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"</code></li>
 <li>Linux / macOS (Bash) : <code>export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml</code></li>
 <li>Vérification : <code>kubectl get nodes</code> doit afficher les 3 nœuds à l'état <code>Ready</code>.</li>
@@ -2212,7 +2371,7 @@
 <li>son mot de passe est écrit <strong>en clair</strong> dans le manifest, donc dans le dépôt Git ;</li>
 <li>ses données vivent dans un volume <code>emptyDir</code> : <strong>toutes les candidatures disparaissent</strong> à la moindre recréation du pod.</li>
 </ul>
-<p>Dans cet atelier, vous externalisez la configuration (ConfigMap), protégez les identifiants (Secret) et rendez la base persistante (PVC), puis vous le prouvez par un crash-test.</p>
+<p>Dans cet atelier, vous externalisez la configuration (ConfigMap), protégez les identifiants (Secret) et rendez la base persistante (PVC), puis vous le prouvez par un crash-test. Vous conservez ensuite les sauvegardes de la base sur un volume créé à la demande (StorageClass), et vous offrez aux équipes de recette des bases PostgreSQL à identité stable (StatefulSet).</p>
 <div class="admonition tip">
 <p class="admonition-title"><strong>Mode d'emploi</strong></p>
 <ul>
@@ -2743,6 +2902,142 @@
 <p>Les pods créent en même temps les tables de la base neuve : l'un d'eux peut échouer (<code>relation ... already exists</code>) avant de repartir.</p>
 </div>
 <hr />
+<h2 id="exercice-6-conserver-les-sauvegardes-grace-au-stockage-dynamique-storageclass">Exercice 6 : Conserver les sauvegardes grâce au stockage dynamique (StorageClass)<a class="headerlink" href="#exercice-6-conserver-les-sauvegardes-grace-au-stockage-dynamique-storageclass" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<p>À l'exercice 3, vous avez créé le PV <strong>à la main</strong> avant de le demander. Une <strong>StorageClass</strong> automatise cette offre : le PVC suffit, et le volume est fabriqué à la demande (<strong>provisionnement dynamique</strong>).</p>
+</div>
+<p>À l'Atelier 03, le CronJob de sauvegarde écrivait dans le conteneur : chaque sauvegarde disparaissait avec son pod. Le service des stages exige maintenant de <strong>conserver</strong> les sauvegardes horodatées de la base du Campus.</p>
+<h3 id="etape-1-decouvrir-la-storageclass-du-cluster">Étape 1 : Découvrir la StorageClass du cluster<a class="headerlink" href="#etape-1-decouvrir-la-storageclass-du-cluster" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>storageclass
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Quelle StorageClass porte la mention <code>(default)</code> ? Quel <strong>provisioner</strong> fabrique ses volumes ?</li>
+<li>Que valent ses colonnes <code>RECLAIMPOLICY</code> et <code>VOLUMEBINDINGMODE</code> ? Comparez la politique de libération avec celle du PV <code>pv-postgres</code> de l'exercice 3.</li>
+</ol>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><strong>Secours Minikube</strong></p>
+<p>La StorageClass par défaut s'appelle <code>standard</code> (provisioner <code>k8s.io/minikube-hostpath</code>) : le reste de l'exercice est identique.</p>
+</div>
+<h3 id="etape-2-demander-le-volume-des-sauvegardes">Étape 2 : Demander le volume des sauvegardes<a class="headerlink" href="#etape-2-demander-le-volume-des-sauvegardes" title="Permanent link">&para;</a></h3>
+<p>Lisez <code>manifests/05-pvc-sauvegardes.yaml</code> : un PVC de 1 Gio <strong>sans</strong> <code>storageClassName</code>. Appliquez-le :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="s2">"labs/05-Les Volumes/manifests/05-pvc-sauvegardes.yaml"</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>campus-sauvegardes
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Quel est le statut du PVC ? Un PV a-t-il été créé (<code>kubectl get pv</code>) ?</li>
+<li>Quel réglage de la StorageClass, lu à l'étape 1, explique ce statut ? Quel avantage présente-t-il sur un cluster à plusieurs nœuds ?</li>
+</ol>
+</div>
+<h3 id="etape-3-sauvegarder-la-base-sur-ce-volume">Étape 3 : Sauvegarder la base sur ce volume<a class="headerlink" href="#etape-3-sauvegarder-la-base-sur-ce-volume" title="Permanent link">&para;</a></h3>
+<p>Lisez <code>manifests/06-cronjob-sauvegarde.yaml</code> : c'est le CronJob de l'Atelier 03, qui lit maintenant ses identifiants dans le Secret <code>campus-db-credentials</code> et écrit des fichiers <strong>horodatés</strong> dans <code>/sauvegardes</code>, où est monté le PVC. Appliquez-le, puis déclenchez tout de suite une première sauvegarde :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="s2">"labs/05-Les Volumes/manifests/06-cronjob-sauvegarde.yaml"</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>kubectl<span class="w"> </span>create<span class="w"> </span>job<span class="w"> </span>campus-sauvegarde-test<span class="w"> </span>--from<span class="o">=</span>cronjob/campus-sauvegarde
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>kubectl<span class="w"> </span>logs<span class="w"> </span>job/campus-sauvegarde-test
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>campus-sauvegardes
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pv
+</span></code></pre></div>
+<p>Attendez au moins un déclenchement planifié (2 minutes), puis lisez le journal du dernier Job :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span><span class="nb">jobs</span><span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>campus-sauvegarde
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>kubectl<span class="w"> </span>logs<span class="w"> </span>job/&lt;nom-du-dernier-job&gt;
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Quel est maintenant le statut du PVC ? Comment s'appelle le PV créé, et qui l'a créé ?</li>
+<li>Combien de fichiers de sauvegarde liste le dernier Job ? Pourquoi retrouve-t-il les fichiers écrits par les pods précédents ?</li>
+<li>Dans le manifest, où se trouve le mot de passe de la base ? Quelle amélioration par rapport à l'Atelier 03 ?</li>
+</ol>
+</div>
+<details class="tip">
+<summary><strong>Indice : le Job échoue avec <code>password authentication failed</code> ou <code>secret "campus-db-credentials" not found</code></strong></summary>
+<p>Le Secret de l'exercice 2 est absent ou différent de celui de la base. Recréez-le avec la commande de l'étape 1 de l'exercice 2, puis relancez un Job de test (supprimez d'abord l'ancien : <code>kubectl delete job campus-sauvegarde-test</code>).</p>
+</details>
+<h3 id="etape-4-arreter-les-sauvegardes-et-liberer-le-volume">Étape 4 : Arrêter les sauvegardes et libérer le volume<a class="headerlink" href="#etape-4-arreter-les-sauvegardes-et-liberer-le-volume" title="Permanent link">&para;</a></h3>
+<p>Supprimez le Job de test, le CronJob, puis le PVC, et observez ce que devient le PV :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>job<span class="w"> </span>campus-sauvegarde-test
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>cronjob<span class="w"> </span>campus-sauvegarde
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>pvc<span class="w"> </span>campus-sauvegardes
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pv
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Le PV créé dynamiquement existe-t-il encore ? Quel réglage de la StorageClass l'explique ?</li>
+<li>Pourquoi a-t-on choisi <code>Retain</code> pour <code>pv-postgres</code>, la base principale du Campus ?</li>
+</ol>
+</div>
+<hr />
+<h2 id="exercice-7-des-bases-de-recette-a-identite-stable-statefulset">Exercice 7 : Des bases de recette à identité stable (StatefulSet)<a class="headerlink" href="#exercice-7-des-bases-de-recette-a-identite-stable-statefulset" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<p>Les pods d'un Deployment sont <strong>interchangeables</strong> : noms aléatoires, volume partagé. Un <strong>StatefulSet</strong> donne à chaque pod une <strong>identité stable</strong> : un nom ordonné, une adresse DNS fixe et <strong>son propre volume</strong>, qui le suit s'il est recréé. C'est le contrôleur des applications à état (bases de données, files de messages).</p>
+</div>
+<p>Les deux équipes de recette du Campus (stages et réseau) veulent chacune <strong>leur</strong> base PostgreSQL, joignable à une adresse fixe et dont les données survivent aux redémarrages.</p>
+<h3 id="etape-1-lire-le-manifest-du-statefulset">Étape 1 : Lire le manifest du StatefulSet<a class="headerlink" href="#etape-1-lire-le-manifest-du-statefulset" title="Permanent link">&para;</a></h3>
+<p>Lisez <code>manifests/07-statefulset-recette.yaml</code>.</p>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Le Service <code>campus-recette</code> a <code>clusterIP: None</code>. Quelle différence avec le Service <code>postgres</code> du Campus ? Quel champ du StatefulSet y fait référence ?</li>
+<li>Comparez <code>volumeClaimTemplates</code> avec la section <code>volumes</code> du Deployment <code>campus-postgres</code> (exercice 4) : combien de PVC le StatefulSet va-t-il créer ? Qui fournira les PV ?</li>
+</ol>
+</div>
+<h3 id="etape-2-deployer-et-observer-la-creation-ordonnee">Étape 2 : Déployer et observer la création ordonnée<a class="headerlink" href="#etape-2-deployer-et-observer-la-creation-ordonnee" title="Permanent link">&para;</a></h3>
+<p>Appliquez le manifest, puis suivez les pods en continu jusqu'à ce que les deux soient prêts (<code>Ctrl + C</code> pour quitter) :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="s2">"labs/05-Les Volumes/manifests/07-statefulset-recette.yaml"</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>campus-recette<span class="w"> </span>-w
+</span></code></pre></div>
+<p>Listez ensuite les volumes de la recette :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>campus-recette
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Comment s'appellent les pods ? Dans quel ordre ont-ils été créés ? Pourquoi le second n'a-t-il démarré qu'une fois le premier <code>READY</code> ?</li>
+<li>Comment sont nommés les PVC ? Quel lien voyez-vous avec le nom des pods ?</li>
+</ol>
+</div>
+<h3 id="etape-3-verifier-lidentite-stable-dun-pod">Étape 3 : Vérifier l'identité stable d'un pod<a class="headerlink" href="#etape-3-verifier-lidentite-stable-dun-pod" title="Permanent link">&para;</a></h3>
+<p>Écrivez une donnée dans la base de l'équipe stages (pod <code>campus-recette-0</code>), puis joignez ce pod <strong>par son nom DNS</strong> depuis l'autre pod :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>campus-recette-0<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>campus<span class="w"> </span>-d<span class="w"> </span>campus<span class="w"> </span>-c<span class="w"> </span><span class="s2">"CREATE TABLE recette (equipe text); INSERT INTO recette VALUES ('stages');"</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>campus-recette-1<span class="w"> </span>--<span class="w"> </span>pg_isready<span class="w"> </span>-h<span class="w"> </span>campus-recette-0.campus-recette
+</span></code></pre></div>
+<p>Supprimez le pod <code>campus-recette-0</code>, attendez qu'il revienne <code>READY</code>, puis relisez la table :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>campus-recette-0
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>campus-recette<span class="w"> </span>-w
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>campus-recette-0<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>campus<span class="w"> </span>-d<span class="w"> </span>campus<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT * FROM recette;"</span>
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Quel nom porte le pod recréé ? Comparez avec un pod du backend supprimé à l'Atelier 03.</li>
+<li>La ligne <code>stages</code> est-elle toujours là ? Quel PVC le nouveau pod a-t-il retrouvé ?</li>
+<li>Que répond <code>pg_isready</code> ? Sur quel modèle l'adresse <code>campus-recette-0.campus-recette</code> est-elle construite ?</li>
+</ol>
+</div>
+<h3 id="etape-4-reduire-puis-supprimer-la-recette">Étape 4 : Réduire, puis supprimer la recette<a class="headerlink" href="#etape-4-reduire-puis-supprimer-la-recette" title="Permanent link">&para;</a></h3>
+<p>Réduisez la recette à une seule base, puis regardez les pods et les volumes :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>kubectl<span class="w"> </span>scale<span class="w"> </span>statefulset<span class="w"> </span>campus-recette<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>pods,pvc<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>campus-recette
+</span></code></pre></div>
+<p>La recette est terminée. Supprimez le StatefulSet, son Service et ses volumes, pour qu'ils ne consomment pas les quotas de l'Atelier 07 :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>-f<span class="w"> </span><span class="s2">"labs/05-Les Volumes/manifests/07-statefulset-recette.yaml"</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>pvc<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>campus-recette
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Quel pod a été supprimé par la réduction : <code>campus-recette-0</code> ou <code>campus-recette-1</code> ?</li>
+<li>Son PVC a-t-il été supprimé ? Pourquoi Kubernetes fait-il ce choix pour une application à état ?</li>
+</ol>
+</div>
+<hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Les paramètres non sensibles sont découplés dans le ConfigMap <code>campus-config</code>.</li>
@@ -2751,6 +3046,10 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le Service <code>postgres</code> (installé par le starter) pointe vers le nouveau pod PostgreSQL persistant (<code>kubectl get endpoints postgres</code>).</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le crash-test confirme que les données de <code>test_candidats</code> survivent à la suppression du pod PostgreSQL.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le backend <code>campus-backend</code> lit sa configuration dans <code>campus-config</code> et ses identifiants dans <code>campus-db-credentials</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez nommer la StorageClass par défaut du cluster et expliquer le statut <code>Pending</code> d'un PVC en mode <code>WaitForFirstConsumer</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Les sauvegardes horodatées de la base s'accumulent sur le PVC <code>campus-sauvegardes</code> créé dynamiquement (puis supprimé en fin d'exercice).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez expliquer ce qu'un StatefulSet garantit qu'un Deployment ne garantit pas : nom ordonné, adresse DNS stable, volume propre à chaque pod.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>kubectl get statefulset,pvc -l app=campus-recette</code> ne renvoie plus rien (recette supprimée).</li>
 </ul>
 
 
