@@ -31,15 +31,15 @@ Le support de cours **Kubernetes — XW335** (133 diapositives) est consultable 
 
 ## Plan du cours
 
-Le cours suit les 5 chapitres du programme officiel. Le tableau indique les ateliers qui mettent chaque chapitre en pratique.
+Le cours suit les 5 modules du [programme officiel](https://www.doussou-formation.com/formation/formation-kubernetes/). Le tableau indique les ateliers qui mettent chaque module en pratique.
 
-| # | Chapitre | Notions abordées | Mise en pratique |
+| # | Module | Notions abordées | Mise en pratique |
 | :---: | :--- | :--- | :--- |
-| 1 | **Introduction** | Origine du projet, fonctionnalités, containers supportés, plates-formes utilisant Kubernetes, composants, définitions (pods, labels, controllers, services) | [Atelier 02](labs/02-pods-trois-briques.md), [Atelier 03](labs/03-deploiements-resilience-rollback.md), [Atelier 04](labs/04-reseau-services-dns.md) |
-| 2 | **Architecture** | Master : etcd (stockage des configurations), API Server ; Nœuds : hébergement des containers, Kubelet | Démonstration formateur |
-| 3 | **Installation et configuration** | Solutions d'installation ; kubectl, minikube, kubeadm ; mémoire, stockage, CPU, affectation de pods à des nœuds ; configuration d'applications et exécution | [Atelier 01](labs/01-provisionnement-cluster.md), [Atelier 02](labs/02-pods-trois-briques.md), [Atelier 05](labs/05-configuration-stockage-persistant.md) |
-| 4 | **Administration** | Supervision, logs, debugging ; `kubectl exec` ; Node Problem Detector ; StackDriver | [Atelier 06](labs/06-exploitation-observabilite-debugging.md) |
-| 5 | **Sécurité** | Points à sécuriser ; accès à l'API ; limitation des ressources ; contrôle des accès réseau ; restrictions des accès à etcd | [Atelier 07](labs/07-securite-quotas-isolement-reseau.md) |
+| 1 | **Introduction et concepts fondamentaux** | Conteneurisation ; principes et architecture de Kubernetes ; CLI et API ; PODs ; surveillance d'un cluster ; analyse et création de ressources | [Atelier 01](labs/01-provisionnement-cluster.md), [Atelier 02](labs/02-pods-trois-briques.md) |
+| 2 | **Découverte des ressources Kubernetes** | Images de conteneurs ; déploiements (ReplicaSet, StatefulSet) ; Services ; applications à court et long terme ; résolution des problèmes de conteneurs et de PODs | [Atelier 03](labs/03-deploiements-resilience-rollback.md), [Atelier 04](labs/04-reseau-services-dns.md), [Atelier 06](labs/06-exploitation-observabilite-debugging.md) |
+| 3 | **Approfondissement et notions avancées** | Réservation et limitation des ressources de calcul ; mises à jour ; externalisation des configurations ; PV et PVC ; classes de stockage ; introduction à Helm | [Atelier 03](labs/03-deploiements-resilience-rollback.md), [Atelier 05](labs/05-configuration-stockage-persistant.md), [Atelier 07](labs/07-securite-quotas-isolement-reseau.md) |
+| 4 | **Outils de gestion et supervision** | Interface web Kubernetes ; création d'un cluster ; gestion des utilisateurs et des accès ; supervision avec Prometheus et Grafana | [Atelier 01](labs/01-provisionnement-cluster.md), [Atelier 06](labs/06-exploitation-observabilite-debugging.md), [Atelier 07](labs/07-securite-quotas-isolement-reseau.md) |
+| 5 | **Révision et projet pratique** | Projet récapitulatif ; mise en pratique sur un cas réel | Projet fil rouge *Campus Summer Portal* |
 
 ---
 

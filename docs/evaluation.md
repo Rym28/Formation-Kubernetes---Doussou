@@ -1,6 +1,6 @@
 # Évaluation des Acquis
 
-Conformément au programme de la formation **XW335**, votre progression est évaluée à deux moments :
+Votre progression est évaluée à deux moments :
 
 | Moment | Support | Durée |
 | :--- | :--- | :--- |

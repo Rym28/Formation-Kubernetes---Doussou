@@ -1,5 +1,6 @@
-# Kubernetes — Orchestration et déploiement de conteneurs (XW335)
+# Formation Kubernetes : Déploiement, Gestion et Supervision de Conteneurs
 
+> **Programme officiel :** [Doussou Formation](https://www.doussou-formation.com/formation/formation-kubernetes/) (3 jours)
 > **Formatrice :** Rym Regaieg
 > **Application fil rouge :** *Campus Summer Portal* (Nginx, Spring Boot, PostgreSQL)
 
