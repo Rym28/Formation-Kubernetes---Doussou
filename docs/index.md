@@ -1,7 +1,7 @@
 # Kubernetes : Orchestration et Déploiement en Production
 
 Bienvenue sur le portail des ateliers pratiques **Kubernetes**.  
-Cet espace regroupe les guides techniques, l'architecture de référence et les **7 ateliers pratiques** articulés autour d'une application d'entreprise multi-tiers : le **Campus Summer Portal**.
+Cet espace regroupe les guides techniques, l'architecture de référence et les **8 ateliers pratiques** articulés autour d'une application d'entreprise multi-tiers : le **Campus Summer Portal**.
 
 ---
 
@@ -11,7 +11,8 @@ Les ateliers sont organisés de manière progressive, de l'infrastructure de bas
 
 ```mermaid
 flowchart LR
-    A["01 · Provisionnement du Cluster"] --> B["02 · Les Pods"]
+    Z["00 · Installation de l'Environnement"] --> A["01 · Provisionnement du Cluster"]
+    A --> B["02 · Les Pods"]
     B --> C["03 · Déploiements & Rollback"]
     C --> D["04 · Services & DNS"]
 
@@ -31,6 +32,14 @@ flowchart LR
 ## Parcours des Ateliers Pratiques
 
 <div class="grid cards" markdown>
+
+-   :material-laptop: __Atelier 00 : Installation de l'Environnement__
+    
+    ---
+    
+    Poste de travail EC2 `bootstrap` outillé automatiquement (Docker, Minikube, kubectl, Terraform, AWS CLI, Helm), lancé par la console AWS, CloudShell ou Terraform. Rien à installer sur votre poste.
+    
+    [:octicons-arrow-right-24: Accéder à l'Atelier 00](labs/00-installation-environnement.md)
 
 -   :material-server-network: __Atelier 01 : Provisionnement du Cluster__
     

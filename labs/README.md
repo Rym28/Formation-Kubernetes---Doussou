@@ -34,6 +34,7 @@ Bravo ! En cliquant sur cette ampoule, vous découvrez des explications méthodo
 
 | Atelier | Titre de l'atelier | Concepts Clés Traités |
 | :---: | :--- | :--- |
+| **[Atelier 00](./00-Installation-Environnement/README.md)** | **Installation de l'Environnement** | Poste de travail EC2 `bootstrap` (Docker, Minikube, kubectl, Terraform, AWS CLI, Helm) lancé au choix par la console AWS, CloudShell (AWS CLI) ou Terraform ; création automatique du cluster Kubeadm (facultative). |
 | **[Atelier 01](./01-Installation-Cluster/README.md)** | **Provisionnement du Cluster** | Installation de Minikube en local, provisionnement des 3 instances EC2 par Terraform, puis installation du cluster multi-nœuds avec Kubeadm et Calico. |
 | **[Atelier 02](./02-Les%20Pods/README.md)** | **Premiers Pods** | Manifest d'un Pod, cycle de vie, `port-forward`, flux déclaratif `--dry-run=client`, limites du pod isolé. |
 | **[Atelier 03](./03-Les%20Deploiements%20&%20Scheduling/README.md)** | **Déploiements, Résilience & Rollback** | Base PostgreSQL de développement, contrôleur `Deployment`, ReplicaSets, Self-healing, RollingUpdate (`maxSurge`/`maxUnavailable`), Rollback ciblé. |

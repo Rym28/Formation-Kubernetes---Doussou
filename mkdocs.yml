@@ -83,6 +83,7 @@ nav:
   - Ateliers Pratiques:
       - Vue d'Ensemble: labs/index.md
       - "Partie 1 — Déploiement du Cluster & Fondations (Jour 1)":
+          - "Atelier 00 : Installation de l'Environnement": labs/00-installation-environnement.md
           - "Atelier 01 : Provisionnement du Cluster": labs/01-provisionnement-cluster.md
           - "Atelier 02 : Les Pods : les Trois Briques du Campus Summer Portal": labs/02-pods-trois-briques.md
           - "Atelier 03 : Déploiements — Résilience & Rollback": labs/03-deploiements-resilience-rollback.md

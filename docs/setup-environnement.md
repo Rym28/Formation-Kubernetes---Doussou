@@ -63,6 +63,8 @@ Besoin de (re)créer ce cluster rapidement (session réinitialisée, rattrapage,
 
 ## Outils à Installer sur votre Poste
 
+> 💡 **Rien à installer sur votre PC ?** Une instance EC2 `bootstrap` peut porter tous ces outils (Docker, Minikube, kubectl, Terraform, AWS CLI, Helm) et monter le cluster pour vous : voir l'[Atelier 00 : Installation de l'Environnement](labs/00-installation-environnement.md) (lancement par la console, CloudShell ou Terraform). Seul un navigateur est alors nécessaire.
+
 Après chaque installation, **rouvrez votre terminal** pour que la commande soit reconnue.
 
 | Outil | Usage | Windows (PowerShell) | macOS | Linux |
