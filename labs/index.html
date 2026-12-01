@@ -663,6 +663,8 @@
       
         
       
+        
+      
     
     
     
@@ -726,6 +728,34 @@
     
   
     Atelier 01 : Installation du Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="01bis-cluster-cloudshell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01bis : Installation depuis AWS CloudShell
   
 
     
@@ -1353,6 +1383,11 @@
 <td style="text-align: center;"><strong><a href="01-provisionnement-cluster/">Atelier 01</a></strong></td>
 <td style="text-align: left;"><strong>Installation du Cluster</strong></td>
 <td style="text-align: left;">Ex. 1 : cluster local Minikube. Ex. 2 : poste de travail EC2 <code>bootstrap</code> lancé depuis votre poste sans rien installer (<code>curl</code> et <code>ssh</code> du système, rôle IAM <code>LabInstanceProfile</code>), qui crée par script le cluster multi-nœuds Kubeadm (Terraform, <code>kubeadm init</code>/<code>join</code>, Calico, Helm) ; pilotage et budget avec <code>ssh bootstrap</code>.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong><a href="01bis-cluster-cloudshell/">Atelier 01bis</a></strong></td>
+<td style="text-align: left;"><strong>Installation depuis AWS CloudShell</strong></td>
+<td style="text-align: left;">Variante de l'Atelier 01 quand le poste ne permet rien (SSH bloqué, rien à installer) : même cluster Kubeadm, lancé et piloté uniquement depuis le navigateur avec AWS CloudShell et <code>ssh bootstrap</code>.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong><a href="02-pods-trois-briques/">Atelier 02</a></strong></td>

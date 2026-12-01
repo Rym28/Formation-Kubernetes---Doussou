@@ -1,0 +1,2184 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ateliers pratiques d'orchestration et déploiement de conteneurs avec Kubernetes.">
+      
+      
+        <meta name="author" content="Rym Regaieg">
+      
+      
+        <link rel="canonical" href="https://formation-kubernetes---doussou.pages.dev/labs/01bis-cluster-cloudshell/">
+      
+      
+        <link rel="prev" href="../01-provisionnement-cluster/">
+      
+      
+        <link rel="next" href="../02-pods-trois-briques/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Atelier 01bis : Installation depuis AWS CloudShell - Kubernetes & Orchestration — Ateliers Pratiques</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#atelier-01bis-installation-du-cluster-depuis-aws-cloudshell-sans-rien-sur-votre-poste" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="Kubernetes &amp; Orchestration — Ateliers Pratiques" class="md-header__button md-logo" aria-label="Kubernetes & Orchestration — Ateliers Pratiques" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Kubernetes & Orchestration — Ateliers Pratiques
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Atelier 01bis : Installation depuis AWS CloudShell
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="Passer au mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer au mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Passer au mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer au mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Rym28/kubernetes-training" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rym28/kubernetes-training
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../application/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture & Environnement
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ateliers Pratiques
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../support-cours/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Support de Cours
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../demo/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Démo : Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../evaluation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Évaluation des Acquis
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Kubernetes &amp; Orchestration — Ateliers Pratiques" class="md-nav__button md-logo" aria-label="Kubernetes & Orchestration — Ateliers Pratiques" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Kubernetes & Orchestration — Ateliers Pratiques
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Rym28/kubernetes-training" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rym28/kubernetes-training
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture & Environnement
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture & Environnement
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Fil Rouge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup-environnement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prérequis & Environnement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cluster-aws-express/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster AWS en une commande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ateliers Pratiques
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ateliers Pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1 — Fondamentaux : Cluster, Pods & Déploiements
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1 — Fondamentaux : Cluster, Pods & Déploiements
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-provisionnement-cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01 : Installation du Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01bis : Installation depuis AWS CloudShell
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01bis : Installation depuis AWS CloudShell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-ouvrir-aws-cloudshell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Ouvrir AWS CloudShell
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 1 : Ouvrir AWS CloudShell">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-demarrer-le-learner-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Démarrer le Learner Lab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-ouvrir-cloudshell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Ouvrir CloudShell
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-le-cluster-multi-nuds-kubeadm-avec-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Le cluster multi-nœuds Kubeadm avec bootstrap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Le cluster multi-nœuds Kubeadm avec bootstrap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-lancer-bootstrap-et-la-creation-du-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Lancer bootstrap et la création du cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-suivre-linstallation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Suivre l'installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-verifier-les-outils-et-le-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Vérifier les outils et le cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-travailler-sur-le-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Travailler sur le cluster
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 3 : Travailler sur le cluster">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-ouvrir-le-terminal-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Ouvrir le terminal bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-ouvrir-une-application-dans-votre-navigateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Ouvrir une application dans votre navigateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-4-maitriser-le-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 4 : Maîtriser le budget
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 4 : Maîtriser le budget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-arreter-reprendre-supprimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Arrêter, reprendre, supprimer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reprendre-le-travail-chaque-matin-ou-apres-expiration-de-la-session-aws-academy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reprendre le travail : chaque matin ou après expiration de la session AWS Academy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reprendre le travail : chaque matin ou après expiration de la session AWS Academy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-redemarrer-le-learner-lab-et-cloudshell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Redémarrer le Learner Lab et CloudShell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-redemarrer-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Redémarrer bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-redemarrer-les-nuds-du-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Redémarrer les nœuds du cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-pods-trois-briques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02 : Les Pods : les Trois Briques du Campus Summer Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-deploiements-resilience-rollback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 : Déploiements — Résilience & Rollback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2 — Ressources : Services, Configuration, Stockage & Accès
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2 — Ressources : Services, Configuration, Stockage & Accès
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-reseau-services-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 : Réseau, Services & Découverte DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-configuration-stockage-persistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 05 : Configuration & Stockage Persistant (PV / PVC / PostgreSQL)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-securite-quotas-isolement-reseau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 07 : Ressources & Accès — Quotas, LimitRange et RBAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3 — Gestion, Supervision & Projet
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 3 — Gestion, Supervision & Projet
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-exploitation-observabilite-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 06 : Exploitation, Observabilité & Reverse Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-helm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 08 : Helm — Packager et livrer le Campus Summer Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-projet-recapitulatif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 09 : Projet Récapitulatif
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../support-cours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support de Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Démo : Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Évaluation des Acquis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-ouvrir-aws-cloudshell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Ouvrir AWS CloudShell
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 1 : Ouvrir AWS CloudShell">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-demarrer-le-learner-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Démarrer le Learner Lab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-ouvrir-cloudshell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Ouvrir CloudShell
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-le-cluster-multi-nuds-kubeadm-avec-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Le cluster multi-nœuds Kubeadm avec bootstrap
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Le cluster multi-nœuds Kubeadm avec bootstrap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-lancer-bootstrap-et-la-creation-du-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Lancer bootstrap et la création du cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-suivre-linstallation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Suivre l'installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-verifier-les-outils-et-le-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Vérifier les outils et le cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-travailler-sur-le-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Travailler sur le cluster
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 3 : Travailler sur le cluster">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-ouvrir-le-terminal-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Ouvrir le terminal bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-ouvrir-une-application-dans-votre-navigateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Ouvrir une application dans votre navigateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-4-maitriser-le-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 4 : Maîtriser le budget
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 4 : Maîtriser le budget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-arreter-reprendre-supprimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Arrêter, reprendre, supprimer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reprendre-le-travail-chaque-matin-ou-apres-expiration-de-la-session-aws-academy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reprendre le travail : chaque matin ou après expiration de la session AWS Academy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reprendre le travail : chaque matin ou après expiration de la session AWS Academy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-redemarrer-le-learner-lab-et-cloudshell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Redémarrer le Learner Lab et CloudShell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-redemarrer-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Redémarrer bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-redemarrer-les-nuds-du-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Redémarrer les nœuds du cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="atelier-01bis-installation-du-cluster-depuis-aws-cloudshell-sans-rien-sur-votre-poste">Atelier 01bis : Installation du Cluster depuis AWS CloudShell — sans rien sur votre poste<a class="headerlink" href="#atelier-01bis-installation-du-cluster-depuis-aws-cloudshell-sans-rien-sur-votre-poste" title="Permanent link">&para;</a></h1>
+<h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Lancer</strong> depuis <strong>AWS CloudShell</strong>, dans votre navigateur, le poste de travail EC2 <strong><code>bootstrap</code></strong>, outillé automatiquement (Docker, Minikube, <code>kubectl</code>, Terraform, AWS CLI, Helm).</li>
+<li><strong>Obtenir</strong> par script un cluster <strong>Kubeadm</strong> multi-nœuds (1 control plane, 2 workers, CNI <strong>Calico</strong>) provisionné par <strong>Terraform</strong>.</li>
+<li><strong>Administrer</strong> le cluster depuis CloudShell avec <code>ssh bootstrap</code> et <code>kubectl</code>, et maîtriser son coût (arrêt, redémarrage, destruction).</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title"><strong>Pour qui ? Variante de l'Atelier 01</strong></p>
+<p>Suivez cet atelier <strong>à la place</strong> de l'<a href="../01-provisionnement-cluster/">Atelier 01</a> si votre poste ne permet pas de le réaliser : <strong>SSH (port 22) bloqué</strong> par le réseau de l'entreprise, Git ou Docker absents, aucun droit d'installation. Vous n'utilisez que votre <strong>navigateur</strong> : la page du Learner Lab et <strong>AWS CloudShell</strong>, un terminal Linux fourni par AWS dans la console, avec l'AWS CLI déjà connectée à votre compte.</p>
+<p>Le cluster obtenu est <strong>identique</strong> à celui de l'Atelier 01 : les ateliers 02 à 09 fonctionnent sans adaptation, en <strong>Option B</strong> (voir l'étape 1 de l'exercice 3).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><strong>Environnement : AWS CloudShell</strong></p>
+<p>Le libellé en gras au-dessus de chaque bloc indique le terminal à utiliser : <strong>AWS CloudShell</strong> (le terminal de la console AWS) ou <strong>Terminal <code>bootstrap</code></strong> (ouvert depuis CloudShell avec <code>ssh bootstrap</code>). Rien ne se tape sur votre poste.</p>
+</div>
+<hr />
+<h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
+<p>Le <strong>Campus Summer Portal</strong> (frontend Nginx, API Spring Boot, base PostgreSQL) s'éprouve sur un cluster <strong>multi-nœuds</strong> : 1 Control Plane et 2 Workers. Sur les postes les plus verrouillés de l'équipe, même le SSH sortant est bloqué : tout passe alors par <strong>AWS CloudShell</strong>. Le SSH vers <code>bootstrap</code> part des serveurs d'AWS, et non de votre poste : le pare-feu de l'entreprise ne le voit pas.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Votre navigateur  -&gt;  AWS CloudShell  -&gt;  ssh bootstrap  -&gt;  cluster kubeadm (k8s-control, k8s-worker-1, k8s-worker-2)
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Qui ?</th>
+<th style="text-align: left;">Fait quoi ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Vous</strong> (CloudShell)</td>
+<td style="text-align: left;">Copiez les identifiants de CloudShell dans un fichier, puis lancez <code>launch-bootstrap.sh</code>, en une seule commande.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Le lanceur</strong> (dans CloudShell)</td>
+<td style="text-align: left;">Appelle l'API AWS avec <code>curl</code>, crée <code>bootstrap</code> avec une adresse IP fixe, autorise la clé SSH de CloudShell et crée le raccourci <code>ssh bootstrap</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>bootstrap-ec2.sh</code></strong> (premier démarrage de <code>bootstrap</code>)</td>
+<td style="text-align: left;">Installe Docker, Minikube, <code>kubectl</code> v1.30, Terraform, AWS CLI v2, Helm ; clone le dépôt dans <code>~/formation</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>create-cluster.sh</code></strong> (lancé par <code>bootstrap-ec2.sh</code>)</td>
+<td style="text-align: left;">Crée les 3 nœuds avec Terraform, puis assemble le cluster : <code>kubeadm init</code>, Calico, <code>kubeadm join</code>, composants de la formation.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title"><strong>Budget AWS Academy : 50 $ pour toute la formation</strong></p>
+<p><code>bootstrap</code> (<code>t3.large</code>, environ 0,08 $/h) et les 3 nœuds du cluster sont facturés tant qu'ils tournent : arrêtez-les chaque soir (étape 1 de l'exercice 4). CloudShell est gratuit.</p>
+</div>
+<hr />
+<h2 id="exercice-1-ouvrir-aws-cloudshell">Exercice 1 : Ouvrir AWS CloudShell<a class="headerlink" href="#exercice-1-ouvrir-aws-cloudshell" title="Permanent link">&para;</a></h2>
+<h3 id="etape-1-demarrer-le-learner-lab">Étape 1 : Démarrer le Learner Lab<a class="headerlink" href="#etape-1-demarrer-le-learner-lab" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Sur <strong>AWS Academy</strong>, ouvrez le cours <strong>AWS Academy Learner Lab</strong> → <strong>Modules</strong> → <strong>Launch AWS Academy Learner Lab</strong>.</p>
+<p><img alt="AWS Academy : Modules puis Launch AWS Academy Learner Lab" src="../img/aws-academy-modules.png" /></p>
+</li>
+<li>
+<p>Cliquez sur <strong>Start Lab</strong> et attendez que le voyant passe au <strong>vert</strong>.</p>
+<p><img alt="Voyant vert Ready" src="../img/img_1.png" /></p>
+</li>
+<li>
+<p>Cliquez sur <strong>AWS</strong>, le lien à gauche du voyant : la <strong>console AWS</strong> s'ouvre dans un nouvel onglet.</p>
+</li>
+</ol>
+<h3 id="etape-2-ouvrir-cloudshell">Étape 2 : Ouvrir CloudShell<a class="headerlink" href="#etape-2-ouvrir-cloudshell" title="Permanent link">&para;</a></h3>
+<ol>
+<li>En haut à droite de la console, vérifiez la région : <strong>N. Virginia</strong> (<code>us-east-1</code>). Sinon, sélectionnez-la.</li>
+<li>Cliquez sur l'icône <strong>CloudShell</strong> (<code>&gt;_</code>) de la barre du haut, ou tapez « CloudShell » dans la barre de recherche. Un terminal s'ouvre en bas de la page après quelques secondes.</li>
+<li>Vérifiez qu'il est connecté à votre compte du Learner Lab :</li>
+</ol>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>aws<span class="w"> </span>sts<span class="w"> </span>get-caller-identity<span class="w"> </span>--query<span class="w"> </span>Arn<span class="w"> </span>--output<span class="w"> </span>text
+</span></code></pre></div>
+<p>Résultat attendu : une ligne qui contient <code>voclabs</code> (ou <code>LabRole</code>).</p>
+<div class="admonition tip">
+<p class="admonition-title"><strong>Copier-coller dans CloudShell</strong></p>
+<p>Collez avec <code>Ctrl+Maj+V</code> (ou clic droit → <strong>Coller</strong>). Pour une commande de plusieurs lignes, CloudShell demande une confirmation : cliquez sur <strong>Paste</strong>.</p>
+</div>
+<hr />
+<h2 id="exercice-2-le-cluster-multi-nuds-kubeadm-avec-bootstrap">Exercice 2 : Le cluster multi-nœuds Kubeadm avec <code>bootstrap</code><a class="headerlink" href="#exercice-2-le-cluster-multi-nuds-kubeadm-avec-bootstrap" title="Permanent link">&para;</a></h2>
+<h3 id="etape-1-lancer-bootstrap-et-la-creation-du-cluster">Étape 1 : Lancer <code>bootstrap</code> et la création du cluster<a class="headerlink" href="#etape-1-lancer-bootstrap-et-la-creation-du-cluster" title="Permanent link">&para;</a></h3>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">(</span><span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>aws<span class="w"> </span>configure<span class="w"> </span>export-credentials<span class="w"> </span>--format<span class="w"> </span>env<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[default]\naws_access_key_id = %s\naws_secret_access_key = %s\naws_session_token = %s\n'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$AWS_ACCESS_KEY_ID</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AWS_SECRET_ACCESS_KEY</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AWS_SESSION_TOKEN</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>~/.bootstrap-credentials<span class="w"> </span><span class="o">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">AWS_SHARED_CREDENTIALS_FILE</span><span class="o">=</span>~/.bootstrap-credentials<span class="w"> </span>bash
+</span></code></pre></div>
+<p>Les trois premières lignes copient les identifiants de CloudShell dans le fichier <code>~/.bootstrap-credentials</code> : aucune clé à recopier. La dernière lance le <strong>lanceur de l'Atelier 01</strong>, qui lit ce fichier. En deux minutes environ, il :</p>
+<ol>
+<li>crée le groupe de sécurité <code>bootstrap-sg</code> (SSH) ;</li>
+<li>lance l'instance <code>bootstrap</code> (Ubuntu 24.04, <code>t3.large</code>, 30 Gio, rôle IAM <strong><code>LabInstanceProfile</code></strong>) et lui attribue une <strong>adresse IP fixe</strong> (Elastic IP) ;</li>
+<li>crée la clé SSH de CloudShell (<code>~/.ssh/bootstrap_ed25519</code>), l'autorise sur <code>bootstrap</code> et ajoute le raccourci <strong><code>bootstrap</code></strong> à <code>~/.ssh/config</code> ;</li>
+<li>affiche le journal d'installation de l'instance (étape 2).</li>
+</ol>
+<p>Le lanceur a été écrit pour l'Atelier 01 : quand il affiche « <code>ssh bootstrap</code> fonctionne depuis votre poste », comprenez « depuis CloudShell ».</p>
+<p>Vous pilotez ensuite <code>bootstrap</code> avec <code>ssh</code>, depuis CloudShell, sans PEM ni mot de passe :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Commande <strong>AWS CloudShell</strong></th>
+<th style="text-align: left;">Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ssh bootstrap</code></td>
+<td style="text-align: left;">Ouvre un terminal sur <code>bootstrap</code> (sortie : <code>exit</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ssh bootstrap &lt;commande&gt;</code></td>
+<td style="text-align: left;">Exécute une commande sur <code>bootstrap</code>, par exemple <code>ssh bootstrap kubectl get nodes</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title"><strong>Commande relançable</strong></p>
+<p>Si <code>bootstrap</code> existe déjà, le lanceur la redémarre au lieu d'en créer une seconde : c'est aussi la commande du matin. Le fichier d'identifiants est régénéré à chaque lancement.</p>
+</div>
+<details class="tip">
+<summary><strong>Indice : le lanceur échoue</strong></summary>
+<ul>
+<li>« AWS refuse les identifiants » : la session du Learner Lab est arrêtée ou expirée. Relancez <strong>Start Lab</strong>, rouvrez la console et CloudShell (exercice 1), puis relancez la commande.</li>
+<li><code>export-credentials</code> inconnu : l'AWS CLI de CloudShell est trop ancienne. Menu <strong>Actions</strong> → <strong>Restart</strong>, puis relancez la commande.</li>
+<li>Type d'instance refusé : remplacez la fin de la commande, <code>| AWS_SHARED_CREDENTIALS_FILE=~/.bootstrap-credentials bash</code>, par <code>| AWS_SHARED_CREDENTIALS_FILE=~/.bootstrap-credentials bash -s -- --type t3.medium</code>.</li>
+</ul>
+</details>
+<h3 id="etape-2-suivre-linstallation">Étape 2 : Suivre l'installation<a class="headerlink" href="#etape-2-suivre-linstallation" title="Permanent link">&para;</a></h3>
+<p>Le lanceur affiche déjà le journal. Comptez 3 minutes pour les outils, puis environ 10 minutes pour le cluster. L'installation est finie à la ligne :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>==&gt; Instance bootstrap prête. Journal complet : /var/log/bootstrap-ec2.log
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title"><strong>CloudShell se ferme après 20 à 30 minutes d'inactivité</strong></p>
+<p>L'installation continue sur <code>bootstrap</code>. Rouvrez CloudShell (icône <code>&gt;_</code>) et reprenez le suivi (<code>Ctrl+C</code> pour en sortir) :</p>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>sudo<span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span><span class="w"> </span>-f<span class="w"> </span>/var/log/bootstrap-ec2.log
+</span></code></pre></div>
+<p>Votre dossier personnel de CloudShell (clé SSH, raccourci <code>ssh bootstrap</code>) est conservé d'une session à l'autre, <strong>dans la même région</strong>.</p>
+</div>
+<details class="tip">
+<summary><strong>Indice : <code>ssh bootstrap</code> ne répond pas</strong></summary>
+<ul>
+<li><code>Could not resolve hostname bootstrap</code> : le raccourci n'existe pas dans ce CloudShell (autre région que <code>us-east-1</code>, ou CloudShell réinitialisé) ; relancez la commande de l'étape 1.</li>
+<li><code>Permission denied (publickey)</code> : relancez la commande de l'étape 1, qui réautorise la clé de CloudShell.</li>
+<li><code>Connection timed out</code> : <code>bootstrap</code> est arrêtée ; relancez la commande de l'étape 1.</li>
+</ul>
+</details>
+<h3 id="etape-3-verifier-les-outils-et-le-cluster">Étape 3 : Vérifier les outils et le cluster<a class="headerlink" href="#etape-3-verifier-les-outils-et-le-cluster" title="Permanent link">&para;</a></h3>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span><span class="s2">"docker --version; minikube version --short; kubectl version --client; terraform version; helm version --short"</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>kube-system
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>calico-system
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>storageclass
+</span></code></pre></div>
+<p>Résultat attendu : les 3 nœuds sont <code>Ready</code>, les pods <code>coredns</code> (namespace <code>kube-system</code>) et <code>calico-node</code> (namespace <code>calico-system</code>) sont <code>Running</code>, et la StorageClass <code>local-path</code> est marquée <code>(default)</code>.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>NAME           STATUS   ROLES           AGE   VERSION
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>k8s-control    Ready    control-plane   6m    v1.30.x
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>k8s-worker-1   Ready    &lt;none&gt;          4m    v1.30.x
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>k8s-worker-2   Ready    &lt;none&gt;          4m    v1.30.x
+</span></code></pre></div>
+<details class="example">
+<summary><strong>Ce que <code>create-cluster.sh</code> a fait à votre place</strong></summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Étape</th>
+<th style="text-align: left;">Commande clé</th>
+<th style="text-align: left;">Où</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3 instances EC2 (<code>k8s-control</code>, <code>k8s-worker-1</code>, <code>k8s-worker-2</code>)</td>
+<td style="text-align: left;"><code>terraform apply</code></td>
+<td style="text-align: left;"><code>bootstrap</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>containerd</code>, <code>kubeadm</code>, <code>kubelet</code>, <code>kubectl</code></td>
+<td style="text-align: left;"><code>bootstrap.sh</code> (User Data des nœuds)</td>
+<td style="text-align: left;">Les 3 nœuds</td>
+</tr>
+<tr>
+<td style="text-align: left;">Initialisation du Control Plane</td>
+<td style="text-align: left;"><code>sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-cert-extra-sans=&lt;IP_PUBLIQUE_CONTROL&gt;</code></td>
+<td style="text-align: left;"><code>k8s-control</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Plugin réseau (CNI)</td>
+<td style="text-align: left;"><code>kubectl create -f …/calico.yaml</code></td>
+<td style="text-align: left;"><code>k8s-control</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Raccordement des Workers</td>
+<td style="text-align: left;"><code>sudo kubeadm join &lt;IP_PRIVEE_CONTROL&gt;:6443 --token … --discovery-token-ca-cert-hash sha256:…</code></td>
+<td style="text-align: left;">Les 2 workers</td>
+</tr>
+<tr>
+<td style="text-align: left;">Composants de la formation</td>
+<td style="text-align: left;"><code>setup-addons.sh</code> (StorageClass <code>local-path</code>, Helm, alias <code>k</code>)</td>
+<td style="text-align: left;"><code>k8s-control</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Kubeconfig</td>
+<td style="text-align: left;">Copie de <code>/etc/kubernetes/admin.conf</code> dans <code>~/.kube/config</code></td>
+<td style="text-align: left;"><code>bootstrap</code></td>
+</tr>
+</tbody>
+</table>
+<p>Le script est relançable : chaque étape déjà faite est sautée.</p>
+</details>
+<details class="tip">
+<summary><strong>Indice : le journal affiche « La création du cluster a échoué »</strong></summary>
+<p>Relancez la création : <code>ssh bootstrap cluster-create</code>. Elle reprend là où elle s'est arrêtée. Si l'erreur mentionne <code>InvalidGroup.Duplicate</code>, suivez l'indice du même nom à l'étape 5 de l'exercice 2 de l'Atelier 01, en tapant ses commandes dans le terminal <code>bootstrap</code>.</p>
+</details>
+<hr />
+<h2 id="exercice-3-travailler-sur-le-cluster">Exercice 3 : Travailler sur le cluster<a class="headerlink" href="#exercice-3-travailler-sur-le-cluster" title="Permanent link">&para;</a></h2>
+<h3 id="etape-1-ouvrir-le-terminal-bootstrap">Étape 1 : Ouvrir le terminal <code>bootstrap</code><a class="headerlink" href="#etape-1-ouvrir-le-terminal-bootstrap" title="Permanent link">&para;</a></h3>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ssh<span class="w"> </span>bootstrap
+</span></code></pre></div>
+<p>Le prompt devient <code>ubuntu@bootstrap</code>. Tout y est prêt : <code>kubectl</code> et <code>helm</code> pointent sur le cluster, le dépôt de la formation est dans <code>~/formation</code>, et le raccourci <code>~/labs/</code> mène aux énoncés et aux manifests. <code>exit</code> vous ramène dans CloudShell.</p>
+<p><strong>Terminal <code>bootstrap</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ls<span class="w"> </span>~/labs/
+</span></code></pre></div>
+<p>Aux ateliers suivants, suivez l'<strong>Option B</strong> des énoncés, mais <strong>restez sur <code>bootstrap</code></strong> au lieu de vous connecter à <code>k8s-control</code> : <code>~/labs/</code> y existe aussi. Ignorez les commandes <code>$env:KUBECONFIG</code> / <code>export KUBECONFIG</code> de l'Option A.</p>
+<div class="admonition tip">
+<p class="admonition-title"><strong>Modifier un fichier YAML</strong></p>
+<p>Dans le terminal <code>bootstrap</code>, ouvrez le fichier avec <code>nano fichier.yaml</code>, enregistrez avec <code>Ctrl+O</code> puis <code>Entrée</code>, et quittez avec <code>Ctrl+X</code>.</p>
+</div>
+<h3 id="etape-2-ouvrir-une-application-dans-votre-navigateur">Étape 2 : Ouvrir une application dans votre navigateur<a class="headerlink" href="#etape-2-ouvrir-une-application-dans-votre-navigateur" title="Permanent link">&para;</a></h3>
+<p>Les NodePorts du cluster (<code>30088</code>, <code>30300</code>…) sont ouverts sur Internet. Affichez les IP publiques des nœuds :</p>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>aws<span class="w"> </span>ec2<span class="w"> </span>describe-instances<span class="w"> </span>--filters<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>tag:Name,Values<span class="o">=</span>k8s-control,k8s-worker-1,k8s-worker-2<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>instance-state-name,Values<span class="o">=</span>running<span class="w"> </span>--query<span class="w"> </span><span class="s2">"Reservations[].Instances[].[Tags[?Key=='Name']|[0].Value,PublicIpAddress]"</span><span class="w"> </span>--output<span class="w"> </span>table
+</span></code></pre></div>
+<p>Ouvrez ensuite <code>http://&lt;IP publique d'un nœud&gt;:&lt;NodePort&gt;</code> dans votre navigateur, par exemple <code>http://&lt;IP&gt;:30088</code> pour le frontend des ateliers 04 à 07.</p>
+<div class="admonition note">
+<p class="admonition-title"><strong>Pas de <code>kubectl port-forward</code> vers votre navigateur</strong></p>
+<p>Un tunnel <code>kubectl port-forward</code> lancé sur <code>bootstrap</code> s'ouvre sur <code>bootstrap</code>, pas sur votre poste. Quand un énoncé en propose un, passez par un NodePort.</p>
+</div>
+<hr />
+<h2 id="exercice-4-maitriser-le-budget">Exercice 4 : Maîtriser le budget<a class="headerlink" href="#exercice-4-maitriser-le-budget" title="Permanent link">&para;</a></h2>
+<h3 id="etape-1-arreter-reprendre-supprimer">Étape 1 : Arrêter, reprendre, supprimer<a class="headerlink" href="#etape-1-arreter-reprendre-supprimer" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Moment</th>
+<th style="text-align: left;">Commande <strong>AWS CloudShell</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Le soir</strong></td>
+<td style="text-align: left;"><code>ssh bootstrap cluster-stop --all</code> (arrête les 3 nœuds, puis <code>bootstrap</code> une minute plus tard)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Le matin</strong></td>
+<td style="text-align: left;">Section « Reprendre le travail » à la fin de l'atelier</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fin de formation</strong></td>
+<td style="text-align: left;">1. <code>ssh bootstrap cluster-destroy -y</code> (supprime les 3 nœuds) ; 2. la commande ci-dessous (supprime <code>bootstrap</code>, son adresse IP fixe et <code>bootstrap-sg</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="o">(</span><span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>aws<span class="w"> </span>configure<span class="w"> </span>export-credentials<span class="w"> </span>--format<span class="w"> </span>env<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[default]\naws_access_key_id = %s\naws_secret_access_key = %s\naws_session_token = %s\n'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$AWS_ACCESS_KEY_ID</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AWS_SECRET_ACCESS_KEY</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AWS_SESSION_TOKEN</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>~/.bootstrap-credentials<span class="w"> </span><span class="o">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">AWS_SHARED_CREDENTIALS_FILE</span><span class="o">=</span>~/.bootstrap-credentials<span class="w"> </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--destroy
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title"><strong>Ne supprimez pas <code>bootstrap</code> avant le cluster</strong></p>
+<p>L'état Terraform du cluster (<code>terraform.tfstate</code>) et la clé SSH des nœuds sont sur le disque de <code>bootstrap</code>. L'arrêter les conserve ; la <strong>résilier</strong> les supprime, et les 3 nœuds ne peuvent plus être supprimés par <code>cluster-destroy</code>.</p>
+</div>
+<hr />
+<h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dans CloudShell, <code>aws sts get-caller-identity --query Arn --output text</code> contient <code>voclabs</code> ou <code>LabRole</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dans CloudShell, <code>ssh bootstrap kubectl get nodes</code> affiche <code>k8s-control</code>, <code>k8s-worker-1</code> et <code>k8s-worker-2</code> à l'état <code>Ready</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dans CloudShell, <code>ssh bootstrap kubectl get pods -n calico-system</code> : tous les pods <code>calico-node</code> sont <code>Running</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dans CloudShell, <code>ssh bootstrap kubectl get storageclass</code> affiche <code>local-path (default)</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dans le terminal <code>bootstrap</code>, <code>ls ~/labs/</code> liste les dossiers des ateliers.</li>
+</ul>
+<hr />
+<h2 id="reprendre-le-travail-chaque-matin-ou-apres-expiration-de-la-session-aws-academy">Reprendre le travail : chaque matin ou après expiration de la session AWS Academy<a class="headerlink" href="#reprendre-le-travail-chaque-matin-ou-apres-expiration-de-la-session-aws-academy" title="Permanent link">&para;</a></h2>
+<p>La session du Learner Lab dure 4 heures. Quand elle expire, ou le matin après <code>ssh bootstrap cluster-stop --all</code>, vos instances, leurs disques et tout le cluster sont conservés. Ne recréez rien : les commandes ci-dessous ne font que redémarrer ce qui est arrêté.</p>
+<h3 id="etape-1-redemarrer-le-learner-lab-et-cloudshell">Étape 1 : Redémarrer le Learner Lab et CloudShell<a class="headerlink" href="#etape-1-redemarrer-le-learner-lab-et-cloudshell" title="Permanent link">&para;</a></h3>
+<p><strong>Start Lab</strong>, voyant <strong>vert</strong>, lien <strong>AWS</strong>, puis CloudShell en région <code>us-east-1</code> (exercice 1).</p>
+<h3 id="etape-2-redemarrer-bootstrap">Étape 2 : Redémarrer <code>bootstrap</code><a class="headerlink" href="#etape-2-redemarrer-bootstrap" title="Permanent link">&para;</a></h3>
+<p>Relancez la commande de l'étape 1 de l'exercice 2, sans rien changer. Résultat attendu : <code>bootstrap existe déjà (…) : redémarrage</code>, puis le raccourci <code>ssh bootstrap</code> fonctionne.</p>
+<h3 id="etape-3-redemarrer-les-nuds-du-cluster">Étape 3 : Redémarrer les nœuds du cluster<a class="headerlink" href="#etape-3-redemarrer-les-nuds-du-cluster" title="Permanent link">&para;</a></h3>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>cluster-create
+</span></code></pre></div>
+<p>Le script redémarre les 3 nœuds arrêtés et saute les étapes déjà faites : comptez 2 à 3 minutes. Résultat attendu : <code>Cluster prêt</code>. Vérifiez ensuite avec <code>ssh bootstrap kubectl get nodes</code> : vos objets des ateliers précédents sont toujours en place.</p>
+<details class="tip">
+<summary><strong>Indice : la reprise échoue</strong></summary>
+<ul>
+<li><strong>« AWS refuse les identifiants »</strong> : la session n'est pas démarrée. Refaites l'étape 1, puis l'étape 2.</li>
+<li><strong>Nœuds <code>NotReady</code> après 5 minutes</strong> : <code>ssh bootstrap kubectl get pods -n calico-system</code>, puis relancez <code>ssh bootstrap cluster-create</code>.</li>
+<li><strong><code>Could not resolve hostname bootstrap</code></strong> : CloudShell est ouvert dans une autre région que <code>us-east-1</code>.</li>
+</ul>
+</details>
+<hr />
+<p>👉 Rendez-vous à l'<a href="../02-pods-trois-briques/">Atelier 02 : Les Pods</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rym Regaieg
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+    
+  </body>
+</html>
