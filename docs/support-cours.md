@@ -47,10 +47,10 @@ Le cours suit les 5 modules du [programme officiel](https://www.doussou-formatio
 
 | Atelier | Fiche PDF |
 | :--- | :---: |
-| Atelier 01 : Installation du Cluster | [:material-file-pdf-box: PDF](https://github.com/Rym28/kubernetes-training/raw/main/pdf/ateliers/Atelier-01-Installation-Cluster.pdf) |
-| Atelier 02 : Les Pods | [:material-file-pdf-box: PDF](https://github.com/Rym28/kubernetes-training/raw/main/pdf/ateliers/Atelier-02-Les-Pods.pdf) |
-| Atelier 03 : Déploiements — Résilience & Rollback | [:material-file-pdf-box: PDF](https://github.com/Rym28/kubernetes-training/raw/main/pdf/ateliers/Atelier-03-Les-Deploiements-Scheduling.pdf) |
-| Atelier 04 : Réseau, Services & Découverte DNS | [:material-file-pdf-box: PDF](https://github.com/Rym28/kubernetes-training/raw/main/pdf/ateliers/Atelier-04-Les-Services.pdf) |
-| Atelier 05 : Configuration & Stockage Persistant | [:material-file-pdf-box: PDF](https://github.com/Rym28/kubernetes-training/raw/main/pdf/ateliers/Atelier-05-Les-Volumes.pdf) |
-| Atelier 06 : Exploitation, Observabilité & Reverse Debugging | [:material-file-pdf-box: PDF](https://github.com/Rym28/kubernetes-training/raw/main/pdf/ateliers/Atelier-06-Administration-Supervision.pdf) |
-| Atelier 07 : Ressources & Accès — Quotas, LimitRange et RBAC | [:material-file-pdf-box: PDF](https://github.com/Rym28/kubernetes-training/raw/main/pdf/ateliers/Atelier-07-Securite-Cluster.pdf) |
+| Atelier 01 : Installation du Cluster | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/01-Installation-Cluster/Atelier-01-Installation-Cluster.pdf) |
+| Atelier 02 : Les Pods | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/02-Les%20Pods/Atelier-02-Les-Pods.pdf) |
+| Atelier 03 : Déploiements — Résilience & Rollback | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/03-Les%20Deploiements%20%26%20Scheduling/Atelier-03-Les-Deploiements-Scheduling.pdf) |
+| Atelier 04 : Réseau, Services & Découverte DNS | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/04-Les%20Services/Atelier-04-Les-Services.pdf) |
+| Atelier 05 : Configuration & Stockage Persistant | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/05-Les%20Volumes/Atelier-05-Les-Volumes.pdf) |
+| Atelier 06 : Exploitation, Observabilité & Reverse Debugging | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/06-Administration%20%26%20Supervision/Atelier-06-Administration-Supervision.pdf) |
+| Atelier 07 : Ressources & Accès — Quotas, LimitRange et RBAC | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/07-S%C3%A9curit%C3%A9%20Cluster/Atelier-07-Securite-Cluster.pdf) |

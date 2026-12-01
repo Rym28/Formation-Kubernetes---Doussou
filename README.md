@@ -20,8 +20,7 @@ Tout le contenu de la formation est publié sur le site :
 
 | Dossier | Contenu |
 | :--- | :--- |
-| `labs/` | Les 7 ateliers : énoncés (`README.md`), scripts, manifests de départ (`starter/`), Terraform |
-| `pdf/ateliers/` | Version PDF imprimable de chaque atelier |
+| `labs/` | Les ateliers : énoncés (`README.md`) et leur version PDF imprimable (`Atelier-NN-*.pdf`), scripts, manifests de départ (`starter/`), Terraform |
 | `docs/` | Sources du site de formation (MkDocs) |
 
 ### Ateliers
