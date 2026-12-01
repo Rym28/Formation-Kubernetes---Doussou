@@ -48,6 +48,7 @@ Le cours suit les 5 modules du [programme officiel](https://www.doussou-formatio
 | Atelier | Fiche PDF |
 | :--- | :---: |
 | Atelier 01 : Installation du Cluster | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/01-Installation-Cluster/Atelier-01-Installation-Cluster.pdf) |
+| Atelier 01bis : Installation depuis AWS CloudShell | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/01bis-Installation-Cluster-CloudShell/Atelier-01bis-Installation-Cluster-CloudShell.pdf) |
 | Atelier 02 : Les Pods | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/02-Les%20Pods/Atelier-02-Les-Pods.pdf) |
 | Atelier 03 : Déploiements — Résilience & Rollback | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/03-Les%20Deploiements%20%26%20Scheduling/Atelier-03-Les-Deploiements-Scheduling.pdf) |
 | Atelier 04 : Réseau, Services & Découverte DNS | [:material-file-pdf-box: PDF](https://github.com/Rym28/Formation-Kubernetes---Doussou/raw/main/labs/04-Les%20Services/Atelier-04-Les-Services.pdf) |
