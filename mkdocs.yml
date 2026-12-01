@@ -88,6 +88,7 @@ nav:
       - Vue d'Ensemble: labs/index.md
       - "Jour 1 — Fondamentaux : Cluster, Pods & Déploiements":
           - "Atelier 01 : Installation du Cluster": labs/01-provisionnement-cluster.md
+          - "Atelier 01bis : Installation depuis AWS CloudShell": labs/01bis-cluster-cloudshell.md
           - "Atelier 02 : Les Pods : les Trois Briques du Campus Summer Portal": labs/02-pods-trois-briques.md
           - "Atelier 03 : Déploiements — Résilience & Rollback": labs/03-deploiements-resilience-rollback.md
       - "Jour 2 — Ressources : Services, Configuration, Stockage & Accès":

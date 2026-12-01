@@ -11,6 +11,8 @@
 
 Tout se fait depuis **votre poste** (Windows, macOS ou Linux). À l'exercice 2, vous n'installez rien : le lanceur n'utilise que des outils déjà fournis par le système (**PowerShell**, `curl` et `ssh` sous Windows 10/11 ; **Bash**, `curl` et `ssh` sous Linux et macOS). Terraform, l'AWS CLI et les outils Kubernetes sont installés sur l'instance `bootstrap` (Ubuntu 24.04), que vous pilotez par `ssh`.
 
+**SSH bloqué par votre réseau, ou rien d'utilisable sur votre poste ?** Suivez l'[Atelier 01bis](../01bis-Installation-Cluster-CloudShell/README.md) : le même cluster, lancé et piloté uniquement depuis AWS CloudShell, dans votre navigateur.
+
 </div>
 
 <div class="admonition note" markdown>
