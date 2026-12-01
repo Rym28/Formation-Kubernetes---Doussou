@@ -23,6 +23,7 @@ Ce lab exploite le fait qu'un NodePort est ouvert sur **chaque** nœud : réalis
     * Linux / macOS (Bash) : `export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml`
     * Vérification : `kubectl get nodes` doit afficher les 3 nœuds à l'état `Ready`.
 * **Option B (PC d'entreprise verrouillé) :** en SSH sur `k8s-control` : l'outillage et les manifests sont pré-installés dans `~/labs/`.
+* **Option C (SSH bloqué : AWS CloudShell, [Atelier 01bis](01bis-cluster-cloudshell.md)) :** dans CloudShell, ouvrez le terminal `ssh bootstrap`, puis placez-vous à la racine du dépôt avec `cd ~/formation`. `kubectl` y pointe déjà sur le cluster (aucun `KUBECONFIG` à définir) et les chemins `labs/…` de l'énoncé fonctionnent tels quels. Prenez les blocs **Linux / macOS**, modifiez les fichiers avec `nano` et ouvrez les applications par leur NodePort (`http://<IP publique d'un nœud>:<port>`).
 
 🛟 **Secours : Minikube sur votre poste** (session AWS indisponible), piloté forcément depuis votre poste comme en Option A. Tout fonctionne à l'identique, sauf l'accès navigateur de l'étape 3 de l'exercice 3, pour lequel un encadré dédié est fourni.
 
@@ -411,7 +412,7 @@ Le port `30088` est ouvert sur **tous** les nœuds, qu'ils hébergent ou non un 
 <summary><strong>Indice : la page ne s'affiche pas ou le tableau de bord reste vide</strong></summary>
 
 * **Le navigateur n'obtient aucune réponse :** utilisez l'IP **publique** d'un worker (pas l'IP privée `172.31.x.x`) et le port `30088`. Les IP publiques changent à chaque redémarrage de la session AWS.
-* **Le port est bloqué par le pare-feu de votre entreprise (Option A) :** passez par un tunnel, comme à l'[Atelier 02](02-pods-trois-briques.md) : `kubectl port-forward svc/campus-frontend-svc 8081:80` lancé **depuis votre poste**, puis ouvrez `http://localhost:8081`. En Option B, ce tunnel s'ouvrirait sur `k8s-control` et non sur votre poste : il ne vous aiderait pas.
+* **Le port est bloqué par le pare-feu de votre entreprise (Option A) :** passez par un tunnel, comme à l'[Atelier 02](02-pods-trois-briques.md) : `kubectl port-forward svc/campus-frontend-svc 8081:80` lancé **depuis votre poste**, puis ouvrez `http://localhost:8081`. En Options B et C, ce tunnel s'ouvrirait sur `k8s-control` ou `bootstrap` et non sur votre poste : il ne vous aiderait pas. En Option C, faites passer le portail par le port 80 de `bootstrap` : étape 3 de l'exercice 3 de l'[Atelier 01bis](01bis-cluster-cloudshell.md).
 * **La page s'affiche mais les données sont absentes :** testez l'API à travers le frontend avec `curl http://<IP_PUBLIQUE_WORKER>:30088/actuator/health`. Une erreur `502 Bad Gateway` signifie que le Service `campus-backend` ne transmet rien : appliquez le réflexe **« Service muet ? `kubectl get endpoints` »**. Une liste vide signifie que le sélecteur du Service et les labels des pods ne correspondent pas.
 
 </details>

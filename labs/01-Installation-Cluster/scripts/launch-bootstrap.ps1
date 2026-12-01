@@ -299,6 +299,10 @@ if ($created) {
   Write-Host "Suivi du journal ci-dessous ; il s'arrête seul à la fin (Ctrl+C pour le quitter, l'installation continue) :`n"
   & ssh bootstrap "sed -u '/Instance bootstrap pr/q' < <(sudo tail -n +1 -F /var/log/bootstrap-ec2.log 2>/dev/null)"
 } else {
+  # Dépôt Git de bootstrap (~/formation) : mis à jour à chaque redémarrage
+  & ssh -n bootstrap "git -C ~/formation pull --ff-only -q" 2>$null
+  if ($LASTEXITCODE -eq 0) { Write-Host "   Dépôt ~/formation de bootstrap mis à jour (git pull)." -ForegroundColor Green }
+  else { Write-Host "   Dépôt ~/formation non mis à jour (modifications locales ?) : ssh bootstrap `"cd ~/formation && git status`"" }
   Write-Host "Redémarrez le cluster : ssh bootstrap cluster-create"
 }
 }

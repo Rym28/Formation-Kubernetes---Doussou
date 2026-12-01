@@ -20,6 +20,8 @@ Dans chaque nouveau terminal, placé à la racine du dépôt :
 * Windows (PowerShell) : `$env:KUBECONFIG = "$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"`
 * Linux / macOS (Bash) : `export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml`
 
+**SSH bloqué ? AWS CloudShell ([Atelier 01bis](../01bis-Installation-Cluster-CloudShell/README.md)) :** dans CloudShell, ouvrez le terminal `ssh bootstrap`, puis `cd ~/formation`. `kubectl` y pointe déjà sur le cluster : ne définissez pas `KUBECONFIG`. Prenez les blocs **Linux / macOS** et ouvrez les applications par leur NodePort (`http://<IP publique d'un nœud>:<port>`).
+
 </div>
 
 <div class="admonition note" markdown>
@@ -269,6 +271,17 @@ ssh bootstrap cluster-destroy -y
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | bash -s -- --destroy
+```
+
+**AWS CloudShell** ([Atelier 01bis](../01bis-Installation-Cluster-CloudShell/README.md))
+
+```bash
+ssh bootstrap cluster-destroy -y
+( eval "$(aws configure export-credentials --format env)" && \n  printf '[default]
+aws_access_key_id = %s
+aws_secret_access_key = %s
+aws_session_token = %s
+' \n  "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY" "$AWS_SESSION_TOKEN" > ~/.bootstrap-credentials ) && \ncurl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | AWS_SHARED_CREDENTIALS_FILE=~/.bootstrap-credentials bash -s -- --destroy
 ```
 
 La première commande supprime les 3 nœuds du cluster (Terraform), leur Elastic IP et leur groupe de sécurité. La seconde résilie `bootstrap` et supprime son adresse IP fixe et `bootstrap-sg`. Ne les inversez pas : l'état Terraform du cluster est sur le disque de `bootstrap` (Atelier 01, exercice 2, étape 8).

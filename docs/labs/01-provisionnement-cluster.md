@@ -444,7 +444,7 @@ irm https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/
 curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | bash
 ```
 
-Résultat attendu : `bootstrap existe déjà (…) : redémarrage`, puis `« ssh bootstrap » fonctionne depuis votre poste`.
+Résultat attendu : `bootstrap existe déjà (…) : redémarrage`, puis `« ssh bootstrap » fonctionne depuis votre poste` et `Dépôt ~/formation de bootstrap mis à jour (git pull)` : le dépôt cloné sur `bootstrap` récupère les dernières versions des énoncés et des manifests.
 
 ### Étape 3 : Redémarrer les nœuds du cluster
 

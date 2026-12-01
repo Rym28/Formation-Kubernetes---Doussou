@@ -21,6 +21,7 @@ Réalisez ce lab sur ce cluster, piloté au choix :
     * Linux / macOS (Bash) : `export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml`
     * Vérification : `kubectl get nodes` doit afficher les 3 nœuds à l'état `Ready`.
 * **Option B (PC d'entreprise verrouillé) :** en SSH sur `k8s-control` : l'outillage et les manifests sont pré-installés dans `~/labs/`.
+* **Option C (SSH bloqué : AWS CloudShell, [Atelier 01bis](01bis-cluster-cloudshell.md)) :** dans CloudShell, ouvrez le terminal `ssh bootstrap`, puis placez-vous à la racine du dépôt avec `cd ~/formation`. `kubectl` y pointe déjà sur le cluster (aucun `KUBECONFIG` à définir) et les chemins `labs/…` de l'énoncé fonctionnent tels quels. Prenez les blocs **Linux / macOS**, modifiez les fichiers avec `nano` et ouvrez les applications par leur NodePort (`http://<IP publique d'un nœud>:<port>`).
 
 🛟 **Secours : Minikube sur votre poste** (session AWS indisponible). Les deux exercices fonctionnent à l'identique.
 

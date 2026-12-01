@@ -24,6 +24,8 @@ Dans chaque nouveau terminal, placé à la racine du dépôt, pointez `kubectl` 
 
 Helm utilise **le même kubeconfig** que `kubectl`. Poste verrouillé ? Travaillez dans le terminal ouvert par `ssh bootstrap` : Helm y est installé et le dépôt cloné dans `~/formation`.
 
+**SSH bloqué ? AWS CloudShell ([Atelier 01bis](../01bis-Installation-Cluster-CloudShell/README.md)) :** dans CloudShell, ouvrez le terminal `ssh bootstrap`, puis `cd ~/formation`. `kubectl` et `helm` y pointent déjà sur le cluster : ne définissez pas `KUBECONFIG`. Prenez les blocs **Linux / macOS** et ouvrez les applications par leur NodePort (`http://<IP publique d'un nœud>:<port>`).
+
 🛟 **Secours : Minikube.** Tout fonctionne à l'identique ; ouvrez le portail avec `minikube service campus-frontend-svc -n campus-helm --url`.
 
 </div>

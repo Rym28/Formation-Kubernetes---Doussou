@@ -293,5 +293,11 @@ if [ "$CREATED" -eq 1 ]; then
   echo ""
   ssh -n bootstrap "sed -u '/Instance bootstrap pr/q' < <(sudo tail -n +1 -F /var/log/bootstrap-ec2.log 2>/dev/null)" || true
 else
+  # Dépôt Git de bootstrap (~/formation) : mis à jour à chaque redémarrage
+  if ssh -n bootstrap "git -C ~/formation pull --ff-only -q" 2>/dev/null; then
+    ok "Dépôt ~/formation de bootstrap mis à jour (git pull)."
+  else
+    echo "   Dépôt ~/formation non mis à jour (modifications locales ?) : ssh bootstrap \"cd ~/formation && git status\""
+  fi
   echo "Redémarrez le cluster : ssh bootstrap cluster-create"
 fi

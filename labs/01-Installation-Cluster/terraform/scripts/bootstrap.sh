@@ -60,7 +60,7 @@ systemctl enable kubelet
 
 echo "==> [Bonus] Clonage du dépôt de la formation dans /home/ubuntu/formation (raccourci ~/labs)"
 if [ ! -d /home/ubuntu/formation ]; then
-  git clone --depth 1 https://github.com/Rym28/kubernetes-training.git /home/ubuntu/formation \
+  git clone --depth 1 https://github.com/Rym28/Formation-Kubernetes---Doussou.git /home/ubuntu/formation \
     || echo "Clonage impossible : clonez le dépôt manuellement (git clone dans ~/formation)"
 fi
 if [ -d /home/ubuntu/formation/labs ]; then

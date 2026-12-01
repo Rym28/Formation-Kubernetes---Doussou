@@ -24,6 +24,7 @@ Node Problem Detector surveille les **workers**, et l'étape 3 de l'exercice 3 e
     * Linux / macOS (Bash) : `export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml`
     * Vérification : `kubectl get nodes` doit afficher les 3 nœuds à l'état `Ready`.
 * **Option B (PC d'entreprise verrouillé) :** en SSH sur `k8s-control` : l'outillage et les manifests sont pré-installés dans `~/labs/`.
+* **Option C (SSH bloqué : AWS CloudShell, [Atelier 01bis](../01bis-Installation-Cluster-CloudShell/README.md)) :** dans CloudShell, ouvrez le terminal `ssh bootstrap`, puis placez-vous à la racine du dépôt avec `cd ~/formation`. `kubectl` y pointe déjà sur le cluster (aucun `KUBECONFIG` à définir) et les chemins `labs/…` de l'énoncé fonctionnent tels quels. Prenez les blocs **Linux / macOS**, modifiez les fichiers avec `nano` et ouvrez les applications par leur NodePort (`http://<IP publique d'un nœud>:<port>`).
 
 🛟 **Secours : Minikube sur votre poste** (session AWS indisponible), piloté forcément depuis votre poste comme en Option A. Remplacez `k8s-worker-1` par `minikube`, y compris dans `manifests/inject-kernel-err.yaml`. Pour ouvrir Grafana (étape 3 de l'exercice 4), utilisez `minikube service grafana -n monitoring --url`.
 
@@ -99,7 +100,7 @@ kubectl delete pv pv-postgres --ignore-not-found   # le PV n'appartient à aucun
 
 `kubectl delete` affiche `No resources found` si vous n'avez pas fait l'Atelier 07 : c'est attendu. Le backend a des sondes de santé : `rollout status` rend la main quand Spring Boot a fini de démarrer (20 secondes à 2 minutes).
 
-Placez-vous ensuite dans le dossier du lab, qui contient les fichiers `manifests/`, `npd/` et `monitoring/` utilisés plus loin : `cd "labs/06-Administration & Supervision"` (Option A) ou `cd ~/"labs/06-Administration & Supervision"` (Option B).
+Placez-vous ensuite dans le dossier du lab, qui contient les fichiers `manifests/`, `npd/` et `monitoring/` utilisés plus loin : `cd "labs/06-Administration & Supervision"` (Options A et C, depuis la racine du dépôt) ou `cd ~/"labs/06-Administration & Supervision"` (Option B).
 
 Lancez enfin **dès maintenant** la pile de supervision de l'exercice 4. Elle télécharge ses images et démarre pendant que vous faites les exercices 1 à 3. Inutile d'attendre : passez directement à l'exercice 1.
 
@@ -400,7 +401,7 @@ sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) b
 <summary><strong>Indice : Grafana ne s'affiche pas</strong></summary>
 
 * Utilisez l'IP **publique** du control plane : c'est une Elastic IP, fixe d'une session AWS à l'autre. Celles des workers changent à chaque redémarrage, et `terraform output` peut alors afficher d'anciennes valeurs.
-* Si le port 30300 est filtré par votre réseau d'entreprise (Option A) : `kubectl port-forward svc/grafana 3000:3000 -n monitoring`, puis `http://localhost:3000`.
+* Si le port 30300 est filtré par votre réseau d'entreprise (Option A) : `kubectl port-forward svc/grafana 3000:3000 -n monitoring`, puis `http://localhost:3000`. En Option C, faites passer Grafana par le port 80 de `bootstrap` (`-n monitoring svc/grafana 80:3000`) : étape 3 de l'exercice 3 de l'[Atelier 01bis](../01bis-Installation-Cluster-CloudShell/README.md).
 
 </details>
 

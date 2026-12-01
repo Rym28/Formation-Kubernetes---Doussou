@@ -229,6 +229,13 @@ ls ~/labs/
 
 Aux ateliers suivants, suivez l'**Option B** des énoncés, mais **restez sur `bootstrap`** au lieu de vous connecter à `k8s-control` : `~/labs/` y existe aussi. Ignorez les commandes `$env:KUBECONFIG` / `export KUBECONFIG` de l'Option A.
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Le dépôt <code>~/formation</code> est un clone Git</strong></p>
+
+Il est mis à jour automatiquement (`git pull`) chaque fois que la commande de lancement redémarre `bootstrap`, le matin. Pour récupérer une mise à jour en cours de journée, dans le terminal `bootstrap` : `cd ~/formation && git pull`. Si `git pull` refuse à cause de vos modifications, `git status` les liste ; `git stash` les met de côté le temps de la mise à jour, `git stash pop` les remet.
+
+</div>
+
 <div class="admonition tip" markdown>
 <p class="admonition-title"><strong>Modifier un fichier YAML</strong></p>
 
@@ -251,9 +258,96 @@ Ouvrez ensuite `http://<IP publique d'un nœud>:<NodePort>` dans votre navigateu
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Pas de <code>kubectl port-forward</code> vers votre navigateur</strong></p>
 
-Un tunnel `kubectl port-forward` lancé sur `bootstrap` s'ouvre sur `bootstrap`, pas sur votre poste. Quand un énoncé en propose un, passez par un NodePort.
+Un tunnel `kubectl port-forward` lancé sur `bootstrap` s'ouvre sur `bootstrap`, pas sur votre poste. Quand un énoncé en propose un, passez par un NodePort, ou par le chemin de secours de l'étape 3.
 
 </div>
+
+### Étape 3 : Secours si le NodePort est bloqué
+
+La page ne s'ouvre pas (délai dépassé) alors que l'application fonctionne ? Vérifiez d'abord que le problème vient bien de votre réseau : depuis CloudShell, la page répond.
+
+**AWS CloudShell**
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" http://<IP publique d'un nœud>:30088
+```
+
+Résultat attendu : `200`. Le cluster est en bon état : c'est le réseau de votre entreprise qui bloque les ports `30000-32767`. Faites alors passer l'application par le port **80**, le port web standard, presque toujours autorisé, sur l'adresse fixe de `bootstrap`.
+
+1. Ouvrez le port 80 de `bootstrap` (une seule fois) et affichez son adresse :
+
+    **AWS CloudShell**
+
+    ```bash
+    aws ec2 authorize-security-group-ingress --group-name bootstrap-sg --protocol tcp --port 80 --cidr 0.0.0.0/0
+    aws ec2 describe-instances --filters Name=tag:Name,Values=bootstrap Name=instance-state-name,Values=running --query "Reservations[0].Instances[0].PublicIpAddress" --output text
+    ```
+
+    *Si la première commande répond `InvalidPermission.Duplicate`, le port est déjà ouvert : continuez.*
+
+2. Lancez le tunnel vers le Service, sur le port 80 de `bootstrap`, et **laissez le terminal ouvert**. Regardez votre prompt pour choisir la bonne commande :
+
+    **AWS CloudShell** (prompt `cloudshell-user@…`)
+
+    ```bash
+    ssh -t bootstrap sudo kubectl --kubeconfig /home/ubuntu/.kube/config port-forward --address 0.0.0.0 -n campus-dev svc/campus-frontend-svc 80:80
+    ```
+
+    **Terminal `bootstrap`** (prompt `ubuntu@bootstrap:~$`, vous y êtes déjà : pas de `ssh`)
+
+    ```bash
+    sudo kubectl --kubeconfig /home/ubuntu/.kube/config port-forward --address 0.0.0.0 -n campus-dev svc/campus-frontend-svc 80:80
+    ```
+
+    Résultat attendu (le terminal reste occupé tant que le tunnel est ouvert) :
+
+    ```text
+    Forwarding from 0.0.0.0:80 -> 80
+    ```
+
+    | Partie de la commande | Rôle |
+    | :--- | :--- |
+    | `sudo` | Seul root peut écouter sur un port inférieur à 1024, comme le port 80. |
+    | `--kubeconfig /home/ubuntu/.kube/config` | Avec `sudo`, `kubectl` tourne en root et ne trouve plus votre configuration : on lui donne son chemin. |
+    | `port-forward` | Ouvre un tunnel vers le Service, à travers l'API Server. |
+    | `--address 0.0.0.0` | Le tunnel accepte les connexions venues d'Internet, et pas seulement celles de `bootstrap` lui-même. |
+    | `-n campus-dev svc/campus-frontend-svc` | Le namespace et le Service visés. |
+    | `80:80` | Port de `bootstrap` : port du Service. Le port s'écrit **à la fin**, jamais en option (`-80` est refusé). |
+
+3. Ouvrez `http://<IP de bootstrap>` dans votre navigateur (sans numéro de port). `Ctrl+C` ferme le tunnel.
+
+| Application | Fin de la commande de l'étape 2 |
+| :--- | :--- |
+| Frontend du portail (ateliers 04 à 07) | `-n campus-dev svc/campus-frontend-svc 80:80` |
+| Portail installé par Helm (atelier 08) | `-n campus-helm svc/campus-frontend-svc 80:80` |
+| Grafana (atelier 06) | `-n monitoring svc/grafana 80:3000` |
+
+<div class="admonition warning" markdown>
+<p class="admonition-title"><strong>Un seul tunnel à la fois, à fermer après usage</strong></p>
+
+Le port 80 ne sert qu'une application à la fois : fermez le tunnel (`Ctrl+C`) avant d'en ouvrir un autre. Le tunnel s'arrête aussi quand CloudShell se ferme pour inactivité : relancez la commande. En fin de formation, refermez le port :
+
+**AWS CloudShell**
+
+```bash
+aws ec2 revoke-security-group-ingress --group-name bootstrap-sg --protocol tcp --port 80 --cidr 0.0.0.0/0
+```
+
+</div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : le tunnel ne répond pas</strong></summary>
+
+* `unknown shorthand flag` : une option est mal écrite, par exemple `-80`. Copiez la commande de l'étape 2 telle quelle : le port se donne à la fin, sous la forme `80:80`.
+* `ssh: Could not resolve hostname bootstrap` : vous avez lancé la commande **AWS CloudShell** alors que vous êtes déjà dans le terminal `bootstrap`. Prenez la commande **Terminal `bootstrap`**, sans `ssh`.
+* `bind: permission denied` ou `unable to listen on port 80` : `sudo` manque au début de la commande.
+* `The connection to the server localhost:8080 was refused` : `--kubeconfig /home/ubuntu/.kube/config` manque après `sudo kubectl`.
+* `address already in use` : un tunnel occupe déjà le port 80 ; fermez-le avec `Ctrl+C` dans son terminal (ou `sudo pkill -f "port-forward"` dans le terminal `bootstrap`).
+* `Error from server (NotFound)` : le Service n'existe pas encore dans ce namespace ; vérifiez avec `kubectl get svc -A` (terminal `bootstrap`).
+* La page ne s'ouvre toujours pas : vérifiez que l'adresse commence par `http://` (et non `https://`) et qu'elle est bien celle de `bootstrap`, pas celle d'un nœud.
+* Le port 80 est lui aussi bloqué : seul un autre réseau (partage de connexion du téléphone) permet alors d'afficher les pages.
+
+</details>
 
 ---
 
@@ -305,7 +399,7 @@ La session du Learner Lab dure 4 heures. Quand elle expire, ou le matin après `
 
 ### Étape 2 : Redémarrer `bootstrap`
 
-Relancez la commande de l'étape 1 de l'exercice 2, sans rien changer. Résultat attendu : `bootstrap existe déjà (…) : redémarrage`, puis le raccourci `ssh bootstrap` fonctionne.
+Relancez la commande de l'étape 1 de l'exercice 2, sans rien changer. Résultat attendu : `bootstrap existe déjà (…) : redémarrage`, puis `Dépôt ~/formation de bootstrap mis à jour (git pull)`.
 
 ### Étape 3 : Redémarrer les nœuds du cluster
 
