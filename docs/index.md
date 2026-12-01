@@ -36,7 +36,7 @@ flowchart LR
     
     ---
     
-    Cluster local Minikube, puis cluster multi-nœuds Kubeadm / Calico créé automatiquement depuis AWS CloudShell par le poste de travail EC2 `bootstrap` (Terraform, AWS Learner Lab).
+    Cluster local Minikube, puis cluster multi-nœuds Kubeadm / Calico créé automatiquement par le poste de travail EC2 `bootstrap`, lancé et piloté depuis votre poste sans rien installer (Terraform, AWS Learner Lab).
     
     [:octicons-arrow-right-24: Accéder à l'Atelier 01](labs/01-provisionnement-cluster.md)
 

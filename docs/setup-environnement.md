@@ -53,7 +53,7 @@ C'est l'environnement de référence de la formation : un vrai cluster **Kubeadm
 | Accès depuis votre poste | `get-kubeconfig.ps1` / `get-kubeconfig.sh` génère `terraform/kubeconfig.yaml` (à ne jamais versionner) |
 | Budget | 50 $ pour toute la formation : éteignez les instances chaque soir avec `stop-session`, relancez-les avec `start-session`, et `terraform destroy` en fin de formation |
 
-La procédure complète (Learner Lab, CloudShell, instance `bootstrap`, création automatique par Terraform et Kubeadm) est décrite dans l'exercice 2 de l'[Atelier 01 : Installation du Cluster](labs/01-provisionnement-cluster.md).
+La procédure complète (Learner Lab, instance `bootstrap` lancée depuis votre poste, création automatique par Terraform et Kubeadm) est décrite dans l'exercice 2 de l'[Atelier 01 : Installation du Cluster](labs/01-provisionnement-cluster.md).
 
 Le même script `create-cluster` peut aussi être lancé depuis votre propre poste, avec vos identifiants AWS : voir [Cluster AWS en une commande](cluster-aws-express.md).
 
@@ -63,7 +63,7 @@ Le même script `create-cluster` peut aussi être lancé depuis votre propre pos
 
 ## Outils à Installer sur votre Poste
 
-> 💡 **Rien à installer sur votre PC ?** Une instance EC2 `bootstrap` peut porter tous ces outils (Docker, Minikube, kubectl, Terraform, AWS CLI, Helm) et monter le cluster pour vous : voir l'exercice 2 de l'[Atelier 01 : Installation du Cluster](labs/01-provisionnement-cluster.md) (lancement en une commande depuis AWS CloudShell). Seul un navigateur est alors nécessaire.
+> 💡 **Rien à installer sur votre PC ?** Une instance EC2 `bootstrap` peut porter tous ces outils (Docker, Minikube, kubectl, Terraform, AWS CLI, Helm) et monter le cluster pour vous : voir l'exercice 2 de l'[Atelier 01 : Installation du Cluster](labs/01-provisionnement-cluster.md) (lancement en une commande depuis votre poste, avec `curl` et `ssh` déjà fournis par le système). Rien d'autre n'est alors nécessaire.
 
 Après chaque installation, **rouvrez votre terminal** pour que la commande soit reconnue.
 

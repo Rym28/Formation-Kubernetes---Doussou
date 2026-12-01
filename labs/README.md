@@ -34,7 +34,7 @@ Bravo ! En cliquant sur cette ampoule, vous découvrez des explications méthodo
 
 | Atelier | Titre de l'atelier | Concepts Clés Traités |
 | :---: | :--- | :--- |
-| **[Atelier 01](./01-Installation-Cluster/README.md)** | **Installation du Cluster** | Ex. 1 : cluster local Minikube. Ex. 2 : poste de travail EC2 `bootstrap` lancé depuis AWS CloudShell, qui crée par script le cluster multi-nœuds Kubeadm (Terraform, Calico). |
+| **[Atelier 01](./01-Installation-Cluster/README.md)** | **Installation du Cluster** | Ex. 1 : cluster local Minikube. Ex. 2 : poste de travail EC2 `bootstrap` lancé et piloté depuis votre poste (`ssh bootstrap`), qui crée par script le cluster multi-nœuds Kubeadm (Terraform, Calico). |
 | **[Atelier 02](./02-Les%20Pods/README.md)** | **Premiers Pods** | Manifest d'un Pod, cycle de vie, `port-forward`, flux déclaratif `--dry-run=client`, limites du pod isolé, pilotage graphique avec Lens (FreeLens). |
 | **[Atelier 03](./03-Les%20Deploiements%20&%20Scheduling/README.md)** | **Déploiements, Résilience & Rollback** | Base PostgreSQL de développement, contrôleur `Deployment`, ReplicaSets, Self-healing, RollingUpdate (`maxSurge`/`maxUnavailable`), Rollback ciblé, tâches ponctuelles (`Job`) et planifiées (`CronJob`) : rapport des candidatures et sauvegarde de la base. |
 

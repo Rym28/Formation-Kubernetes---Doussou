@@ -11,7 +11,7 @@ Le résultat est identique au cluster créé par l'instance `bootstrap` à l'[At
 * Rattraper un stagiaire absent ou bloqué à l'Atelier 01.
 * Préparer en 10 minutes le cluster de démonstration du formateur.
 
-Le parcours de la formation reste l'**Atelier 01** : tout s'y fait depuis AWS CloudShell, sans rien installer sur votre poste. Ce guide sert à lancer le script depuis votre propre poste.
+Le parcours de la formation reste l'**Atelier 01** : l'instance `bootstrap`, pilotée par `ssh` depuis votre poste, porte tous les outils, sans rien installer sur votre poste. Ce guide sert à lancer le script directement depuis votre poste, avec Terraform et l'AWS CLI installés.
 
 </div>
 

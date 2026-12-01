@@ -8,7 +8,7 @@
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
 
-Vous écrivez vos manifests dans votre éditeur et les appliquez avec `kubectl apply -f` : c'est **identique** sous Windows (PowerShell), Linux et macOS. Seul le script d'auto-évaluation demande **Bash** : Git Bash ou WSL sur votre poste, ou le terminal `bootstrap` ouvert depuis CloudShell.
+Vous écrivez vos manifests dans votre éditeur et les appliquez avec `kubectl apply -f` : c'est **identique** sous Windows (PowerShell), Linux et macOS. Seul le script d'auto-évaluation demande **Bash** : Git Bash ou WSL sur votre poste, ou le terminal ouvert par `ssh bootstrap`.
 
 </div>
 
@@ -251,11 +251,24 @@ Le chart de l'Atelier 08 déploie déjà le portail. Dans un namespace neuf, `ca
 
 ## Clôture de la formation : libérer les ressources AWS
 
-À la fin de la formation, supprimez toute l'infrastructure pour ne laisser aucun coût sur votre compte AWS. Dans **CloudShell**, dans cet ordre :
+À la fin de la formation, supprimez toute l'infrastructure pour ne laisser aucun coût sur votre compte AWS. Depuis **votre poste**, dans cet ordre (Learner Lab démarré) :
+
+**Votre poste**
 
 ```bash
-bootstrap cluster-destroy -y
+ssh bootstrap cluster-destroy -y
+```
+
+**Windows (PowerShell)**
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.ps1))) -Destroy
+```
+
+**Linux / macOS**
+
+```bash
 curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | bash -s -- --destroy
 ```
 
-La première commande supprime les 3 nœuds du cluster (Terraform), leur Elastic IP et leur groupe de sécurité. La seconde résilie `bootstrap` et supprime `bootstrap-sg`. Ne les inversez pas : l'état Terraform du cluster est sur le disque de `bootstrap` (Atelier 01, exercice 2, étape 8).
+La première commande supprime les 3 nœuds du cluster (Terraform), leur Elastic IP et leur groupe de sécurité. La seconde résilie `bootstrap` et supprime son adresse IP fixe et `bootstrap-sg`. Ne les inversez pas : l'état Terraform du cluster est sur le disque de `bootstrap` (Atelier 01, exercice 2, étape 8).

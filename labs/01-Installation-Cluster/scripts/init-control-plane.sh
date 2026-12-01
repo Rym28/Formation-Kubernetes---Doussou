@@ -23,9 +23,18 @@ CALICO_VERSION="v3.28.2"
 kubectl create -f "https://raw.githubusercontent.com/projectcalico/calico/${CALICO_VERSION}/manifests/tigera-operator.yaml"
 # Sur AWS VPC, l'encapsulation VXLAN doit être active entre toutes les instances (VXLAN Always et non VXLANCrossSubnet)
 # pour que le trafic réseau inter-noeuds ne soit pas bloqué par le contrôle source/dest d'AWS.
-curl -fsSL "https://raw.githubusercontent.com/projectcalico/calico/${CALICO_VERSION}/manifests/custom-resources.yaml" \
-  | sed 's/encapsulation: VXLANCrossSubnet/encapsulation: VXLAN/' \
-  | kubectl create -f -
+# Les CRD de l'opérateur doivent être enregistrées par l'API Server avant de créer
+# la ressource « Installation » (sinon : no matches for kind "Installation").
+kubectl wait --for=condition=Established --timeout=180s \
+  crd/installations.operator.tigera.io crd/apiservers.operator.tigera.io
+for i in $(seq 1 10); do
+  curl -fsSL "https://raw.githubusercontent.com/projectcalico/calico/${CALICO_VERSION}/manifests/custom-resources.yaml" \
+    | sed 's/encapsulation: VXLANCrossSubnet/encapsulation: VXLAN/' \
+    | kubectl apply -f - && break
+  [ "$i" -eq 10 ] && { echo "Création des ressources Calico impossible." >&2; exit 1; }
+  echo "   Ressources Calico pas encore acceptées, nouvel essai dans 10 s ($i/10)..."
+  sleep 10
+done
 
 echo "==> [4/4] Génération de la commande de jonction pour les workers"
 echo "------------------------------------------------------------------"

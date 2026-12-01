@@ -11,7 +11,7 @@
 # « LabInstanceProfile » du Learner Lab ; AWS CLI et Terraform l'utilisent
 # automatiquement.
 #
-# Lancement : automatique au premier démarrage (User Data posé par launch-bootstrap.sh, Atelier 01, exercice 2).
+# Lancement : automatique au premier démarrage (User Data posé par launch-bootstrap.ps1 ou .sh depuis le poste du stagiaire, Atelier 01, exercice 2).
 # Relançable à la main sur l'instance :
 #   sudo bash ~/formation/labs/01-Installation-Cluster/scripts/bootstrap-ec2.sh
 #
@@ -160,13 +160,13 @@ cat >/usr/local/bin/cluster-stop <<EOF
 set -euo pipefail
 bash "${LAB_DIR}/scripts/stop-session.sh"
 if [ "\${1:-}" = "--all" ]; then
-  echo "Arrêt de l'instance bootstrap dans 1 minute (le matin, relancez launch-bootstrap.sh dans CloudShell)."
+  echo "Arrêt de l'instance bootstrap dans 1 minute (le matin, relancez launch-bootstrap depuis votre poste)."
   sudo shutdown -h +1
 fi
 EOF
 cat >/usr/local/bin/cluster-destroy <<EOF
 #!/bin/bash
-# Supprime définitivement les 3 nœuds (terraform destroy). L'instance bootstrap reste à supprimer dans la console.
+# Supprime définitivement les 3 nœuds (terraform destroy). L'instance bootstrap se supprime ensuite avec launch-bootstrap --destroy.
 set -euo pipefail
 bash "${LAB_DIR}/scripts/destroy-cluster.sh" "\$@"
 EOF
@@ -187,7 +187,7 @@ if [ -z "$ROLE" ]; then
   echo ""
   echo "ATTENTION : aucun rôle IAM n'est attaché à cette instance."
   echo "  Console EC2 > bootstrap > Actions > Sécurité > Modifier le rôle IAM > LabInstanceProfile,"
-  echo "  puis lancez dans CloudShell : bootstrap cluster-create"
+  echo "  puis lancez depuis votre poste : ssh bootstrap cluster-create"
   AUTO_CREATE_CLUSTER=0
 else
   echo "Rôle IAM détecté : ${ROLE}"
@@ -198,9 +198,9 @@ step 7 "Création du cluster kubeadm (environ 10 minutes)"
 # ------------------------------------------------------------------------------
 if [ "$AUTO_CREATE_CLUSTER" = "1" ]; then
   su - "$USER_NAME" -c "cluster-create ${REGION}" \
-    || echo "La création du cluster a échoué : relancez dans CloudShell « bootstrap cluster-create » (étapes déjà faites sautées)."
+    || echo "La création du cluster a échoué : relancez depuis votre poste « ssh bootstrap cluster-create » (étapes déjà faites sautées)."
 else
-  echo "Création automatique désactivée : lancez dans CloudShell « bootstrap cluster-create »."
+  echo "Création automatique désactivée : lancez depuis votre poste « ssh bootstrap cluster-create »."
 fi
 
 echo ""

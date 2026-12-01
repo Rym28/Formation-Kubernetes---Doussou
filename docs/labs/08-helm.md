@@ -22,7 +22,7 @@ Dans chaque nouveau terminal, placé à la racine du dépôt, pointez `kubectl` 
 * Linux / macOS (Bash) : `export KUBECONFIG=$PWD/labs/01-Installation-Cluster/terraform/kubeconfig.yaml`
 * Vérification : `kubectl get nodes` affiche les 3 nœuds `Ready`.
 
-Helm utilise **le même kubeconfig** que `kubectl`. Poste verrouillé ? Travaillez dans le terminal `bootstrap` ouvert depuis CloudShell : Helm y est installé et le dépôt cloné dans `~/formation`.
+Helm utilise **le même kubeconfig** que `kubectl`. Poste verrouillé ? Travaillez dans le terminal ouvert par `ssh bootstrap` : Helm y est installé et le dépôt cloné dans `~/formation`.
 
 🛟 **Secours : Minikube.** Tout fonctionne à l'identique ; ouvrez le portail avec `minikube service campus-frontend-svc -n campus-helm --url`.
 
