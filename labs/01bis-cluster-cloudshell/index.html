@@ -954,6 +954,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#etape-3-secours-si-le-nodeport-est-bloque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Secours si le NodePort est bloqué
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1690,6 +1701,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#etape-3-secours-si-le-nodeport-est-bloque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Secours si le NodePort est bloqué
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2033,6 +2055,10 @@
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ls<span class="w"> </span>~/labs/
 </span></code></pre></div>
 <p>Aux ateliers suivants, suivez l'<strong>Option B</strong> des énoncés, mais <strong>restez sur <code>bootstrap</code></strong> au lieu de vous connecter à <code>k8s-control</code> : <code>~/labs/</code> y existe aussi. Ignorez les commandes <code>$env:KUBECONFIG</code> / <code>export KUBECONFIG</code> de l'Option A.</p>
+<div class="admonition info">
+<p class="admonition-title"><strong>Le dépôt <code>~/formation</code> est un clone Git</strong></p>
+<p>Il est mis à jour automatiquement (<code>git pull</code>) chaque fois que la commande de lancement redémarre <code>bootstrap</code>, le matin. Pour récupérer une mise à jour en cours de journée, dans le terminal <code>bootstrap</code> : <code>cd ~/formation &amp;&amp; git pull</code>. Si <code>git pull</code> refuse à cause de vos modifications, <code>git status</code> les liste ; <code>git stash</code> les met de côté le temps de la mise à jour, <code>git stash pop</code> les remet.</p>
+</div>
 <div class="admonition tip">
 <p class="admonition-title"><strong>Modifier un fichier YAML</strong></p>
 <p>Dans le terminal <code>bootstrap</code>, ouvrez le fichier avec <code>nano fichier.yaml</code>, enregistrez avec <code>Ctrl+O</code> puis <code>Entrée</code>, et quittez avec <code>Ctrl+X</code>.</p>
@@ -2045,8 +2071,115 @@
 <p>Ouvrez ensuite <code>http://&lt;IP publique d'un nœud&gt;:&lt;NodePort&gt;</code> dans votre navigateur, par exemple <code>http://&lt;IP&gt;:30088</code> pour le frontend des ateliers 04 à 07.</p>
 <div class="admonition note">
 <p class="admonition-title"><strong>Pas de <code>kubectl port-forward</code> vers votre navigateur</strong></p>
-<p>Un tunnel <code>kubectl port-forward</code> lancé sur <code>bootstrap</code> s'ouvre sur <code>bootstrap</code>, pas sur votre poste. Quand un énoncé en propose un, passez par un NodePort.</p>
+<p>Un tunnel <code>kubectl port-forward</code> lancé sur <code>bootstrap</code> s'ouvre sur <code>bootstrap</code>, pas sur votre poste. Quand un énoncé en propose un, passez par un NodePort, ou par le chemin de secours de l'étape 3.</p>
 </div>
+<h3 id="etape-3-secours-si-le-nodeport-est-bloque">Étape 3 : Secours si le NodePort est bloqué<a class="headerlink" href="#etape-3-secours-si-le-nodeport-est-bloque" title="Permanent link">&para;</a></h3>
+<p>La page ne s'ouvre pas (délai dépassé) alors que l'application fonctionne ? Vérifiez d'abord que le problème vient bien de votre réseau : depuis CloudShell, la page répond.</p>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span>http://&lt;IP<span class="w"> </span>publique<span class="w"> </span>d<span class="err">'</span>un<span class="w"> </span>nœud&gt;:30088
+</span></code></pre></div>
+<p>Résultat attendu : <code>200</code>. Le cluster est en bon état : c'est le réseau de votre entreprise qui bloque les ports <code>30000-32767</code>. Faites alors passer l'application par le port <strong>80</strong>, le port web standard, presque toujours autorisé, sur l'adresse fixe de <code>bootstrap</code>.</p>
+<ol>
+<li>
+<p>Ouvrez le port 80 de <code>bootstrap</code> (une seule fois) et affichez son adresse :</p>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>aws<span class="w"> </span>ec2<span class="w"> </span>authorize-security-group-ingress<span class="w"> </span>--group-name<span class="w"> </span>bootstrap-sg<span class="w"> </span>--protocol<span class="w"> </span>tcp<span class="w"> </span>--port<span class="w"> </span><span class="m">80</span><span class="w"> </span>--cidr<span class="w"> </span><span class="m">0</span>.0.0.0/0
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>aws<span class="w"> </span>ec2<span class="w"> </span>describe-instances<span class="w"> </span>--filters<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>tag:Name,Values<span class="o">=</span>bootstrap<span class="w"> </span><span class="nv">Name</span><span class="o">=</span>instance-state-name,Values<span class="o">=</span>running<span class="w"> </span>--query<span class="w"> </span><span class="s2">"Reservations[0].Instances[0].PublicIpAddress"</span><span class="w"> </span>--output<span class="w"> </span>text
+</span></code></pre></div>
+<p><em>Si la première commande répond <code>InvalidPermission.Duplicate</code>, le port est déjà ouvert : continuez.</em></p>
+</li>
+<li>
+<p>Lancez le tunnel vers le Service, sur le port 80 de <code>bootstrap</code>, et <strong>laissez le terminal ouvert</strong>. Regardez votre prompt pour choisir la bonne commande :</p>
+<p><strong>AWS CloudShell</strong> (prompt <code>cloudshell-user@…</code>)</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>ssh<span class="w"> </span>-t<span class="w"> </span>bootstrap<span class="w"> </span>sudo<span class="w"> </span>kubectl<span class="w"> </span>--kubeconfig<span class="w"> </span>/home/ubuntu/.kube/config<span class="w"> </span>port-forward<span class="w"> </span>--address<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>-n<span class="w"> </span>campus-dev<span class="w"> </span>svc/campus-frontend-svc<span class="w"> </span><span class="m">80</span>:80
+</span></code></pre></div>
+<p><strong>Terminal <code>bootstrap</code></strong> (prompt <code>ubuntu@bootstrap:~$</code>, vous y êtes déjà : pas de <code>ssh</code>)</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>kubectl<span class="w"> </span>--kubeconfig<span class="w"> </span>/home/ubuntu/.kube/config<span class="w"> </span>port-forward<span class="w"> </span>--address<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>-n<span class="w"> </span>campus-dev<span class="w"> </span>svc/campus-frontend-svc<span class="w"> </span><span class="m">80</span>:80
+</span></code></pre></div>
+<p>Résultat attendu (le terminal reste occupé tant que le tunnel est ouvert) :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Forwarding from 0.0.0.0:80 -&gt; 80
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Partie de la commande</th>
+<th style="text-align: left;">Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sudo</code></td>
+<td style="text-align: left;">Seul root peut écouter sur un port inférieur à 1024, comme le port 80.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--kubeconfig /home/ubuntu/.kube/config</code></td>
+<td style="text-align: left;">Avec <code>sudo</code>, <code>kubectl</code> tourne en root et ne trouve plus votre configuration : on lui donne son chemin.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>port-forward</code></td>
+<td style="text-align: left;">Ouvre un tunnel vers le Service, à travers l'API Server.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--address 0.0.0.0</code></td>
+<td style="text-align: left;">Le tunnel accepte les connexions venues d'Internet, et pas seulement celles de <code>bootstrap</code> lui-même.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-n campus-dev svc/campus-frontend-svc</code></td>
+<td style="text-align: left;">Le namespace et le Service visés.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>80:80</code></td>
+<td style="text-align: left;">Port de <code>bootstrap</code> : port du Service. Le port s'écrit <strong>à la fin</strong>, jamais en option (<code>-80</code> est refusé).</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Ouvrez <code>http://&lt;IP de bootstrap&gt;</code> dans votre navigateur (sans numéro de port). <code>Ctrl+C</code> ferme le tunnel.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Application</th>
+<th style="text-align: left;">Fin de la commande de l'étape 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Frontend du portail (ateliers 04 à 07)</td>
+<td style="text-align: left;"><code>-n campus-dev svc/campus-frontend-svc 80:80</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Portail installé par Helm (atelier 08)</td>
+<td style="text-align: left;"><code>-n campus-helm svc/campus-frontend-svc 80:80</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Grafana (atelier 06)</td>
+<td style="text-align: left;"><code>-n monitoring svc/grafana 80:3000</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title"><strong>Un seul tunnel à la fois, à fermer après usage</strong></p>
+<p>Le port 80 ne sert qu'une application à la fois : fermez le tunnel (<code>Ctrl+C</code>) avant d'en ouvrir un autre. Le tunnel s'arrête aussi quand CloudShell se ferme pour inactivité : relancez la commande. En fin de formation, refermez le port :</p>
+<p><strong>AWS CloudShell</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>aws<span class="w"> </span>ec2<span class="w"> </span>revoke-security-group-ingress<span class="w"> </span>--group-name<span class="w"> </span>bootstrap-sg<span class="w"> </span>--protocol<span class="w"> </span>tcp<span class="w"> </span>--port<span class="w"> </span><span class="m">80</span><span class="w"> </span>--cidr<span class="w"> </span><span class="m">0</span>.0.0.0/0
+</span></code></pre></div>
+</div>
+<details class="tip">
+<summary><strong>Indice : le tunnel ne répond pas</strong></summary>
+<ul>
+<li><code>unknown shorthand flag</code> : une option est mal écrite, par exemple <code>-80</code>. Copiez la commande de l'étape 2 telle quelle : le port se donne à la fin, sous la forme <code>80:80</code>.</li>
+<li><code>ssh: Could not resolve hostname bootstrap</code> : vous avez lancé la commande <strong>AWS CloudShell</strong> alors que vous êtes déjà dans le terminal <code>bootstrap</code>. Prenez la commande <strong>Terminal <code>bootstrap</code></strong>, sans <code>ssh</code>.</li>
+<li><code>bind: permission denied</code> ou <code>unable to listen on port 80</code> : <code>sudo</code> manque au début de la commande.</li>
+<li><code>The connection to the server localhost:8080 was refused</code> : <code>--kubeconfig /home/ubuntu/.kube/config</code> manque après <code>sudo kubectl</code>.</li>
+<li><code>address already in use</code> : un tunnel occupe déjà le port 80 ; fermez-le avec <code>Ctrl+C</code> dans son terminal (ou <code>sudo pkill -f "port-forward"</code> dans le terminal <code>bootstrap</code>).</li>
+<li><code>Error from server (NotFound)</code> : le Service n'existe pas encore dans ce namespace ; vérifiez avec <code>kubectl get svc -A</code> (terminal <code>bootstrap</code>).</li>
+<li>La page ne s'ouvre toujours pas : vérifiez que l'adresse commence par <code>http://</code> (et non <code>https://</code>) et qu'elle est bien celle de <code>bootstrap</code>, pas celle d'un nœud.</li>
+<li>Le port 80 est lui aussi bloqué : seul un autre réseau (partage de connexion du téléphone) permet alors d'afficher les pages.</li>
+</ul>
+</details>
 <hr />
 <h2 id="exercice-4-maitriser-le-budget">Exercice 4 : Maîtriser le budget<a class="headerlink" href="#exercice-4-maitriser-le-budget" title="Permanent link">&para;</a></h2>
 <h3 id="etape-1-arreter-reprendre-supprimer">Étape 1 : Arrêter, reprendre, supprimer<a class="headerlink" href="#etape-1-arreter-reprendre-supprimer" title="Permanent link">&para;</a></h3>
@@ -2073,10 +2206,10 @@
 </tbody>
 </table>
 <p><strong>AWS CloudShell</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="o">(</span><span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>aws<span class="w"> </span>configure<span class="w"> </span>export-credentials<span class="w"> </span>--format<span class="w"> </span>env<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[default]\naws_access_key_id = %s\naws_secret_access_key = %s\naws_session_token = %s\n'</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$AWS_ACCESS_KEY_ID</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AWS_SECRET_ACCESS_KEY</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AWS_SESSION_TOKEN</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>~/.bootstrap-credentials<span class="w"> </span><span class="o">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">AWS_SHARED_CREDENTIALS_FILE</span><span class="o">=</span>~/.bootstrap-credentials<span class="w"> </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--destroy
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="o">(</span><span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>aws<span class="w"> </span>configure<span class="w"> </span>export-credentials<span class="w"> </span>--format<span class="w"> </span>env<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[default]\naws_access_key_id = %s\naws_secret_access_key = %s\naws_session_token = %s\n'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="s2">"</span><span class="nv">$AWS_ACCESS_KEY_ID</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AWS_SECRET_ACCESS_KEY</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$AWS_SESSION_TOKEN</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>~/.bootstrap-credentials<span class="w"> </span><span class="o">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">AWS_SHARED_CREDENTIALS_FILE</span><span class="o">=</span>~/.bootstrap-credentials<span class="w"> </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--destroy
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Ne supprimez pas <code>bootstrap</code> avant le cluster</strong></p>
@@ -2097,10 +2230,10 @@
 <h3 id="etape-1-redemarrer-le-learner-lab-et-cloudshell">Étape 1 : Redémarrer le Learner Lab et CloudShell<a class="headerlink" href="#etape-1-redemarrer-le-learner-lab-et-cloudshell" title="Permanent link">&para;</a></h3>
 <p><strong>Start Lab</strong>, voyant <strong>vert</strong>, lien <strong>AWS</strong>, puis CloudShell en région <code>us-east-1</code> (exercice 1).</p>
 <h3 id="etape-2-redemarrer-bootstrap">Étape 2 : Redémarrer <code>bootstrap</code><a class="headerlink" href="#etape-2-redemarrer-bootstrap" title="Permanent link">&para;</a></h3>
-<p>Relancez la commande de l'étape 1 de l'exercice 2, sans rien changer. Résultat attendu : <code>bootstrap existe déjà (…) : redémarrage</code>, puis le raccourci <code>ssh bootstrap</code> fonctionne.</p>
+<p>Relancez la commande de l'étape 1 de l'exercice 2, sans rien changer. Résultat attendu : <code>bootstrap existe déjà (…) : redémarrage</code>, puis <code>Dépôt ~/formation de bootstrap mis à jour (git pull)</code>.</p>
 <h3 id="etape-3-redemarrer-les-nuds-du-cluster">Étape 3 : Redémarrer les nœuds du cluster<a class="headerlink" href="#etape-3-redemarrer-les-nuds-du-cluster" title="Permanent link">&para;</a></h3>
 <p><strong>AWS CloudShell</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>cluster-create
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>cluster-create
 </span></code></pre></div>
 <p>Le script redémarre les 3 nœuds arrêtés et saute les étapes déjà faites : comptez 2 à 3 minutes. Résultat attendu : <code>Cluster prêt</code>. Vérifiez ensuite avec <code>ssh bootstrap kubectl get nodes</code> : vos objets des ateliers précédents sont toujours en place.</p>
 <details class="tip">

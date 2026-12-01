@@ -1835,6 +1835,7 @@
 <li>Vérification : <code>kubectl get nodes</code> affiche les 3 nœuds <code>Ready</code>.</li>
 </ul>
 <p>Helm utilise <strong>le même kubeconfig</strong> que <code>kubectl</code>. Poste verrouillé ? Travaillez dans le terminal ouvert par <code>ssh bootstrap</code> : Helm y est installé et le dépôt cloné dans <code>~/formation</code>.</p>
+<p><strong>SSH bloqué ? AWS CloudShell (<a href="../01bis-cluster-cloudshell/">Atelier 01bis</a>) :</strong> dans CloudShell, ouvrez le terminal <code>ssh bootstrap</code>, puis <code>cd ~/formation</code>. <code>kubectl</code> et <code>helm</code> y pointent déjà sur le cluster : ne définissez pas <code>KUBECONFIG</code>. Prenez les blocs <strong>Linux / macOS</strong> et ouvrez les applications par leur NodePort (<code>http://&lt;IP publique d'un nœud&gt;:&lt;port&gt;</code>).</p>
 <p>🛟 <strong>Secours : Minikube.</strong> Tout fonctionne à l'identique ; ouvrez le portail avec <code>minikube service campus-frontend-svc -n campus-helm --url</code>.</p>
 </div>
 <div class="admonition note">

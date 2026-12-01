@@ -2279,7 +2279,7 @@
 <p><strong>Linux / macOS</strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
 </span></code></pre></div>
-<p>Résultat attendu : <code>bootstrap existe déjà (…) : redémarrage</code>, puis <code>« ssh bootstrap » fonctionne depuis votre poste</code>.</p>
+<p>Résultat attendu : <code>bootstrap existe déjà (…) : redémarrage</code>, puis <code>« ssh bootstrap » fonctionne depuis votre poste</code> et <code>Dépôt ~/formation de bootstrap mis à jour (git pull)</code> : le dépôt cloné sur <code>bootstrap</code> récupère les dernières versions des énoncés et des manifests.</p>
 <h3 id="etape-3-redemarrer-les-nuds-du-cluster">Étape 3 : Redémarrer les nœuds du cluster<a class="headerlink" href="#etape-3-redemarrer-les-nuds-du-cluster" title="Permanent link">&para;</a></h3>
 <p><strong>Votre poste</strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>cluster-create

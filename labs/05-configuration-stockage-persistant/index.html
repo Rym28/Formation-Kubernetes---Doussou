@@ -2097,6 +2097,7 @@
 </ul>
 </li>
 <li><strong>Option B (PC d'entreprise verrouillé) :</strong> en SSH sur <code>k8s-control</code> : l'outillage et les manifests sont pré-installés dans <code>~/labs/</code>.</li>
+<li><strong>Option C (SSH bloqué : AWS CloudShell, <a href="../01bis-cluster-cloudshell/">Atelier 01bis</a>) :</strong> dans CloudShell, ouvrez le terminal <code>ssh bootstrap</code>, puis placez-vous à la racine du dépôt avec <code>cd ~/formation</code>. <code>kubectl</code> y pointe déjà sur le cluster (aucun <code>KUBECONFIG</code> à définir) et les chemins <code>labs/…</code> de l'énoncé fonctionnent tels quels. Prenez les blocs <strong>Linux / macOS</strong>, modifiez les fichiers avec <code>nano</code> et ouvrez les applications par leur NodePort (<code>http://&lt;IP publique d'un nœud&gt;:&lt;port&gt;</code>).</li>
 </ul>
 <p>🛟 <strong>Secours : Minikube sur votre poste</strong> (session AWS indisponible), piloté forcément depuis votre poste comme en Option A. Tout fonctionne à l'identique : le PV fourni prévoit aussi le nœud <code>minikube</code>.</p>
 </div>
