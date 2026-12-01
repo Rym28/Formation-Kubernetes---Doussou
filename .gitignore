@@ -68,3 +68,6 @@ supports/
 !docs/assets/XW335_Kubernetes_Support-Cours.pdf
 
 # Ateliers du Jour 2 : tous publiés (05, 07 puis 06)
+
+# Cache local de wrangler (déploiement Cloudflare Pages)
+.wrangler/
