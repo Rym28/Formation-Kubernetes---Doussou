@@ -80,12 +80,14 @@ Ne collez jamais ce bloc dans un support, un chat ou un commit. Il change à **c
 
 ## Étape 3 : Lancer le script
 
-Prérequis : **Git**. Sous Linux et macOS, installez aussi **Terraform** et l'**AWS CLI** (tableau des outils de [Prérequis & Environnement](setup-environnement.md)). Sous Windows, le script les installe pour vous.
+Git n'est pas nécessaire : le dépôt est téléchargé en archive. Sous Linux et macOS, installez **Terraform** et l'**AWS CLI** (tableau des outils de [Prérequis & Environnement](setup-environnement.md)). Sous Windows, le script les installe pour vous.
 
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/Rym28/kubernetes-training.git formation
+Invoke-WebRequest -UseBasicParsing https://github.com/Rym28/Formation-Kubernetes---Doussou/archive/refs/heads/main.zip -OutFile formation.zip
+Expand-Archive formation.zip .
+Rename-Item Formation-Kubernetes---Doussou-main formation
 cd formation
 powershell -ExecutionPolicy Bypass -File .\labs\01-Installation-Cluster\scripts\create-cluster.ps1
 ```
@@ -93,7 +95,8 @@ powershell -ExecutionPolicy Bypass -File .\labs\01-Installation-Cluster\scripts\
 **Linux / macOS (Bash)**
 
 ```bash
-git clone https://github.com/Rym28/kubernetes-training.git formation
+curl -fsSL https://github.com/Rym28/Formation-Kubernetes---Doussou/archive/refs/heads/main.tar.gz | tar xz
+mv Formation-Kubernetes---Doussou-main formation
 cd formation
 bash labs/01-Installation-Cluster/scripts/create-cluster.sh
 ```

@@ -69,7 +69,7 @@ Après chaque installation, **rouvrez votre terminal** pour que la commande soit
 
 | Outil | Usage | Windows (PowerShell) | macOS | Linux |
 | :--- | :--- | :--- | :--- | :--- |
-| **Git** | Cloner le dépôt de la formation | `winget install Git.Git` | `brew install git` | `sudo apt install -y git` |
+| **Git** *(optionnel)* | Cloner le dépôt ; sans Git, il est téléchargé en ZIP (Atelier 01, étape 6) | `winget install Git.Git` | `brew install git` | `sudo apt install -y git` |
 | **kubectl** | Piloter les clusters | `winget install Kubernetes.kubectl` | `brew install kubectl` | [Procédure officielle](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/) |
 | **Docker Desktop** + **Minikube** | Cluster local (Option 1) | voir §1 | voir §1 | voir §1 |
 | **Terraform** (≥ 1.5) | Provisionner les 3 instances EC2 | `winget install HashiCorp.Terraform` | `brew tap hashicorp/tap && brew install hashicorp/tap/terraform` | [Procédure APT HashiCorp](https://developer.hashicorp.com/terraform/install#linux) |
@@ -80,7 +80,6 @@ Après chaque installation, **rouvrez votre terminal** pour que la commande soit
 Vérifiez l'ensemble :
 
 ```bash
-git --version
 kubectl version --client
 docker ps
 minikube version

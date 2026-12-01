@@ -278,17 +278,39 @@ Le script est relançable : chaque étape déjà faite est sautée.
 
 Le **kubeconfig** est le fichier qui donne à `kubectl` l'adresse de l'API Server et votre certificat d'administrateur. Le script l'a préparé sur `bootstrap`, avec l'IP publique de `k8s-control` (fixe : Elastic IP).
 
-Les ateliers suivants appliquent des fichiers du dépôt depuis votre poste. Clonez-le, puis copiez-y le kubeconfig avec `scp` (dossier ignoré par Git) :
+Les ateliers suivants appliquent des fichiers du dépôt depuis votre poste. Téléchargez-le (archive ZIP, Git n'est pas nécessaire), puis copiez-y le kubeconfig avec `scp` :
 
-**Votre poste**
+**Windows (PowerShell)**
+
+```powershell
+Invoke-WebRequest -UseBasicParsing https://github.com/Rym28/Formation-Kubernetes---Doussou/archive/refs/heads/main.zip -OutFile formation.zip
+Expand-Archive formation.zip .
+Rename-Item Formation-Kubernetes---Doussou-main formation
+cd formation
+scp bootstrap:formation/labs/01-Installation-Cluster/terraform/kubeconfig.yaml labs\01-Installation-Cluster\terraform\kubeconfig.yaml
+```
+
+**Linux / macOS**
 
 ```bash
-git clone https://github.com/Rym28/Formation-Kubernetes---Doussou.git formation
+curl -fsSL https://github.com/Rym28/Formation-Kubernetes---Doussou/archive/refs/heads/main.tar.gz | tar xz
+mv Formation-Kubernetes---Doussou-main formation
 cd formation
 scp bootstrap:formation/labs/01-Installation-Cluster/terraform/kubeconfig.yaml labs/01-Installation-Cluster/terraform/kubeconfig.yaml
 ```
 
-Résultat attendu : le fichier commence par `apiVersion: v1` et contient `server: https://<IP publique>:6443`.
+*Git est installé sur votre poste ? `git clone https://github.com/Rym28/Formation-Kubernetes---Doussou.git formation` remplace les trois premières lignes.*
+
+Résultat attendu : le fichier commence par `apiVersion: v1` et contient `server: https://<IP publique>:6443` (vérification : `Get-Content labs\01-Installation-Cluster\terraform\kubeconfig.yaml -TotalCount 5` ou `head -5 labs/01-Installation-Cluster/terraform/kubeconfig.yaml`).
+
+<details class="tip" markdown>
+<summary><strong>Indice : la récupération échoue</strong></summary>
+
+* **`Rename-Item` ou `mv` : le dossier `formation` existe déjà** : vous avez déjà téléchargé le dépôt. Supprimez l'ancien dossier (après avoir sauvegardé vos fichiers) ou placez-vous dedans et lancez seulement la commande `scp`.
+* **`scp` : `Could not resolve hostname bootstrap`** : l'alias `bootstrap` n'est pas encore configuré sur votre poste. Relancez la commande de l'étape 3.
+* **`scp` : `No such file or directory`** : la création du cluster n'est pas terminée. Suivez le journal (étape 4) jusqu'à `Instance bootstrap prête`, puis relancez `scp`.
+
+</details>
 
 <div class="admonition warning" markdown>
 <p class="admonition-title"><strong>Ce fichier donne tous les droits sur votre cluster</strong></p>
