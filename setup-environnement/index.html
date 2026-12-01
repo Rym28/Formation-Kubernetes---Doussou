@@ -1622,8 +1622,8 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Git</strong></td>
-<td style="text-align: left;">Cloner le dépôt de la formation</td>
+<td style="text-align: left;"><strong>Git</strong> <em>(optionnel)</em></td>
+<td style="text-align: left;">Cloner le dépôt ; sans Git, il est téléchargé en ZIP (Atelier 01, étape 6)</td>
 <td style="text-align: left;"><code>winget install Git.Git</code></td>
 <td style="text-align: left;"><code>brew install git</code></td>
 <td style="text-align: left;"><code>sudo apt install -y git</code></td>
@@ -1673,13 +1673,12 @@
 </tbody>
 </table>
 <p>Vérifiez l'ensemble :</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>--version
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span>version<span class="w"> </span>--client
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>docker<span class="w"> </span>ps
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>minikube<span class="w"> </span>version
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>terraform<span class="w"> </span>version
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>aws<span class="w"> </span>--version
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>ssh<span class="w"> </span>-V
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>kubectl<span class="w"> </span>version<span class="w"> </span>--client
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>docker<span class="w"> </span>ps
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>minikube<span class="w"> </span>version
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>terraform<span class="w"> </span>version
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>aws<span class="w"> </span>--version
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>ssh<span class="w"> </span>-V
 </span></code></pre></div>
 <blockquote>
 <p>💡 <strong>Poste verrouillé ?</strong> Si <code>kubectl</code> ne peut pas être installé ou si le port 6443 est filtré, réalisez les ateliers 03 à 07 en <strong>Option B</strong> : commandes lancées dans la session SSH sur <code>k8s-control</code>, manifests dans <code>~/labs/</code> (voir l'étape 3 de l'exercice 4 de l'Atelier 01).</p>

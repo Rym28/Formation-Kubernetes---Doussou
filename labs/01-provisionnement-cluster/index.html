@@ -2129,13 +2129,30 @@
 </details>
 <h3 id="etape-6-recuperer-les-enonces-et-le-kubeconfig">Étape 6 : Récupérer les énoncés et le kubeconfig<a class="headerlink" href="#etape-6-recuperer-les-enonces-et-le-kubeconfig" title="Permanent link">&para;</a></h3>
 <p>Le <strong>kubeconfig</strong> est le fichier qui donne à <code>kubectl</code> l'adresse de l'API Server et votre certificat d'administrateur. Le script l'a préparé sur <code>bootstrap</code>, avec l'IP publique de <code>k8s-control</code> (fixe : Elastic IP).</p>
-<p>Les ateliers suivants appliquent des fichiers du dépôt depuis votre poste. Clonez-le, puis copiez-y le kubeconfig avec <code>scp</code> (dossier ignoré par Git) :</p>
-<p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Rym28/Formation-Kubernetes---Doussou.git<span class="w"> </span>formation
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">cd</span><span class="w"> </span>formation
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>scp<span class="w"> </span>bootstrap:formation/labs/01-Installation-Cluster/terraform/kubeconfig.yaml<span class="w"> </span>labs/01-Installation-Cluster/terraform/kubeconfig.yaml
+<p>Les ateliers suivants appliquent des fichiers du dépôt depuis votre poste. Téléchargez-le (archive ZIP, Git n'est pas nécessaire), puis copiez-y le kubeconfig avec <code>scp</code> :</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">Invoke-WebRequest</span> <span class="n">-UseBasicParsing</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Rym28</span><span class="p">/</span><span class="n">Formation-Kubernetes</span><span class="p">--</span><span class="n">-Doussou</span><span class="p">/</span><span class="n">archive</span><span class="p">/</span><span class="n">refs</span><span class="p">/</span><span class="n">heads</span><span class="p">/</span><span class="n">main</span><span class="p">.</span><span class="n">zip</span> <span class="n">-OutFile</span> <span class="n">formation</span><span class="p">.</span><span class="n">zip</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">Expand-Archive</span> <span class="n">formation</span><span class="p">.</span><span class="n">zip</span> <span class="p">.</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nb">Rename-Item</span> <span class="n">Formation-Kubernetes</span><span class="p">--</span><span class="n">-Doussou-main</span> <span class="n">formation</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nb">cd </span><span class="n">formation</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="n">scp</span> <span class="n">bootstrap</span><span class="p">:</span><span class="n">formation</span><span class="p">/</span><span class="n">labs</span><span class="p">/</span><span class="n">01-Installation-Cluster</span><span class="p">/</span><span class="n">terraform</span><span class="p">/</span><span class="n">kubeconfig</span><span class="p">.</span><span class="n">yaml</span> <span class="n">labs</span><span class="p">\</span><span class="n">01-Installation-Cluster</span><span class="p">\</span><span class="n">terraform</span><span class="p">\</span><span class="n">kubeconfig</span><span class="p">.</span><span class="n">yaml</span>
 </span></code></pre></div>
-<p>Résultat attendu : le fichier commence par <code>apiVersion: v1</code> et contient <code>server: https://&lt;IP publique&gt;:6443</code>.</p>
+<p><strong>Linux / macOS</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://github.com/Rym28/Formation-Kubernetes---Doussou/archive/refs/heads/main.tar.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>tar<span class="w"> </span>xz
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>mv<span class="w"> </span>Formation-Kubernetes---Doussou-main<span class="w"> </span>formation
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nb">cd</span><span class="w"> </span>formation
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>scp<span class="w"> </span>bootstrap:formation/labs/01-Installation-Cluster/terraform/kubeconfig.yaml<span class="w"> </span>labs/01-Installation-Cluster/terraform/kubeconfig.yaml
+</span></code></pre></div>
+<p><em>Git est installé sur votre poste ? <code>git clone https://github.com/Rym28/Formation-Kubernetes---Doussou.git formation</code> remplace les trois premières lignes.</em></p>
+<p>Résultat attendu : le fichier commence par <code>apiVersion: v1</code> et contient <code>server: https://&lt;IP publique&gt;:6443</code> (vérification : <code>Get-Content labs\01-Installation-Cluster\terraform\kubeconfig.yaml -TotalCount 5</code> ou <code>head -5 labs/01-Installation-Cluster/terraform/kubeconfig.yaml</code>).</p>
+<details class="tip">
+<summary><strong>Indice : la récupération échoue</strong></summary>
+<ul>
+<li><strong><code>Rename-Item</code> ou <code>mv</code> : le dossier <code>formation</code> existe déjà</strong> : vous avez déjà téléchargé le dépôt. Supprimez l'ancien dossier (après avoir sauvegardé vos fichiers) ou placez-vous dedans et lancez seulement la commande <code>scp</code>.</li>
+<li><strong><code>scp</code> : <code>Could not resolve hostname bootstrap</code></strong> : l'alias <code>bootstrap</code> n'est pas encore configuré sur votre poste. Relancez la commande de l'étape 3.</li>
+<li><strong><code>scp</code> : <code>No such file or directory</code></strong> : la création du cluster n'est pas terminée. Suivez le journal (étape 4) jusqu'à <code>Instance bootstrap prête</code>, puis relancez <code>scp</code>.</li>
+</ul>
+</details>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Ce fichier donne tous les droits sur votre cluster</strong></p>
 <p>Ne committez et ne partagez jamais <code>kubeconfig.yaml</code>.</p>
@@ -2143,7 +2160,7 @@
 <h3 id="etape-7-piloter-le-cluster-depuis-votre-poste">Étape 7 : Piloter le cluster depuis votre poste<a class="headerlink" href="#etape-7-piloter-le-cluster-depuis-votre-poste" title="Permanent link">&para;</a></h3>
 <h4 id="71-verifier-kubectl">7.1 Vérifier <code>kubectl</code><a class="headerlink" href="#71-verifier-kubectl" title="Permanent link">&para;</a></h4>
 <p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>kubectl<span class="w"> </span>version<span class="w"> </span>--client
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>kubectl<span class="w"> </span>version<span class="w"> </span>--client
 </span></code></pre></div>
 <p>Commande non reconnue ? Installez-la (<code>winget install Kubernetes.kubectl</code>, <code>brew install kubectl</code>, ou <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/">procédure Linux</a>), puis rouvrez votre terminal.</p>
 <div class="admonition info">
@@ -2153,12 +2170,12 @@
 <h4 id="72-pointer-kubectl-sur-le-cluster">7.2 Pointer <code>kubectl</code> sur le cluster<a class="headerlink" href="#72-pointer-kubectl-sur-le-cluster" title="Permanent link">&para;</a></h4>
 <p>Depuis la racine du dépôt (<code>formation</code>) :</p>
 <p><strong>Windows (PowerShell)</strong></p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nv">$env:KUBECONFIG</span> <span class="p">=</span> <span class="s2">"$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">nodes</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nv">$env:KUBECONFIG</span> <span class="p">=</span> <span class="s2">"$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">nodes</span>
 </span></code></pre></div>
 <p><strong>Linux / macOS</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span><span class="nv">$PWD</span>/labs/01-Installation-Cluster/terraform/kubeconfig.yaml
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span><span class="nv">$PWD</span>/labs/01-Installation-Cluster/terraform/kubeconfig.yaml
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
 </span></code></pre></div>
 <p>Résultat attendu : les 3 nœuds <code>Ready</code>, cette fois depuis votre poste.</p>
 <div class="admonition warning">
@@ -2201,10 +2218,10 @@
 </tbody>
 </table>
 <p><strong>Windows (PowerShell)</strong></p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="p">&amp;</span> <span class="p">(</span><span class="no">[scriptblock]</span><span class="p">::</span><span class="n">Create</span><span class="p">((</span><span class="nb">irm </span><span class="n">https</span><span class="p">://</span><span class="n">raw</span><span class="p">.</span><span class="n">githubusercontent</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Rym28</span><span class="p">/</span><span class="n">Formation-Kubernetes</span><span class="p">--</span><span class="n">-Doussou</span><span class="p">/</span><span class="n">main</span><span class="p">/</span><span class="n">labs</span><span class="p">/</span><span class="n">01-Installation-Cluster</span><span class="p">/</span><span class="n">scripts</span><span class="p">/</span><span class="n">launch-bootstrap</span><span class="p">.</span><span class="n">ps1</span><span class="p">)))</span> <span class="n">-Destroy</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="p">&amp;</span> <span class="p">(</span><span class="no">[scriptblock]</span><span class="p">::</span><span class="n">Create</span><span class="p">((</span><span class="nb">irm </span><span class="n">https</span><span class="p">://</span><span class="n">raw</span><span class="p">.</span><span class="n">githubusercontent</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Rym28</span><span class="p">/</span><span class="n">Formation-Kubernetes</span><span class="p">--</span><span class="n">-Doussou</span><span class="p">/</span><span class="n">main</span><span class="p">/</span><span class="n">labs</span><span class="p">/</span><span class="n">01-Installation-Cluster</span><span class="p">/</span><span class="n">scripts</span><span class="p">/</span><span class="n">launch-bootstrap</span><span class="p">.</span><span class="n">ps1</span><span class="p">)))</span> <span class="n">-Destroy</span>
 </span></code></pre></div>
 <p><strong>Linux / macOS</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--destroy
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--destroy
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Ne supprimez pas <code>bootstrap</code> avant le cluster</strong></p>
@@ -2226,26 +2243,26 @@
 <p>Sur <strong>AWS Academy</strong> : <strong>Modules</strong> → <strong>Launch AWS Academy Learner Lab</strong> → <strong>Start Lab</strong>. Attendez le voyant <strong>vert</strong>, puis recopiez le nouveau bloc <strong>AWS Details</strong> → <strong>AWS CLI</strong> → <strong>Show</strong> dans <code>~/.aws/credentials</code> (étape 2 de l'exercice 2).</p>
 <h3 id="etape-2-redemarrer-bootstrap">Étape 2 : Redémarrer <code>bootstrap</code><a class="headerlink" href="#etape-2-redemarrer-bootstrap" title="Permanent link">&para;</a></h3>
 <p><strong>Windows (PowerShell)</strong></p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nb">irm </span><span class="n">https</span><span class="p">://</span><span class="n">raw</span><span class="p">.</span><span class="n">githubusercontent</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Rym28</span><span class="p">/</span><span class="n">Formation-Kubernetes</span><span class="p">--</span><span class="n">-Doussou</span><span class="p">/</span><span class="n">main</span><span class="p">/</span><span class="n">labs</span><span class="p">/</span><span class="n">01-Installation-Cluster</span><span class="p">/</span><span class="n">scripts</span><span class="p">/</span><span class="n">launch-bootstrap</span><span class="p">.</span><span class="n">ps1</span> <span class="p">|</span> <span class="nb">iex</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nb">irm </span><span class="n">https</span><span class="p">://</span><span class="n">raw</span><span class="p">.</span><span class="n">githubusercontent</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Rym28</span><span class="p">/</span><span class="n">Formation-Kubernetes</span><span class="p">--</span><span class="n">-Doussou</span><span class="p">/</span><span class="n">main</span><span class="p">/</span><span class="n">labs</span><span class="p">/</span><span class="n">01-Installation-Cluster</span><span class="p">/</span><span class="n">scripts</span><span class="p">/</span><span class="n">launch-bootstrap</span><span class="p">.</span><span class="n">ps1</span> <span class="p">|</span> <span class="nb">iex</span>
 </span></code></pre></div>
 <p><strong>Linux / macOS</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
 </span></code></pre></div>
 <p>Résultat attendu : <code>bootstrap existe déjà (…) : redémarrage</code>, puis <code>« ssh bootstrap » fonctionne depuis votre poste</code>.</p>
 <h3 id="etape-3-redemarrer-les-nuds-du-cluster">Étape 3 : Redémarrer les nœuds du cluster<a class="headerlink" href="#etape-3-redemarrer-les-nuds-du-cluster" title="Permanent link">&para;</a></h3>
 <p><strong>Votre poste</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>cluster-create
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>cluster-create
 </span></code></pre></div>
 <p>Le script redémarre les 3 nœuds arrêtés et saute les étapes déjà faites : comptez 2 à 3 minutes. Résultat attendu : <code>Cluster prêt</code>.</p>
 <h3 id="etape-4-reprendre-la-main-depuis-votre-poste">Étape 4 : Reprendre la main depuis votre poste<a class="headerlink" href="#etape-4-reprendre-la-main-depuis-votre-poste" title="Permanent link">&para;</a></h3>
 <p>Le kubeconfig de la veille reste valable : <code>k8s-control</code> garde son IP publique (Elastic IP). Depuis la racine du dépôt (<code>formation</code>) :</p>
 <p><strong>Windows (PowerShell)</strong></p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nv">$env:KUBECONFIG</span> <span class="p">=</span> <span class="s2">"$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">nodes</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nv">$env:KUBECONFIG</span> <span class="p">=</span> <span class="s2">"$PWD\labs\01-Installation-Cluster\terraform\kubeconfig.yaml"</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">kubectl</span> <span class="n">get</span> <span class="n">nodes</span>
 </span></code></pre></div>
 <p><strong>Linux / macOS</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span><span class="nv">$PWD</span>/labs/01-Installation-Cluster/terraform/kubeconfig.yaml
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">KUBECONFIG</span><span class="o">=</span><span class="nv">$PWD</span>/labs/01-Installation-Cluster/terraform/kubeconfig.yaml
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
 </span></code></pre></div>
 <p>Résultat attendu : les 3 nœuds <code>Ready</code> (comptez 1 à 2 minutes après le redémarrage), avec vos objets des ateliers précédents toujours en place.</p>
 <details class="tip">
