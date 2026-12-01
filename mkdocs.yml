@@ -1,4 +1,8 @@
 site_name: "Kubernetes & Orchestration — Ateliers Pratiques"
+
+# Corrigés : réservés au formateur, jamais publiés sur le site
+exclude_docs: |
+  corrections/
 site_description: "Ateliers pratiques d'orchestration et déploiement de conteneurs avec Kubernetes."
 site_author: "Rym Regaieg"
 copyright: "Copyright &copy; 2026 Rym Regaieg"
