@@ -1,1 +1,0 @@
---8<-- "corrections/07-securite/CORRIGE.md"

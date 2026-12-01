@@ -21,6 +21,7 @@ site/
 # Commentez la ligne avec un '#' ou utilisez une branche dédiée.
 # ==============================================================
 /corrections/
+/docs/corrections/
 
 # Terraform
 **/.terraform/
