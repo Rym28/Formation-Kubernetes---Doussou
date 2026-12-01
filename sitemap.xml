@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/application/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/application/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/cluster-aws-express/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/cluster-aws-express/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/evaluation/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/evaluation/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/setup-environnement/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/setup-environnement/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/support-cours/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/support-cours/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/labs/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/labs/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/labs/01-provisionnement-cluster/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/labs/01-provisionnement-cluster/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/labs/02-pods-trois-briques/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/labs/02-pods-trois-briques/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/labs/03-deploiements-resilience-rollback/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/labs/03-deploiements-resilience-rollback/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/labs/04-reseau-services-dns/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/labs/04-reseau-services-dns/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/labs/05-configuration-stockage-persistant/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/labs/05-configuration-stockage-persistant/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/labs/06-exploitation-observabilite-debugging/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/labs/06-exploitation-observabilite-debugging/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/labs/07-securite-quotas-isolement-reseau/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/labs/07-securite-quotas-isolement-reseau/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/labs/08-helm/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/labs/08-helm/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://rym28.github.io/kubernetes-training/labs/09-projet-recapitulatif/</loc>
+         <loc>https://formation-kubernetes---doussou.pages.dev/labs/09-projet-recapitulatif/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
 </urlset>
