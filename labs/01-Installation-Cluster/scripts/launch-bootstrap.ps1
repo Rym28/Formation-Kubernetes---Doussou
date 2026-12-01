@@ -1,4 +1,4 @@
-﻿# ==============================================================================
+# ==============================================================================
 # Atelier 01, exercice 2 : lance (ou redémarre) l'instance EC2 « bootstrap »
 # depuis votre poste Windows, SANS RIEN INSTALLER.
 #
