@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>XW335 Démo architecture AWS</title>
+<style>
+@page {
+  size: A4;
+  margin: 16mm 15mm 18mm 15mm;
+  @bottom-left { content: "XW335 · Démo architecture (cluster AWS) · fiche formateur"; font: 8pt "DejaVu Sans", "Segoe UI", sans-serif; color: #888; }
+  @bottom-right { content: counter(page); font: 8pt "DejaVu Sans", "Segoe UI", sans-serif; color: #888; }
+}
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; font-size: 10.2pt; line-height: 1.45; color: #111; margin: 0; background: #fff; }
+h1 { font-size: 21pt; color: #2e2e48; margin: 0 0 2px; }
+.sub { color: #888; font-size: 10pt; margin-bottom: 12px; }
+.box { border: 1px solid #2e2e48; background: #f3f4fb; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+.box p { margin: 4px 0; }
+.trans { color: #c0222b; font-style: italic; margin: 12px 0; }
+.sec { background: #2e2e48; color: #fff; padding: 7px 10px 6px; margin-top: 16px; break-after: avoid; break-inside: avoid; }
+.sec h2 { margin: 0; font-size: 13.5pt; display: flex; justify-content: space-between; }
+.sec h2 span { font-size: 11pt; }
+.sec .idea { font-style: italic; font-size: 9.5pt; color: #e6e6f0; margin-top: 3px; }
+.obj { color: #e07b00; font-weight: bold; font-size: 9.5pt; margin: 12px 0 4px 8px; break-after: avoid; }
+pre { background: #24232f; color: #fff; font-family: "DejaVu Sans Mono", Consolas, monospace; font-weight: bold; font-size: 8.6pt; padding: 7px 10px; margin: 0; white-space: pre-wrap; break-inside: avoid; }
+.speech { border: 1px solid #3a7bd5; background: #f7f9fd; padding: 6px 12px; break-inside: avoid; }
+.speech p { margin: 6px 0; }
+.t { color: #e07b00; font-weight: bold; }
+.bonus { color: #2a6fb8; font-size: 9pt; }
+code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.8pt; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 8.4pt; }
+th { background: #eaf6ea; text-align: left; padding: 3px 6px; border: 1px solid #ccc; }
+td { padding: 2px 6px; border: 1px solid #ddd; font-family: "DejaVu Sans Mono", Consolas, monospace; vertical-align: top; }
+.concl { border: 1px solid #2e7d4f; background: #edf8ef; padding: 8px 12px; margin-top: 14px; break-inside: avoid; }
+.warn { border: 1px solid #c0222b; background: #fdf2f2; padding: 8px 12px; margin: 12px 0; break-inside: avoid; }
+.coince { border: 1px solid #888; padding: 8px 12px; margin-top: 10px; break-inside: avoid; }
+.coince p { margin: 4px 0; }
+.pb { break-before: page; }
+.step { break-inside: avoid; }
+.cmd { display: flex; align-items: flex-start; gap: 10px; }
+.cmd + .cmd { margin-top: 4px; }
+.cmd code.c { flex: 1; font: inherit; white-space: pre-wrap; }
+.copy { flex: none; font: 600 8pt "Segoe UI", sans-serif; color: #24232f; background: #e07b00; border: 0; border-radius: 3px; padding: 2px 8px; cursor: pointer; }
+.copy:hover { background: #ffa033; }
+.copy.ok { background: #3fae6a; color: #fff; }
+@media print { .copy { display: none; } }
+pre.oneline, pre.oneline code.c { word-break: break-all; }
+@media screen { body { max-width: 900px; margin: 24px auto; padding: 0 16px; } }
+</style>
+</head>
+<body>
+
+<h1>Démo : architecture de Kubernetes</h1>
+<div class="sub">XW335 · Chapitre 1 · cluster AWS (kubeadm, 3 nœuds) · 10 minutes · speech formateur</div>
+
+<div class="sec"><h2>0. Préparation, 10 min avant la démo <span>hors speech</span></h2><div class="idea">Tout se fait dans PowerShell, sur votre poste Windows, puis en SSH sur k8s-control.</div></div>
+
+<div class="step"><div class="obj">1. Démarrer la session AWS</div>
+<div class="speech"><p>AWS Academy → <strong>Learner Lab</strong> → <strong>Start Lab</strong>. Attendre que la pastille passe au <strong>vert</strong>.</p></div></div>
+
+<div class="step"><div class="obj">2. Rallumer les instances (seulement si elles ont été éteintes)</div>
+<pre>$env:AWS_ACCESS_KEY_ID="ASI..."
+$env:AWS_SECRET_ACCESS_KEY="..."
+$env:AWS_SESSION_TOKEN="..."
+$env:AWS_DEFAULT_REGION="us-east-1"
+cd C:\Traning\Kubernetes-training-2-3jours\training-master\labs\01-Installation-Cluster\scripts
+.\start-session.ps1</pre>
+<div class="speech"><p>Les trois valeurs viennent de <strong>AWS Details → AWS CLI → Show</strong> (elles changent à chaque session). Attendre ensuite <strong>1 à 2 min</strong> que les machines démarrent.</p></div></div>
+
+<div class="step"><div class="obj">3. Se connecter au nœud k8s-control</div>
+<pre>cd C:\Traning\Kubernetes-training-2-3jours\training-master\labs\01-Installation-Cluster\terraform
+ssh -i .\labsuser.pem ubuntu@&lt;IP_PUBLIQUE_CONTROL&gt;</pre>
+<div class="speech"><p>✅ Le prompt doit afficher <strong>ubuntu@k8s-control:~$</strong>. Toute la démo se tape dans cette fenêtre : vous êtes <strong>ubuntu</strong>, pas root, d'où le <strong>sudo</strong> sur <code>/etc/kubernetes/</code> ; <code>kubectl</code> fonctionne sans sudo.</p></div></div>
+
+<div class="step"><div class="obj">4. Vérifier que le cluster est prêt</div>
+<pre>kubectl get nodes
+sudo ls /etc/kubernetes/manifests/
+kubectl get pod sonde</pre>
+<div class="speech"><p>✅ <strong>3 nœuds Ready</strong>. ✅ <strong>4 fichiers</strong> dont <code>kube-scheduler.yaml</code> (sinon : <code>sudo mv /tmp/kube-scheduler.yaml /etc/kubernetes/manifests/</code>). ✅ <strong>NotFound</strong> pour sonde (sinon : <code>kubectl delete pod sonde</code>).</p></div></div>
+
+<div class="step"><div class="obj">5. Préparer l'écran</div>
+<div class="speech"><p>Police du terminal agrandie (<strong>Ctrl + molette</strong>). Ouvrir cette fiche en version <strong>HTML</strong> dans Edge, à côté du terminal, pour les boutons <strong>Copier</strong> (clic droit = coller dans PowerShell). Partager dans Teams <strong>uniquement la fenêtre du terminal</strong>.</p></div></div>
+
+<table>
+<tr><th>Symptôme</th><th>Que faire</th></tr>
+<tr><td>ssh bloqué puis expiré</td><td>Instances éteintes : refaire l'étape 2.</td></tr>
+<tr><td>UNPROTECTED PRIVATE KEY FILE</td><td>Dans <code>terraform</code> : <code>icacls .\labsuser.pem /inheritance:r</code> puis <code>icacls .\labsuser.pem /grant:r "$($env:USERNAME):(R)"</code></td></tr>
+<tr><td>Sudo is disabled on this machine</td><td>Vous êtes encore sur Windows : refaire l'étape 3.</td></tr>
+<tr><td>Nœud NotReady</td><td>Attendre 1 min après le démarrage, relancer <code>kubectl get nodes</code>.</td></tr>
+</table>
+
+<div class="box">
+<p>• <strong>Lecture de la fiche</strong> : le texte est le speech à dire. <span class="t">[▶ taper]</span> = moment où vous tapez ou lancez la commande. Les mots en <strong>gras</strong> sont ceux à appuyer.</p>
+<p>• <strong>Fil conducteur</strong> : on retrouve chaque composant sur le vrai cluster, puis on suit le voyage d'un pod en cassant un maillon, le scheduler, pour voir qui fait quoi.</p>
+</div>
+
+<div class="trans">➜ Transition : « Assez de schémas : ouvrons un vrai cluster, celui que vous allez construire à l'Atelier 01, et retrouvons chacun de ces composants. »</div>
+
+<div class="sec"><h2>1. Les composants <span>2 min</span></h2><div class="idea">Idée : un cluster = des nœuds ; le plan de contrôle tourne lui-même en pods.</div></div>
+
+<div class="step"><div class="obj">Objectif : voir les machines du cluster.</div>
+<pre>kubectl get nodes</pre>
+<div class="speech">
+<p>« De quelles machines est fait ce cluster ? <strong>kubectl</strong> parle au cluster, <strong>get nodes</strong> liste les nœuds. <span class="t">[▶ taper]</span></p>
+<p>Trois VM EC2 : <strong>k8s-control</strong> <strong>décide</strong>, les deux <strong>workers</strong> <strong>exécutent</strong>. Toutes <strong>Ready</strong> : prêtes à recevoir des pods.</p>
+<p><strong>Un cluster : un nœud qui décide, des nœuds qui exécutent.</strong> »</p>
+</div></div>
+
+<div class="step"><div class="obj">Objectif : retrouver les composants du schéma.</div>
+<pre>kubectl get pods -n kube-system -o wide</pre>
+<div class="speech">
+<p>« Où sont les composants du schéma ? Je liste les pods du namespace <strong>kube-system</strong>, le « dossier » réservé au cluster ; <strong>-o wide</strong> ajoute le nœud et l'IP. <span class="t">[▶ taper]</span></p>
+<p><strong>etcd, kube-apiserver, kube-scheduler, kube-controller-manager</strong> : les composants des slides sont de <strong>vrais pods</strong>, tous sur k8s-control. Un par nœud : <strong>calico-node</strong>, le réseau des pods, et <strong>kube-proxy</strong>, les règles des Services.</p>
+<p>Enfin <strong>coredns</strong>, le <strong>DNS interne</strong> : un pod recréé change d'IP, donc on se parle par <strong>nom</strong>. Deux exemplaires, pour que la résolution ne tombe pas.</p>
+<p><strong>En image</strong> : plan de contrôle = <strong>direction</strong>, calico = <strong>routes</strong>, kube-proxy = <strong>standard téléphonique</strong>, coredns = <strong>annuaire</strong>.</p>
+<p><strong>Et cette commande est passée par l'API Server : kubectl ne parle qu'à lui.</strong> »</p>
+</div></div>
+
+<div class="trans">➜ Transition : « L'API Server reçoit nos demandes. Mais où les range-t-il ? Allons voir sa mémoire. »</div>
+
+<div class="sec"><h2>2. etcd, la mémoire du cluster <span>2 min</span></h2><div class="idea">Idée : tout ce qui existe dans le cluster est une ligne dans etcd.</div></div>
+
+<div class="step"><div class="obj">Objectif : voir où l'API Server range les pods qu'on vient de lister.</div>
+<pre class="oneline">kubectl -n kube-system exec etcd-k8s-control -- etcdctl --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key get /registry/pods/kube-system --prefix --keys-only</pre>
+<div class="speech">
+<p>« L'API Server ne garde rien : il range tout dans <strong>etcd</strong>. La commande se lit en trois morceaux : <strong>exec</strong> j'entre dans le pod etcd, <strong>etcdctl</strong> + trois certificats = le <strong>badge d'accès</strong>, <strong>get … --keys-only</strong> = les noms rangés sous les pods de kube-system. <span class="t">[▶ taper]</span></p>
+<p>Ce sont <strong>les mêmes 13 pods</strong> qu'avant : chaque pod est une <strong>ligne</strong> dans etcd, que l'API Server nous rend en tableau.</p>
+<table>
+<tr><th>kubectl get pods -n kube-system</th><th>Dans etcd</th></tr>
+<tr><td>calico-node-4fpvr</td><td>/registry/pods/kube-system/calico-node-4fpvr</td></tr>
+<tr><td>etcd-k8s-control</td><td>/registry/pods/kube-system/etcd-k8s-control</td></tr>
+<tr><td>kube-scheduler-k8s-control</td><td>/registry/pods/kube-system/kube-scheduler-k8s-control</td></tr>
+<tr><td>… 13 pods</td><td>… 13 clés</td></tr>
+</table>
+<p><strong>Tout finit ici. Perdre etcd, c'est tout oublier : on le protège et on le sauvegarde.</strong> »</p>
+</div></div>
+<p class="bonus">Les suffixes aléatoires (<code>-4fpvr</code>…) changent d'un cluster à l'autre : seul le compte (13) et la structure des clés comptent.</p>
+
+<div class="trans">➜ Transition : « On sait où l'état est rangé. Voyons maintenant qui décide où un pod va tourner… en le cassant. »</div>
+
+<div class="sec"><h2>3. Panne du Scheduler <span>5 min</span></h2><div class="idea">Idée : sans scheduler, un pod est enregistré mais jamais placé.</div></div>
+
+<div class="step"><div class="obj">Objectif : comprendre comment le plan de contrôle démarre.</div>
+<pre>sudo ls /etc/kubernetes/manifests/</pre>
+<div class="speech">
+<p>« Paradoxe : l'API Server est <strong>lui-même un pod</strong>. Alors <strong>qui le crée</strong> au démarrage ? <span class="t">[▶ taper]</span></p>
+<p>Quatre fichiers. Le <strong>kubelet</strong>, service système de la machine, surveille ce dossier et lance ces pods <strong>tout seul</strong> : ce sont des <strong>pods statiques</strong>.</p>
+<p><strong>Fichier présent, pod démarré ; fichier retiré, pod arrêté.</strong> C'est ce qui va me servir à casser le scheduler. »</p>
+</div></div>
+
+<div class="step"><div class="obj">Objectif : provoquer une panne du scheduler.</div>
+<pre>sudo mv /etc/kubernetes/manifests/kube-scheduler.yaml /tmp/
+kubectl get pods -n kube-system -l component=kube-scheduler</pre>
+<div class="speech">
+<p>« Je mets le fichier du scheduler de côté dans /tmp. <span class="t">[▶ mv]</span> Puis je filtre par <strong>étiquette</strong> (<strong>-l</strong>) pour ne voir que le scheduler. <span class="t">[▶ get, attendre 10–20 s]</span></p>
+<p><strong>No resources found</strong> : scheduler arrêté. Pourtant, les pods en place tournent toujours.</p>
+<p><strong>Le scheduler ne sert qu'aux nouveaux pods.</strong> »</p>
+</div></div>
+
+<div class="step"><div class="obj">Objectif : voir ce qui arrive à un nouveau pod sans scheduler.</div>
+<pre>kubectl run sonde --image=busybox:1.36 -- sleep 3600
+kubectl get pod sonde -o wide</pre>
+<div class="speech">
+<p>« Créons-en un : un pod <strong>busybox</strong> qui attend une heure. <span class="t">[▶ run]</span></p>
+<p><strong>created</strong> : l'API Server l'a accepté et écrit dans etcd. <span class="t">[▶ get]</span></p>
+<p><strong>Pending</strong>, NODE <strong>&lt;none&gt;</strong> : il existe sur le papier, mais personne ne lui a choisi de nœud.</p>
+<p class="bonus"><strong>Bonus (30 s)</strong> : rappeler la commande etcd de l'étape 2 (flèche ↑), remplacer <code>/registry/pods/kube-system</code> par <code>/registry/pods</code> et ajouter <code>| grep sonde</code> à la fin → la clé <code>/registry/pods/&lt;namespace&gt;/sonde</code> existe déjà : enregistré, mais pas placé.</p>
+<p><strong>Réflexe : Pending sans nœud = problème de placement ; nœud mais erreur = problème de conteneur.</strong> »</p>
+</div></div>
+
+<div class="step"><div class="obj">Objectif : regarder le scheduler rattraper son retard, en direct.</div>
+<pre>sudo mv /tmp/kube-scheduler.yaml /etc/kubernetes/manifests/
+kubectl get pod sonde -o wide</pre>
+<div class="speech">
+<p>« Je remets le fichier : le kubelet relance le scheduler. <span class="t">[▶ mv, attendre 20–30 s, puis get]</span></p>
+<p>NODE = <strong>un worker</strong>, statut <strong>Running</strong> : le scheduler a placé le pod, le kubelet l'a lancé. (Encore ContainerCreating ? relancer le get.) Jamais k8s-control : un <em>taint</em> l'en exclut.</p>
+<p><strong>API Server, etcd, scheduler, kubelet : toute la chaîne des slides, en une commande.</strong> »</p>
+</div></div>
+
+<div class="warn"><strong>⚠️ Ne pas oublier le second mv.</strong> Ce cluster sert ensuite aux labs : sans scheduler, tous les pods des stagiaires resteront Pending. Contrôle : <code>sudo ls /etc/kubernetes/manifests/</code> affiche bien <strong>4 fichiers</strong> et <code>kubectl get pods -n kube-system -l component=kube-scheduler</code> est <strong>Running</strong>.</div>
+
+<div class="trans">➜ Transition : « On a suivi le voyage complet d'un pod. Résumons qui fait quoi. »</div>
+
+<div class="concl">
+<p style="margin:0 0 4px"><strong>Conclusion (30 s)</strong></p>
+<p style="margin:0">« <strong>L'API Server</strong> reçoit tout, <strong>etcd</strong> mémorise, <strong>le scheduler</strong> place, <strong>le controller-manager</strong> veille à ce que l'état réel suive l'état demandé, <strong>le kubelet</strong> exécute sur chaque nœud, et <strong>calico, kube-proxy, coredns</strong> relient le tout. »</p>
+</div>
+
+<div class="trans">➜ Transition : « Voyons si tout est clair : quatre questions rapides. »</div>
+
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var lines = pre.textContent.split('\n'), cmds = [], cur = '';
+  lines.forEach(function (l) {
+    cur += (cur ? '\n' : '') + l;
+    if (!/\\\s*$/.test(l)) { if (cur.trim()) cmds.push(cur); cur = ''; }
+  });
+  if (cur.trim()) cmds.push(cur);
+  pre.textContent = '';
+  cmds.forEach(function (cmd) {
+    var row = document.createElement('div'); row.className = 'cmd';
+    var code = document.createElement('code'); code.className = 'c'; code.textContent = cmd;
+    var btn = document.createElement('button'); btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copier';
+    btn.title = 'Copier la commande';
+    btn.addEventListener('click', function () {
+      var text = cmd.trim();
+      var done = function () { btn.textContent = 'Copié ✓'; btn.classList.add('ok');
+        setTimeout(function () { btn.textContent = 'Copier'; btn.classList.remove('ok'); }, 1500); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else { fallback(text); done(); }
+    });
+    row.appendChild(code); row.appendChild(btn); pre.appendChild(row);
+  });
+});
+function fallback(text) {
+  var ta = document.createElement('textarea'); ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
+  ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
