@@ -13,15 +13,15 @@ Le support de présentation reprend les apports théoriques du formateur (enviro
 
 ## Support de présentation
 
-Le support de cours **Kubernetes — XW335** (133 diapositives) est consultable en lecture seule ci-dessous. Naviguez avec les boutons ou les flèches du clavier (cliquez d'abord sur la visionneuse).
+Le support de cours **Kubernetes — XW335** (152 diapositives) est consultable en lecture seule ci-dessous. Naviguez avec les boutons ou les flèches du clavier (cliquez d'abord sur la visionneuse).
 
 [:material-file-pdf-box: Télécharger le support de cours (PDF)](assets/XW335_Kubernetes_Support-Cours.pdf){ .md-button .md-button--primary }
-<div id="slide-viewer" class="slide-viewer" tabindex="0" data-total="133" data-base="../assets/slides/">
+<div id="slide-viewer" class="slide-viewer" tabindex="0" data-total="152" data-base="../assets/slides/">
   <div class="sv-stage"><img class="sv-img" src="../assets/slides/slide-001.webp" alt="Diapositive 1" draggable="false"></div>
   <div class="sv-bar">
     <button type="button" class="sv-first md-button" title="Première diapositive">⏮</button>
     <button type="button" class="sv-prev md-button" title="Précédente">◀</button>
-    <span class="sv-count"><input class="sv-input" type="number" min="1" value="1" aria-label="Numéro de diapositive"> / <span class="sv-total">133</span></span>
+    <span class="sv-count"><input class="sv-input" type="number" min="1" value="1" aria-label="Numéro de diapositive"> / <span class="sv-total">152</span></span>
     <button type="button" class="sv-next md-button" title="Suivante">▶</button>
     <button type="button" class="sv-full md-button" title="Plein écran">⛶</button>
   </div>
