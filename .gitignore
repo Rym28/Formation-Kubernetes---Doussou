@@ -20,7 +20,7 @@ site/
 # Pour versionner les corrections sur votre dépôt privé formateur :
 # Commentez la ligne avec un '#' ou utilisez une branche dédiée.
 # ==============================================================
-# corrections/   (publiées sur le site : onglet « Corrigés »)
+/corrections/
 
 # Terraform
 **/.terraform/
