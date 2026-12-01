@@ -9,9 +9,10 @@
 ## Support en ligne
 
 Tout le contenu de la formation est publié sur le site :
-**<https://formation-kubernetes-labs.pages.dev/>**
+**<https://formation-kubernetes---doussou.pages.dev/>**
 
-* [Support de cours](https://formation-kubernetes-labs.pages.dev/support-cours/)
+* [Support de cours](https://formation-kubernetes---doussou.pages.dev/support-cours/)
+* [Application fil rouge](https://formation-kubernetes---doussou.pages.dev/application/)
 * Ateliers pratiques (énoncés pas à pas, commandes Windows PowerShell et Linux Bash)
 
 ---
