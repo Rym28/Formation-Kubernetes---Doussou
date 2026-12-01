@@ -2095,7 +2095,7 @@
 </ul>
 <div class="admonition info">
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
-<p>Vous écrivez vos manifests dans votre éditeur et les appliquez avec <code>kubectl apply -f</code> : c'est <strong>identique</strong> sous Windows (PowerShell), Linux et macOS. Seul le script d'auto-évaluation demande <strong>Bash</strong> : Git Bash ou WSL sur votre poste, ou le terminal <code>bootstrap</code> ouvert depuis CloudShell.</p>
+<p>Vous écrivez vos manifests dans votre éditeur et les appliquez avec <code>kubectl apply -f</code> : c'est <strong>identique</strong> sous Windows (PowerShell), Linux et macOS. Seul le script d'auto-évaluation demande <strong>Bash</strong> : Git Bash ou WSL sur votre poste, ou le terminal ouvert par <code>ssh bootstrap</code>.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title"><strong>Environnement : le cluster 3 nœuds de l'Atelier 01, piloté depuis votre poste</strong></p>
@@ -2278,11 +2278,17 @@
 </ul>
 <hr />
 <h2 id="cloture-de-la-formation-liberer-les-ressources-aws">Clôture de la formation : libérer les ressources AWS<a class="headerlink" href="#cloture-de-la-formation-liberer-les-ressources-aws" title="Permanent link">&para;</a></h2>
-<p>À la fin de la formation, supprimez toute l'infrastructure pour ne laisser aucun coût sur votre compte AWS. Dans <strong>CloudShell</strong>, dans cet ordre :</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bootstrap<span class="w"> </span>cluster-destroy<span class="w"> </span>-y
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--destroy
+<p>À la fin de la formation, supprimez toute l'infrastructure pour ne laisser aucun coût sur votre compte AWS. Depuis <strong>votre poste</strong>, dans cet ordre (Learner Lab démarré) :</p>
+<p><strong>Votre poste</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ssh<span class="w"> </span>bootstrap<span class="w"> </span>cluster-destroy<span class="w"> </span>-y
 </span></code></pre></div>
-<p>La première commande supprime les 3 nœuds du cluster (Terraform), leur Elastic IP et leur groupe de sécurité. La seconde résilie <code>bootstrap</code> et supprime <code>bootstrap-sg</code>. Ne les inversez pas : l'état Terraform du cluster est sur le disque de <code>bootstrap</code> (Atelier 01, exercice 2, étape 8).</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">&amp;</span> <span class="p">(</span><span class="no">[scriptblock]</span><span class="p">::</span><span class="n">Create</span><span class="p">((</span><span class="nb">irm </span><span class="n">https</span><span class="p">://</span><span class="n">raw</span><span class="p">.</span><span class="n">githubusercontent</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">Rym28</span><span class="p">/</span><span class="n">Formation-Kubernetes</span><span class="p">--</span><span class="n">-Doussou</span><span class="p">/</span><span class="n">main</span><span class="p">/</span><span class="n">labs</span><span class="p">/</span><span class="n">01-Installation-Cluster</span><span class="p">/</span><span class="n">scripts</span><span class="p">/</span><span class="n">launch-bootstrap</span><span class="p">.</span><span class="n">ps1</span><span class="p">)))</span> <span class="n">-Destroy</span>
+</span></code></pre></div>
+<p><strong>Linux / macOS</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash<span class="w"> </span>-s<span class="w"> </span>--<span class="w"> </span>--destroy
+</span></code></pre></div>
+<p>La première commande supprime les 3 nœuds du cluster (Terraform), leur Elastic IP et leur groupe de sécurité. La seconde résilie <code>bootstrap</code> et supprime son adresse IP fixe et <code>bootstrap-sg</code>. Ne les inversez pas : l'état Terraform du cluster est sur le disque de <code>bootstrap</code> (Atelier 01, exercice 2, étape 8).</p>
 
 
 

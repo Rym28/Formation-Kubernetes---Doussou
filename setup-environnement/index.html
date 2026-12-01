@@ -1889,7 +1889,7 @@
 </tr>
 </tbody>
 </table>
-<p>La procédure complète (Learner Lab, CloudShell, instance <code>bootstrap</code>, création automatique par Terraform et Kubeadm) est décrite dans l'exercice 2 de l'<a href="../labs/01-provisionnement-cluster/">Atelier 01 : Installation du Cluster</a>.</p>
+<p>La procédure complète (Learner Lab, instance <code>bootstrap</code> lancée depuis votre poste, création automatique par Terraform et Kubeadm) est décrite dans l'exercice 2 de l'<a href="../labs/01-provisionnement-cluster/">Atelier 01 : Installation du Cluster</a>.</p>
 <p>Le même script <code>create-cluster</code> peut aussi être lancé depuis votre propre poste, avec vos identifiants AWS : voir <a href="../cluster-aws-express/">Cluster AWS en une commande</a>.</p>
 <blockquote>
 <p>💡 <strong>Pourquoi pas k3s ou microk8s ?</strong> Ces distributions « tout-en-un » masquent le plan de contrôle. Or l'Atelier 01 construit le cluster avec <code>kubeadm</code>, l'outil de référence du projet Kubernetes : on y retrouve les composants étudiés en cours (API Server, etcd, scheduler, kubelet) tels qu'ils existent en production.</p>
@@ -1897,7 +1897,7 @@
 <hr />
 <h2 id="outils-a-installer-sur-votre-poste">Outils à Installer sur votre Poste<a class="headerlink" href="#outils-a-installer-sur-votre-poste" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p>💡 <strong>Rien à installer sur votre PC ?</strong> Une instance EC2 <code>bootstrap</code> peut porter tous ces outils (Docker, Minikube, kubectl, Terraform, AWS CLI, Helm) et monter le cluster pour vous : voir l'exercice 2 de l'<a href="../labs/01-provisionnement-cluster/">Atelier 01 : Installation du Cluster</a> (lancement en une commande depuis AWS CloudShell). Seul un navigateur est alors nécessaire.</p>
+<p>💡 <strong>Rien à installer sur votre PC ?</strong> Une instance EC2 <code>bootstrap</code> peut porter tous ces outils (Docker, Minikube, kubectl, Terraform, AWS CLI, Helm) et monter le cluster pour vous : voir l'exercice 2 de l'<a href="../labs/01-provisionnement-cluster/">Atelier 01 : Installation du Cluster</a> (lancement en une commande depuis votre poste, avec <code>curl</code> et <code>ssh</code> déjà fournis par le système). Rien d'autre n'est alors nécessaire.</p>
 </blockquote>
 <p>Après chaque installation, <strong>rouvrez votre terminal</strong> pour que la commande soit reconnue.</p>
 <table>
