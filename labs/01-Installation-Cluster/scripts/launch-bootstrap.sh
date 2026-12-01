@@ -5,8 +5,9 @@
 #
 # N'utilise que des outils déjà présents : bash, curl (appels signés à l'API
 # AWS, option --aws-sigv4, curl 7.75 ou plus récent), ssh et ssh-keygen.
-# Les identifiants sont ceux du Learner Lab (AWS Details > AWS CLI > Show) :
-# le script vous demande de les coller quand ils manquent ou ont expiré.
+# Les identifiants sont lus dans le fichier ~/.aws/credentials (profil
+# [default]), où vous avez enregistré le bloc du Learner Lab
+# (AWS Details > AWS CLI > Show). Aucune saisie dans le terminal.
 #
 #   curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | bash
 #
@@ -32,7 +33,7 @@ PROJECT_TAG="Kubernetes-Bootstrap"
 PROFILE="LabInstanceProfile"
 REPO_URL="https://github.com/Rym28/Formation-Kubernetes---Doussou.git"
 INSTALL_SCRIPT="/home/ubuntu/formation/labs/01-Installation-Cluster/scripts/bootstrap-ec2.sh"
-CRED_FILE="${HOME}/.aws/learner-lab-credentials"
+CRED_FILE="${AWS_SHARED_CREDENTIALS_FILE:-${HOME}/.aws/credentials}"
 SSH_DIR="${HOME}/.ssh"
 KEY="${SSH_DIR}/bootstrap_ed25519"
 KNOWN_HOSTS="${SSH_DIR}/known_hosts_bootstrap"
@@ -58,11 +59,15 @@ ok() { printf '   \033[32m%s\033[0m\n' "$1"; }
 # Appels signés à l'API AWS avec curl
 # ------------------------------------------------------------------------------
 AK="" SK="" TK=""
+cred_value() { printf '%s\n' "$section" | sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*\([^[:space:]]*\).*/\1/p" | head -n 1; }
 read_credentials() {
   [ -f "$CRED_FILE" ] || return 1
-  AK="$(sed -n 's/^[[:space:]]*aws_access_key_id[[:space:]]*=[[:space:]]*\([^[:space:]]*\).*/\1/p' "$CRED_FILE" | head -n 1)"
-  SK="$(sed -n 's/^[[:space:]]*aws_secret_access_key[[:space:]]*=[[:space:]]*\([^[:space:]]*\).*/\1/p' "$CRED_FILE" | head -n 1)"
-  TK="$(sed -n 's/^[[:space:]]*aws_session_token[[:space:]]*=[[:space:]]*\([^[:space:]]*\).*/\1/p' "$CRED_FILE" | head -n 1)"
+  # Seul le profil [default] compte (le fichier peut en contenir d'autres)
+  local section
+  section="$(tr -d '\r' <"$CRED_FILE" | awk '/^[[:space:]]*\[/ { in_default = ($0 ~ /^[[:space:]]*\[default\]/); seen = 1; next } in_default || !seen')"
+  AK="$(cred_value aws_access_key_id)"
+  SK="$(cred_value aws_secret_access_key)"
+  TK="$(cred_value aws_session_token)"
   [ -n "$AK" ] && [ -n "$SK" ] && [ -n "$TK" ]
 }
 
@@ -125,24 +130,15 @@ ok "OK"
 # ------------------------------------------------------------------------------
 step 2 "Identifiants du Learner Lab (région ${REGION})"
 # ------------------------------------------------------------------------------
-try=1
-until read_credentials && ec2 Action=DescribeVpcs Filter.1.Name=is-default Filter.1.Value.1=true >/dev/null 2>&1; do
-  [ "$try" -gt 3 ] && die "AWS refuse toujours les identifiants. Le Learner Lab est-il démarré (voyant vert) ?"
-  try=$((try + 1))
-  printf '\n\033[33mIdentifiants absents ou expirés. Sur la page du Learner Lab (voyant vert) :\n'
-  printf '  AWS Details > AWS CLI > Show : copiez tout le bloc [default] (3 lignes aws_...),\n'
-  printf '  collez-le ci-dessous, puis appuyez sur Entrée sur une ligne vide.\033[0m\n'
-  buf=""
-  # </dev/tty : sous « curl | bash », l'entrée standard est le script lui-même
-  while IFS= read -r line </dev/tty; do
-    line="$(printf '%s' "$line" | tr -d '\r')"
-    if [ -z "${line//[[:space:]]/}" ]; then [ -n "$buf" ] && break || continue; fi
-    buf+="${line}"$'\n'
-  done
-  mkdir -p "$(dirname "$CRED_FILE")"
-  (umask 077; printf '%s' "$buf" >"$CRED_FILE")
-done
-ok "Identifiants acceptés par AWS."
+FIX="Learner Lab démarré (voyant vert) > AWS Details > AWS CLI > Show : copiez le bloc [default]
+  dans ${CRED_FILE} à la place de l'ancien contenu, enregistrez, puis relancez."
+read_credentials \
+  || die "Identifiants introuvables dans ${CRED_FILE} (profil [default] avec aws_access_key_id, aws_secret_access_key, aws_session_token).
+  ${FIX}"
+ec2 Action=DescribeVpcs Filter.1.Name=is-default Filter.1.Value.1=true >/dev/null 2>&1 \
+  || die "AWS refuse les identifiants de ${CRED_FILE} (expirés : ils changent à chaque Start Lab).
+  ${FIX}"
+ok "Identifiants de ${CRED_FILE} acceptés par AWS."
 
 VPC="$(ec2 Action=DescribeVpcs Filter.1.Name=is-default Filter.1.Value.1=true | xval vpcId)"
 [ -n "$VPC" ] || die "Aucun VPC par défaut dans ${REGION}."

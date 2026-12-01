@@ -29,7 +29,7 @@ Le **Campus Summer Portal** (frontend Nginx, API Spring Boot, base PostgreSQL) s
 | Qui ? | Fait quoi ? |
 | :--- | :--- |
 | **Vous** (votre poste) | Lancez `bootstrap` avec `launch-bootstrap.ps1` (Windows) ou `launch-bootstrap.sh` (Linux / macOS). |
-| **Le lanceur** (sur votre poste) | Appelle l'API AWS avec `curl` et les identifiants du Learner Lab, crée `bootstrap` avec une adresse IP fixe, autorise la clé SSH de votre poste et crée le raccourci `ssh bootstrap`. |
+| **Le lanceur** (sur votre poste) | Appelle l'API AWS avec `curl` et les identifiants du Learner Lab lus dans `~/.aws/credentials`, crée `bootstrap` avec une adresse IP fixe, autorise la clé SSH de votre poste et crée le raccourci `ssh bootstrap`. |
 | **`bootstrap-ec2.sh`** (premier démarrage de `bootstrap`) | Installe Docker, Minikube, `kubectl` v1.30, Terraform, AWS CLI v2, Helm ; clone le dépôt dans `~/formation`. |
 | **`create-cluster.sh`** (lancé par `bootstrap-ec2.sh`) | Crée les 3 nœuds avec Terraform, puis assemble le cluster : `kubeadm init`, Calico, `kubeadm join`, composants de la formation. |
 
@@ -97,7 +97,7 @@ Résultat attendu : un seul nœud, `minikube`, à l'état `Ready`.
 
 Inutile d'ouvrir la console AWS : tout se fait depuis votre poste.
 
-### Étape 2 : Copier les identifiants AWS du Learner Lab
+### Étape 2 : Enregistrer les identifiants AWS du Learner Lab
 
 Sur la page du Learner Lab, cliquez sur **AWS Details**, puis, en face de **AWS CLI**, sur **Show**. Copiez tout le bloc affiché :
 
@@ -108,12 +108,30 @@ aws_secret_access_key=...
 aws_session_token=...
 ```
 
-Le lanceur de l'étape 3 vous demandera de le coller. Ces identifiants changent à chaque **Start Lab** : le lanceur les redemande quand ils ont expiré.
+Collez-le dans le fichier `credentials` du dossier `.aws` de votre dossier personnel, à la place de son contenu s'il existe déjà, puis enregistrez. Le lanceur lit ce fichier lui-même : l'AWS CLI n'est pas nécessaire.
+
+**Windows (PowerShell)**
+
+```powershell
+New-Item -ItemType Directory -Force $HOME\.aws | Out-Null
+notepad $HOME\.aws\credentials
+```
+
+Le Bloc-notes propose de créer le fichier : répondez **Oui**, collez le bloc, puis **Fichier** → **Enregistrer**.
+
+**Linux / macOS**
+
+```bash
+mkdir -p ~/.aws
+nano ~/.aws/credentials
+```
+
+Collez le bloc, enregistrez avec `Ctrl+O` puis `Entrée`, et quittez avec `Ctrl+X`.
 
 <div class="admonition warning" markdown>
-<p class="admonition-title"><strong>Ces identifiants donnent accès à votre compte AWS</strong></p>
+<p class="admonition-title"><strong>Identifiants valables le temps d'une session</strong></p>
 
-Ne les collez nulle part ailleurs que dans le lanceur. Il les range dans `~/.aws/learner-lab-credentials`, sur votre poste uniquement.
+Ils changent à chaque **Start Lab** : recopiez le nouveau bloc dans ce fichier à chaque session. Ils donnent accès à votre compte AWS : ne les partagez pas et ne les committez jamais.
 
 </div>
 
@@ -131,7 +149,7 @@ irm https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/
 curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | bash
 ```
 
-Quand le lanceur le demande, collez le bloc de l'étape 2, puis appuyez sur **Entrée** sur une ligne vide. En deux minutes environ, le lanceur :
+Le lanceur lit les identifiants de l'étape 2, sans rien vous demander. En deux minutes environ, il :
 
 1. crée le groupe de sécurité `bootstrap-sg` (SSH) ;
 2. lance l'instance `bootstrap` (Ubuntu 24.04, `t3.large`, 30 Gio, rôle IAM **`LabInstanceProfile`**) et lui attribue une **adresse IP fixe** (Elastic IP) ;
@@ -155,7 +173,8 @@ Si `bootstrap` existe déjà, le lanceur la redémarre au lieu d'en créer une s
 <details class="tip" markdown>
 <summary><strong>Indice : le lanceur échoue</strong></summary>
 
-* « AWS refuse toujours les identifiants » : le Learner Lab n'est pas démarré (voyant rouge) ou vous avez collé un ancien bloc. Relancez **Start Lab**, recopiez le bloc de l'étape 2, puis relancez le lanceur.
+* « Identifiants introuvables » : le fichier `~/.aws/credentials` n'existe pas ou ne contient pas les 3 lignes `aws_…` sous `[default]`. Refaites l'étape 2. Sous Windows, vérifiez que le Bloc-notes n'a pas ajouté `.txt` au nom : `Get-ChildItem $HOME\.aws`.
+* « AWS refuse les identifiants » : le Learner Lab n'est pas démarré (voyant rouge) ou le fichier contient un ancien bloc. Relancez **Start Lab**, recopiez le nouveau bloc (étape 2), puis relancez le lanceur.
 * « curl trop ancien » : faites les mises à jour du système (Windows 10 version 1803 ou plus récente ; `curl` 7.75 ou plus récent sous Linux / macOS).
 * « `ssh` introuvable » (Windows) : **Paramètres** → **Applications** → **Fonctionnalités facultatives** → ajoutez **Client OpenSSH**.
 * « ne répond pas en SSH » : le réseau de votre entreprise filtre peut-être le port 22 sortant. Essayez depuis un autre réseau (partage de connexion du téléphone).
@@ -385,7 +404,7 @@ La session du Learner Lab dure 4 heures. Quand elle expire, ou le matin après `
 
 ### Étape 1 : Redémarrer le Learner Lab
 
-Sur **AWS Academy** : **Modules** → **Launch AWS Academy Learner Lab** → **Start Lab**. Attendez le voyant **vert**, puis copiez le nouveau bloc **AWS Details** → **AWS CLI** → **Show** (étape 2 de l'exercice 2).
+Sur **AWS Academy** : **Modules** → **Launch AWS Academy Learner Lab** → **Start Lab**. Attendez le voyant **vert**, puis recopiez le nouveau bloc **AWS Details** → **AWS CLI** → **Show** dans `~/.aws/credentials` (étape 2 de l'exercice 2).
 
 ### Étape 2 : Redémarrer `bootstrap`
 
@@ -401,7 +420,7 @@ irm https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/
 curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | bash
 ```
 
-Collez le nouveau bloc quand le lanceur le demande. Résultat attendu : `bootstrap existe déjà (…) : redémarrage`, puis `« ssh bootstrap » fonctionne depuis votre poste`.
+Résultat attendu : `bootstrap existe déjà (…) : redémarrage`, puis `« ssh bootstrap » fonctionne depuis votre poste`.
 
 ### Étape 3 : Redémarrer les nœuds du cluster
 
@@ -436,7 +455,7 @@ Résultat attendu : les 3 nœuds `Ready` (comptez 1 à 2 minutes après le redé
 <details class="tip" markdown>
 <summary><strong>Indice : la reprise échoue</strong></summary>
 
-* **« AWS refuse toujours les identifiants »** : la session n'est pas démarrée ou le bloc collé est ancien. Refaites l'étape 1.
+* **« AWS refuse les identifiants »** : la session n'est pas démarrée ou `~/.aws/credentials` contient l'ancien bloc. Refaites l'étape 1.
 * **Nœuds `NotReady` après 5 minutes** : `ssh bootstrap kubectl get pods -n calico-system`, puis relancez `ssh bootstrap cluster-create`.
 * **Erreur `x509` ou kubeconfig perdu** : refaites la commande `scp` de l'étape 6 de l'exercice 2.
 

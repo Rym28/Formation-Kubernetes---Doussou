@@ -4,8 +4,9 @@
 #
 # N'utilise que des outils intégrés à Windows 10/11 : PowerShell, curl.exe
 # (appels signés à l'API AWS, option --aws-sigv4), ssh et ssh-keygen.
-# Les identifiants sont ceux du Learner Lab (AWS Details > AWS CLI > Show) :
-# le script vous demande de les coller quand ils manquent ou ont expiré.
+# Les identifiants sont lus dans le fichier ~/.aws/credentials (profil
+# [default]), où vous avez enregistré le bloc du Learner Lab
+# (AWS Details > AWS CLI > Show). Aucune saisie dans le terminal.
 #
 #   irm https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.ps1 | iex
 #
@@ -29,7 +30,7 @@ $ProjectTag = 'Kubernetes-Bootstrap'
 $InstanceProfile = 'LabInstanceProfile'
 $RepoUrl = 'https://github.com/Rym28/Formation-Kubernetes---Doussou.git'
 $InstallScript = '/home/ubuntu/formation/labs/01-Installation-Cluster/scripts/bootstrap-ec2.sh'
-$CredFile = Join-Path $HOME '.aws\learner-lab-credentials'
+$CredFile = if ($env:AWS_SHARED_CREDENTIALS_FILE) { $env:AWS_SHARED_CREDENTIALS_FILE } else { Join-Path $HOME '.aws\credentials' }
 $SshDir = Join-Path $HOME '.ssh'
 $Key = Join-Path $SshDir 'bootstrap_ed25519'
 $KnownHosts = Join-Path $SshDir 'known_hosts_bootstrap'
@@ -50,6 +51,9 @@ $script:Cred = $null
 function Read-Credentials {
   if (-not (Test-Path $CredFile)) { return $null }
   $c = [IO.File]::ReadAllText($CredFile)
+  # Seul le profil [default] compte (le fichier peut en contenir d'autres)
+  $m = [regex]::Match($c, '(?ms)^\s*\[default\][^\r\n]*\r?\n(.*?)(?=^\s*\[|\z)')
+  if ($m.Success) { $c = $m.Groups[1].Value }
   $ak = [regex]::Match($c, '(?im)^\s*aws_access_key_id\s*=\s*(\S+)').Groups[1].Value
   $sk = [regex]::Match($c, '(?im)^\s*aws_secret_access_key\s*=\s*(\S+)').Groups[1].Value
   $tk = [regex]::Match($c, '(?im)^\s*aws_session_token\s*=\s*(\S+)').Groups[1].Value
@@ -130,24 +134,14 @@ try {
   # ----------------------------------------------------------------------------
   Write-Step 2 "Identifiants du Learner Lab (région $Region)"
   # ----------------------------------------------------------------------------
-  for ($try = 1; ; $try++) {
-    $script:Cred = Read-Credentials
-    if ($script:Cred -and (Invoke-Ec2 ([ordered]@{ 'Action' = 'DescribeVpcs'; 'Filter.1.Name' = 'is-default'; 'Filter.1.Value.1' = 'true' }) -NoThrow)) { break }
-    if ($try -gt 3) { Stop-Script "AWS refuse toujours les identifiants. Le Learner Lab est-il démarré (voyant vert) ?" }
-    Write-Host ""
-    Write-Host "Identifiants absents ou expirés. Sur la page du Learner Lab (voyant vert) :" -ForegroundColor Yellow
-    Write-Host "  AWS Details > AWS CLI > Show : copiez tout le bloc [default] (3 lignes aws_...)," -ForegroundColor Yellow
-    Write-Host "  collez-le ci-dessous, puis appuyez sur Entrée sur une ligne vide." -ForegroundColor Yellow
-    $lines = @()
-    while ($true) {
-      $l = Read-Host
-      if ([string]::IsNullOrWhiteSpace($l)) { if ($lines.Count -gt 0) { break } else { continue } }
-      $lines += $l.Trim()
-    }
-    New-Item -ItemType Directory -Force (Split-Path $CredFile) | Out-Null
-    [IO.File]::WriteAllText($CredFile, (($lines -join "`n") + "`n"), $Utf8)
+  $script:Cred = Read-Credentials
+  $fix = "Learner Lab démarré (voyant vert) > AWS Details > AWS CLI > Show : copiez le bloc [default]`n" +
+         "  dans $CredFile à la place de l'ancien contenu, enregistrez, puis relancez."
+  if (-not $script:Cred) { Stop-Script "Identifiants introuvables dans $CredFile (profil [default] avec aws_access_key_id, aws_secret_access_key, aws_session_token).`n  $fix" }
+  if (-not (Invoke-Ec2 ([ordered]@{ 'Action' = 'DescribeVpcs'; 'Filter.1.Name' = 'is-default'; 'Filter.1.Value.1' = 'true' }) -NoThrow)) {
+    Stop-Script "AWS refuse les identifiants de $CredFile (expirés : ils changent à chaque Start Lab).`n  $fix"
   }
-  Write-Ok "Identifiants acceptés par AWS."
+  Write-Ok "Identifiants de $CredFile acceptés par AWS."
 
   $vpc = Get-XmlValue (Invoke-Ec2 ([ordered]@{ 'Action' = 'DescribeVpcs'; 'Filter.1.Name' = 'is-default'; 'Filter.1.Value.1' = 'true' })) 'vpcSet/item/vpcId'
   if (-not $vpc) { Stop-Script "Aucun VPC par défaut dans $Region." }
@@ -160,7 +154,7 @@ try {
   # ----------------------------------------------------------------------------
   if ($Destroy) {
     Write-Host "`nATTENTION : l'état Terraform du cluster est sur le disque de bootstrap." -ForegroundColor Yellow
-    Write-Host "Lancez d'abord « ssh bootstrap cluster-destroy -y », sinon les 3 nœuds devront être supprimés à la main." -ForegroundColor Yellow
+    Write-Host "Lancez d'abord « ssh bootstrap cluster-destroy -y », sinon les 3 noeuds devront être supprimés à la main." -ForegroundColor Yellow
     if ($b.Id) {
       Write-Step 3 "Résiliation de $Name ($($b.Id))"
       Invoke-Ec2 ([ordered]@{ 'Action' = 'TerminateInstances'; 'InstanceId.1' = $b.Id }) | Out-Null
