@@ -17,6 +17,7 @@
 #
 # Variables facultatives :
 #   AUTO_CREATE_CLUSTER=0   installe les outils sans créer le cluster
+#   PREPARE_LAB=06          prépare ensuite l'environnement de l'Atelier 06 (lab-prepare.sh)
 # ==============================================================================
 set -euo pipefail
 
@@ -29,6 +30,7 @@ REPO_DIR="${USER_HOME}/formation"
 LAB_DIR="${REPO_DIR}/labs/01-Installation-Cluster"
 K8S_MINOR="v1.30"
 AUTO_CREATE_CLUSTER="${AUTO_CREATE_CLUSTER:-1}"
+PREPARE_LAB="${PREPARE_LAB:-}"
 LOG="/var/log/bootstrap-ec2.log"
 
 exec > >(tee -a "$LOG") 2>&1
@@ -171,6 +173,7 @@ set -euo pipefail
 bash "${LAB_DIR}/scripts/destroy-cluster.sh" "\$@"
 EOF
 chmod 0755 /usr/local/bin/cluster-create /usr/local/bin/cluster-stop /usr/local/bin/cluster-destroy
+bash "${LAB_DIR}/scripts/lab-prepare.sh" --install   # commande lab-prepare
 
 # ------------------------------------------------------------------------------
 step 6 "Vérification des outils et du rôle IAM"
@@ -197,8 +200,14 @@ fi
 step 7 "Création du cluster kubeadm (environ 10 minutes)"
 # ------------------------------------------------------------------------------
 if [ "$AUTO_CREATE_CLUSTER" = "1" ]; then
-  su - "$USER_NAME" -c "cluster-create ${REGION}" \
-    || echo "La création du cluster a échoué : relancez depuis votre poste « ssh bootstrap cluster-create » (étapes déjà faites sautées)."
+  if su - "$USER_NAME" -c "cluster-create ${REGION}"; then
+    if [ -n "$PREPARE_LAB" ]; then
+      su - "$USER_NAME" -c "lab-prepare ${PREPARE_LAB}" \
+        || echo "La préparation de l'Atelier ${PREPARE_LAB} a échoué : relancez depuis votre poste « ssh bootstrap lab-prepare ${PREPARE_LAB} »."
+    fi
+  else
+    echo "La création du cluster a échoué : relancez depuis votre poste « ssh bootstrap cluster-create » (étapes déjà faites sautées)."
+  fi
 else
   echo "Création automatique désactivée : lancez depuis votre poste « ssh bootstrap cluster-create »."
 fi

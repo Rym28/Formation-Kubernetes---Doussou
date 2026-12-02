@@ -13,6 +13,7 @@
 #
 # Options (après « | bash -s -- ») :
 #   --tools-only        installe les outils sans créer le cluster
+#   --lab 06            « usine » : prépare aussi l'environnement de l'Atelier 06
 #   --type <type>       type d'instance (défaut : t3.large)
 #   --region <région>   us-east-1 (défaut) ou us-west-2
 #   --destroy           résilie bootstrap, libère son Elastic IP et supprime son
@@ -26,6 +27,7 @@ set -euo pipefail
 REGION="us-east-1"
 INSTANCE_TYPE="t3.large"
 AUTO_CREATE_CLUSTER=1
+LAB=""
 ACTION="launch"
 NAME="bootstrap"
 SG_NAME="bootstrap-sg"
@@ -42,13 +44,15 @@ SSH_CONFIG="${SSH_DIR}/config"
 while [ $# -gt 0 ]; do
   case "$1" in
     --tools-only) AUTO_CREATE_CLUSTER=0 ;;
+    --lab) LAB="${2:-}"; [ "$LAB" = "06" ] || { echo "--lab : seul l'Atelier 06 est disponible" >&2; exit 1; }; shift ;;
     --type) INSTANCE_TYPE="${2:-}"; shift ;;
     --region) REGION="${2:-}"; shift ;;
     --destroy) ACTION="destroy" ;;
-    *) echo "Option inconnue : $1 (--tools-only, --type, --region, --destroy)" >&2; exit 1 ;;
+    *) echo "Option inconnue : $1 (--tools-only, --lab, --type, --region, --destroy)" >&2; exit 1 ;;
   esac
   shift
 done
+if [ -n "$LAB" ] && [ "$AUTO_CREATE_CLUSTER" = 0 ]; then echo "--lab et --tools-only sont incompatibles." >&2; exit 1; fi
 case "$REGION" in us-east-1 | us-west-2) ;; *) echo "Région non autorisée par le Learner Lab : $REGION" >&2; exit 1 ;; esac
 
 step() { printf '\n\033[36m==> [%s/6] %s\033[0m\n' "$1" "$2"; }
@@ -110,7 +114,9 @@ find_bootstrap() {
 wait_state() { # id état
   local s
   for _ in $(seq 1 90); do
-    s="$(ec2 Action=DescribeInstances InstanceId.1="$1" | xstate)"
+    # Juste après RunInstances, l'API peut répondre « instance ID does not exist »
+    # pendant quelques secondes (cohérence à terme) : on réessaie au lieu d'échouer
+    s="$(ec2 Action=DescribeInstances InstanceId.1="$1" 2>/dev/null | xstate)" || s=""
     [ "$s" = "$2" ] && return 0
     sleep 5
   done
@@ -202,8 +208,8 @@ else
   AMI="$(printf '%s' "$SSM" | sed -n 's/.*"Value":"\(ami-[0-9a-f]*\)".*/\1/p')"
   [ -n "$AMI" ] || die "Image Ubuntu 24.04 introuvable : ${SSM}"
 
-  USER_DATA="$(printf '#!/bin/bash\ngit clone --depth 1 %s /home/ubuntu/formation\nAUTO_CREATE_CLUSTER=%s bash %s\n' \
-    "$REPO_URL" "$AUTO_CREATE_CLUSTER" "$INSTALL_SCRIPT" | base64 | tr -d '\n')"
+  USER_DATA="$(printf '#!/bin/bash\ngit clone --depth 1 %s /home/ubuntu/formation\nAUTO_CREATE_CLUSTER=%s PREPARE_LAB=%s bash %s\n' \
+    "$REPO_URL" "$AUTO_CREATE_CLUSTER" "$LAB" "$INSTALL_SCRIPT" | base64 | tr -d '\n')"
   ID="$(ec2 Action=RunInstances ImageId="$AMI" InstanceType="$INSTANCE_TYPE" MinCount=1 MaxCount=1 \
     SecurityGroupId.1="$SG" IamInstanceProfile.Name="$PROFILE" \
     BlockDeviceMapping.1.DeviceName=/dev/sda1 BlockDeviceMapping.1.Ebs.VolumeSize=30 \
@@ -286,6 +292,7 @@ echo ""
 if [ "$CREATED" -eq 1 ]; then
   if [ "$AUTO_CREATE_CLUSTER" = "1" ]; then
     echo "Installation en cours : outils (3 min) puis cluster kubeadm (environ 10 min)."
+    if [ -n "$LAB" ]; then echo "Puis préparation de l'Atelier ${LAB} (environ 5 min)."; fi
   else
     echo "Installation des outils en cours (3 min), sans cluster."
   fi
@@ -299,5 +306,11 @@ else
   else
     echo "   Dépôt ~/formation non mis à jour (modifications locales ?) : ssh bootstrap \"cd ~/formation && git status\""
   fi
-  echo "Redémarrez le cluster : ssh bootstrap cluster-create"
+  # Commande lab-prepare : ajoutée aux instances créées avant son introduction
+  ssh -n bootstrap "sudo bash ~/formation/labs/01-Installation-Cluster/scripts/lab-prepare.sh --install" 2>/dev/null || true
+  if [ -n "$LAB" ]; then
+    ssh -n bootstrap "cluster-create ${REGION} && lab-prepare ${LAB}" || die "Préparation de l'Atelier ${LAB} interrompue : relancez « ssh bootstrap lab-prepare ${LAB} »."
+  else
+    echo "Redémarrez le cluster : ssh bootstrap cluster-create"
+  fi
 fi

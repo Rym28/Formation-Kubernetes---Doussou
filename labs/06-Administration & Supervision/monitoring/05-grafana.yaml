@@ -8,7 +8,7 @@ data:
     apiVersion: 1
     datasources:
       - name: Prometheus
-        uid: Prometheus          # UID fixe : référencé par dashboard-kubernetes.json
+        uid: Prometheus          # UID fixe : référencé par 06-grafana-dashboard.yaml
         type: prometheus
         access: proxy
         url: http://prometheus.monitoring.svc:9090
@@ -45,6 +45,11 @@ spec:
             value: "admin2026"
           - name: GF_USERS_ALLOW_SIGN_UP
             value: "false"
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: http-grafana
+          periodSeconds: 5
         resources:
           requests:
             cpu: 50m
@@ -55,12 +60,22 @@ spec:
         volumeMounts:
           - name: datasources
             mountPath: /etc/grafana/provisioning/datasources
+          - name: dashboard-provider
+            mountPath: /etc/grafana/provisioning/dashboards
+          - name: dashboards
+            mountPath: /var/lib/grafana-dashboards
           - name: storage
             mountPath: /var/lib/grafana
       volumes:
         - name: datasources
           configMap:
             name: grafana-datasources
+        - name: dashboard-provider
+          configMap:
+            name: grafana-dashboard-provider
+        - name: dashboards
+          configMap:
+            name: grafana-dashboards
         - name: storage
           emptyDir: {}
 ---

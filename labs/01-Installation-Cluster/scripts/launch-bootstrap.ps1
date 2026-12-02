@@ -13,12 +13,15 @@
 # Fin de formation (après « ssh bootstrap cluster-destroy -y ») :
 #   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.ps1))) -Destroy
 #
+# « Usine » (prépare aussi l'environnement de l'Atelier 06) : même commande, avec -Lab 06
+#
 # Relançable : si « bootstrap » existe déjà, elle est redémarrée au lieu
 # d'être recréée. C'est la commande du matin.
 # ==============================================================================
 param(
   [switch]$Destroy,
   [switch]$ToolsOnly,
+  [string]$Lab = '',
   [string]$Type = 't3.large',
   [ValidateSet('us-east-1', 'us-west-2')][string]$Region = 'us-east-1'
 )
@@ -110,8 +113,10 @@ function Get-Bootstrap {
 
 function Wait-State([string]$Id, [string]$Wanted) {
   for ($i = 0; $i -lt 90; $i++) {
-    $x = Invoke-Ec2 ([ordered]@{ 'Action' = 'DescribeInstances'; 'InstanceId.1' = $Id })
-    if ((Get-XmlValue $x 'instancesSet/item/instanceState/name') -eq $Wanted) { return }
+    # Juste après RunInstances, l'API peut répondre « instance ID does not exist »
+    # pendant quelques secondes (cohérence à terme) : on réessaie au lieu d'échouer
+    $x = Invoke-Ec2 ([ordered]@{ 'Action' = 'DescribeInstances'; 'InstanceId.1' = $Id }) -NoThrow
+    if ($x -and (Get-XmlValue $x 'instancesSet/item/instanceState/name') -eq $Wanted) { return }
     Start-Sleep -Seconds 5
   }
   Stop-Script "$Name n'atteint pas l'état $Wanted après 7 minutes."
@@ -119,6 +124,9 @@ function Wait-State([string]$Id, [string]$Wanted) {
 
 function Start-Bootstrap {
 try {
+  if ($Lab -eq '6') { $Lab = '06' }
+  if ($Lab -and $Lab -ne '06') { Stop-Script "-Lab : seul l'Atelier 06 est disponible." }
+  if ($Lab -and $ToolsOnly) { Stop-Script "-Lab et -ToolsOnly sont incompatibles." }
   # ----------------------------------------------------------------------------
   Write-Step 1 "Outils intégrés à Windows (curl.exe, ssh, ssh-keygen)"
   # ----------------------------------------------------------------------------
@@ -205,7 +213,7 @@ try {
     if (-not $ami) { Stop-Script "Image Ubuntu 24.04 introuvable : $ssm" }
 
     $auto = if ($ToolsOnly) { 0 } else { 1 }
-    $userData = "#!/bin/bash`ngit clone --depth 1 $RepoUrl /home/ubuntu/formation`nAUTO_CREATE_CLUSTER=$auto bash $InstallScript`n"
+    $userData = "#!/bin/bash`ngit clone --depth 1 $RepoUrl /home/ubuntu/formation`nAUTO_CREATE_CLUSTER=$auto PREPARE_LAB=$Lab bash $InstallScript`n"
     $x = Invoke-Ec2 ([ordered]@{
         'Action' = 'RunInstances'; 'ImageId' = $ami; 'InstanceType' = $Type; 'MinCount' = '1'; 'MaxCount' = '1'
         'SecurityGroupId.1' = $sg; 'IamInstanceProfile.Name' = $InstanceProfile
@@ -296,6 +304,7 @@ Write-Host ""
 if ($created) {
   if ($ToolsOnly) { Write-Host "Installation des outils en cours (3 min), sans cluster." }
   else { Write-Host "Installation en cours : outils (3 min) puis cluster kubeadm (environ 10 min)." }
+  if ($Lab) { Write-Host "Puis préparation de l'Atelier $Lab (environ 5 min)." }
   Write-Host "Suivi du journal ci-dessous ; il s'arrête seul à la fin (Ctrl+C pour le quitter, l'installation continue) :`n"
   & ssh bootstrap "sed -u '/Instance bootstrap pr/q' < <(sudo tail -n +1 -F /var/log/bootstrap-ec2.log 2>/dev/null)"
 } else {
@@ -303,7 +312,12 @@ if ($created) {
   & ssh -n bootstrap "git -C ~/formation pull --ff-only -q" 2>$null
   if ($LASTEXITCODE -eq 0) { Write-Host "   Dépôt ~/formation de bootstrap mis à jour (git pull)." -ForegroundColor Green }
   else { Write-Host "   Dépôt ~/formation non mis à jour (modifications locales ?) : ssh bootstrap `"cd ~/formation && git status`"" }
-  Write-Host "Redémarrez le cluster : ssh bootstrap cluster-create"
+  # Commande lab-prepare : ajoutée aux instances créées avant son introduction
+  & ssh -n bootstrap "sudo bash ~/formation/labs/01-Installation-Cluster/scripts/lab-prepare.sh --install" 2>$null
+  if ($Lab) {
+    & ssh -n bootstrap "cluster-create $Region && lab-prepare $Lab"
+    if ($LASTEXITCODE -ne 0) { Write-Host "Préparation de l'Atelier $Lab interrompue : relancez « ssh bootstrap lab-prepare $Lab »." -ForegroundColor Red }
+  } else { Write-Host "Redémarrez le cluster : ssh bootstrap cluster-create" }
 }
 }
 
