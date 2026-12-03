@@ -340,6 +340,21 @@ NPD publie ses conditions quelques secondes après son démarrage : relancez la 
 
 ### Étape 2 : Simuler une erreur du noyau sur `k8s-worker-1`
 
+<div class="admonition note" markdown>
+<p class="admonition-title"><strong>Lire les conditions d'un nœud</strong></p>
+
+| Condition | Qui l'écrit ? | Question posée | Valeur normale |
+| :--- | :--- | :--- | :---: |
+| `KernelDeadlock` | **NPD** | Le noyau Linux est-il bloqué ? | `False` |
+| `ReadonlyFilesystem` | **NPD** | Le disque est-il passé en lecture seule ? | `False` |
+| `NetworkUnavailable` | **Calico** (le réseau) | Le réseau des pods est-il indisponible ? | `False` |
+| `MemoryPressure` | **kubelet** | Manque-t-on de mémoire ? | `False` |
+| `DiskPressure` | **kubelet** | Manque-t-on de place disque ? | `False` |
+| `PIDPressure` | **kubelet** | Y a-t-il trop de processus ? | `False` |
+| `Ready` | **kubelet** | Le nœud peut-il accueillir des pods ? | **`True`** |
+
+</div>
+
 `manifests/inject-kernel-err.yaml` lance un pod **privilégié** (accès complet au nœud, réservé à cette simulation) qui écrit une fausse erreur dans le journal du noyau. NPD classe cette erreur en `KernelDeadlock`. `kubectl wait` attend que le pod ait terminé son écriture (statut `Succeeded`) avant de lire les événements :
 
 ```bash
