@@ -57,7 +57,7 @@ flowchart TD
 <div class="admonition tip" markdown>
 <p class="admonition-title"><strong>Mode d'emploi du projet</strong></p>
 
-* **En binôme, 80 minutes**, puis une restitution de 2 minutes par binôme (crash-test en direct).
+* **En binôme, 95 minutes**, puis une restitution de 2 minutes par binôme (crash-test en direct).
 * Chaque exercice est un **cahier des charges** : à vous d'écrire les manifests. Rangez-les dans un dossier `projet/` (`01-socle.yaml`, `02-base.yaml`…).
 * Générez les squelettes avec `--dry-run=client -o yaml`, inspirez-vous des ateliers cités dans les indices, vérifiez avec `kubectl apply --dry-run=server -f`.
 * Les **indices** renvoient vers l'atelier où la notion a été pratiquée ; ils ne donnent pas la solution.
@@ -238,7 +238,7 @@ Déclenchez un Job manuel, lisez son journal, puis relancez l'auto-évaluation d
 
 ## Pour aller plus loin : livrer la production avec Helm
 
-Le chart de l'Atelier 08 déploie déjà le portail. Dans un namespace neuf, `campus-prod-helm`, installez-le avec un fichier `values-prod.yaml` qui fixe `environment: production`, 2 réplicas, le NodePort `30091` et active la sauvegarde. Quels éléments du cahier des charges le chart ne couvre-t-il pas encore (PVC, quotas) ? Comment les y ajouteriez-vous ?
+Le chart de l'Atelier 08 déploie déjà le portail. Dans un namespace neuf, `campus-prod-helm`, installez-le avec un fichier `values-prod.yaml` qui fixe `environment: production`, 2 réplicas et le NodePort `30091`. Quels éléments du cahier des charges le chart ne couvre-t-il pas encore (PVC, quotas, sauvegarde) ? Comment les y ajouteriez-vous ?
 
 ---
 
