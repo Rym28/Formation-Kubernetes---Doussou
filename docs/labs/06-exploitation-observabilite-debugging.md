@@ -199,12 +199,16 @@ Les logs d'un pod **meurent avec lui**. En production, on les recopie hors du cl
 
 ### Étape 3 : Vérifier la configuration reçue par le backend
 
-Vous avez utilisé `kubectl exec` à l'Atelier 02. Vous voulez exécuter `env | grep SPRING` dans un pod du Deployment `campus-backend`.
+Vous avez utilisé `kubectl exec` à l'Atelier 02. La commande suivante exécute `env | grep SPRING` dans un pod du Deployment `campus-backend` :
+
+```bash
+kubectl exec deployment/campus-backend -- sh -c "env | grep SPRING"
+```
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Quelle commande exécute `env | grep SPRING` dans le backend ?
+1. Pourquoi `env | grep SPRING` est-il placé dans `sh -c "…"` ?
 2. Quelle URL de base de données l'application a-t-elle reçue ?
 3. La variable `SPRING_DATASOURCE_PASSWORD` s'affiche-t-elle en clair ? Qu'en concluez-vous sur les droits `exec` ?
 
@@ -213,7 +217,7 @@ Vous avez utilisé `kubectl exec` à l'Atelier 02. Vous voulez exécuter `env | 
 <details class="tip" markdown>
 <summary><strong>Indice : une commande avec un « | » dans le conteneur</strong></summary>
 
-Tout ce qui suit `--` s'exécute dans le conteneur. Le `|` serait interprété par **votre** terminal : encapsulez la commande dans `sh -c "…"`, comme pour `cat /etc/hosts` à l'Atelier 02. On peut viser le Deployment directement (`deployment/campus-backend`) : `kubectl` choisit l'un de ses pods.
+Tout ce qui suit `--` s'exécute dans le conteneur. Le `|` serait interprété par **votre** terminal : `sh -c "…"` le fait exécuter dans le conteneur, comme pour `cat /etc/hosts` à l'Atelier 02. On peut viser le Deployment directement (`deployment/campus-backend`) : `kubectl` choisit l'un de ses pods.
 
 </details>
 
