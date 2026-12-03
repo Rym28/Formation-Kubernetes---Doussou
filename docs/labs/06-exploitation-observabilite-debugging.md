@@ -71,13 +71,13 @@ Le Campus Summer Portal est en production. L'administrateur doit trouver la caus
 **Options A et C** (votre poste, ou CloudShell) : le script s'exécute sur `bootstrap`.
 
 ```bash
-ssh bootstrap "git -C ~/formation pull --ff-only -q; bash ~/formation/labs/06*/installer.sh"
+ssh bootstrap "git -C ~/formation pull --ff-only && bash ~/formation/labs/06*/installer.sh"
 ```
 
 **Option B** (sur `k8s-control`) :
 
 ```bash
-git -C ~/formation pull --ff-only -q; bash ~/labs/06*/installer.sh
+git -C ~/formation pull --ff-only && bash ~/labs/06*/installer.sh
 ```
 
 Résultat attendu :
@@ -101,7 +101,8 @@ cd "labs/06-Administration & Supervision"   # Option B : cd ~/"labs/06-Administr
 <summary><strong>Indice : le script échoue ou le lab est à recommencer</strong></summary>
 
 * « Le cluster ne répond pas » : `ssh bootstrap cluster-create` redémarre le cluster ; relancez ensuite le script.
-* `No such file or directory` : le dépôt n'est pas à jour sur `bootstrap`. Lancez `ssh bootstrap "cd ~/formation && git status"` pour voir ce qui bloque la mise à jour.
+* La mise à jour (`git pull`) échoue et le script ne démarre pas : lancez `ssh bootstrap "cd ~/formation && git status"` pour voir ce qui bloque.
+* `No such file or directory` : `~/formation` ne contient pas ce dépôt. `ssh bootstrap "git -C ~/formation remote get-url origin"` doit se terminer par `Formation-Kubernetes---Doussou.git` ; sinon, remplacez `~/formation` par le bon dossier dans la commande.
 * Relancer le script est sans danger : il ne refait que ce qui manque.
 * Repartir de zéro : ajoutez `--reset` après `installer.sh`. ⚠️ Cette option supprime tout le contenu de `campus-dev`, la pile de supervision de l'atelier et Node Problem Detector.
 
