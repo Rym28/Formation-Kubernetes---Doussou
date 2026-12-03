@@ -463,9 +463,29 @@ kubectl get pods -o custom-columns='POD:.metadata.name,REQUESTS:.spec.containers
 
 ### Étape 3 : Consulter les métriques dans Grafana
 
-Ouvrez **`http://<IP_PUBLIQUE_CONTROL>:30300`** (`control_plane_public_ip` de `terraform output`, la même IP que dans votre kubeconfig ; un NodePort répond sur tous les nœuds) et connectez-vous avec `admin` / `admin2026`. Grafana est déjà relié à Prometheus, et un tableau de bord est chargé.
+Affichez l'adresse du control plane : c'est l'IP à utiliser pour Grafana (Option B : la commande affiche une IP privée ; prenez l'IP publique donnée par `installer.sh`).
+
+```bash
+kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'
+```
+
+Ouvrez **`http://<IP_PUBLIQUE_CONTROL>:30300`** (la même IP, avec le port 30300 ; un NodePort répond sur tous les nœuds) et connectez-vous avec `admin` / `admin2026`. Grafana est déjà relié à Prometheus, et un tableau de bord est chargé.
 
 Ouvrez d'abord le menu **Dashboards** → **Campus Summer Portal - Métriques** : il affiche le CPU et la mémoire de chaque pod de `campus-dev`. Générez un peu d'activité en rechargeant plusieurs fois le portail (`http://<IP_PUBLIQUE_CONTROL>:30088`) et observez les courbes.
+
+Affichez les requêtes enregistrées dans ce tableau de bord (lignes `expr`) :
+
+**Linux / macOS / `bootstrap`**
+
+```bash
+kubectl get configmap grafana-dashboards -n monitoring -o yaml | grep '"expr"'
+```
+
+**Windows (PowerShell)**
+
+```powershell
+kubectl get configmap grafana-dashboards -n monitoring -o yaml | Select-String '"expr"'
+```
 
 Écrivez ensuite vous-même une requête. Ouvrez le menu (**1**), puis **Explore** (**2**) :
 
@@ -486,21 +506,28 @@ sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) b
 
 Cette requête additionne la mémoire utilisée par les conteneurs de `campus-dev`, pod par pod. Le graphique s'affiche sous la requête, une courbe par pod.
 
-**La même chose dans le terminal.** La fonction `promq` envoie une requête à Prometheus et affiche la valeur actuelle. Elle s'écrit en Bash : sous Windows, ouvrez d'abord `ssh bootstrap`.
-
-**Linux / macOS / `bootstrap`**
+**La même requête dans le terminal.** La fonction `promq` envoie une requête à Prometheus et affiche la valeur actuelle. Elle s'écrit en Bash : sous Windows, ouvrez d'abord `ssh bootstrap`. Définissez-la une fois par terminal :
 
 ```bash
 promq() { kubectl exec -n monitoring deployment/prometheus -- promtool query instant http://localhost:9090 "$1"; }
-# Adresse du control plane : la même IP sert pour Grafana (port 30300)
-kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}{"\n"}'
-# Mémoire par pod, puis nombre de courbes
+```
+
+Affichez la mémoire par pod :
+
+```bash
 promq 'sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) by (pod)'
+```
+
+Comptez les courbes :
+
+```bash
 promq 'count(sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) by (pod))'
-# À comparer avec Metrics Server
+```
+
+Comparez avec Metrics Server :
+
+```bash
 kubectl top pods -n campus-dev
-# Les requêtes enregistrées dans le tableau de bord
-kubectl get configmap grafana-dashboards -n monitoring -o yaml | grep '"expr"'
 ```
 
 <div class="admonition question" markdown>
