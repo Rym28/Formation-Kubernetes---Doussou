@@ -1870,7 +1870,7 @@
 <div class="admonition tip">
 <p class="admonition-title"><strong>Mode d'emploi du projet</strong></p>
 <ul>
-<li><strong>En binôme, 80 minutes</strong>, puis une restitution de 2 minutes par binôme (crash-test en direct).</li>
+<li><strong>En binôme, 95 minutes</strong>, puis une restitution de 2 minutes par binôme (crash-test en direct).</li>
 <li>Chaque exercice est un <strong>cahier des charges</strong> : à vous d'écrire les manifests. Rangez-les dans un dossier <code>projet/</code> (<code>01-socle.yaml</code>, <code>02-base.yaml</code>…).</li>
 <li>Générez les squelettes avec <code>--dry-run=client -o yaml</code>, inspirez-vous des ateliers cités dans les indices, vérifiez avec <code>kubectl apply --dry-run=server -f</code>.</li>
 <li>Les <strong>indices</strong> renvoient vers l'atelier où la notion a été pratiquée ; ils ne donnent pas la solution.</li>
@@ -2008,7 +2008,7 @@
 </details>
 <hr />
 <h2 id="pour-aller-plus-loin-livrer-la-production-avec-helm">Pour aller plus loin : livrer la production avec Helm<a class="headerlink" href="#pour-aller-plus-loin-livrer-la-production-avec-helm" title="Permanent link">&para;</a></h2>
-<p>Le chart de l'Atelier 08 déploie déjà le portail. Dans un namespace neuf, <code>campus-prod-helm</code>, installez-le avec un fichier <code>values-prod.yaml</code> qui fixe <code>environment: production</code>, 2 réplicas, le NodePort <code>30091</code> et active la sauvegarde. Quels éléments du cahier des charges le chart ne couvre-t-il pas encore (PVC, quotas) ? Comment les y ajouteriez-vous ?</p>
+<p>Le chart de l'Atelier 08 déploie déjà le portail. Dans un namespace neuf, <code>campus-prod-helm</code>, installez-le avec un fichier <code>values-prod.yaml</code> qui fixe <code>environment: production</code>, 2 réplicas et le NodePort <code>30091</code>. Quels éléments du cahier des charges le chart ne couvre-t-il pas encore (PVC, quotas, sauvegarde) ? Comment les y ajouteriez-vous ?</p>
 <hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
