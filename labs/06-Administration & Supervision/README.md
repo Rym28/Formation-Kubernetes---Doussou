@@ -177,6 +177,18 @@ kubectl get events --sort-by=.metadata.creationTimestamp
 </div>
 
 <details class="tip" markdown>
+<summary><strong>Indice : <code>No resources found</code></strong></summary>
+
+Kubernetes ne conserve les événements qu'**une heure** par défaut : si vos pods sont plus anciens, il n'en reste aucun. Recréez les pods de l'API pour en produire (l'application reste disponible), puis relancez la commande :
+
+```bash
+kubectl rollout restart deployment/campus-backend
+kubectl rollout status deployment/campus-backend --timeout=300s
+```
+
+</details>
+
+<details class="tip" markdown>
 <summary><strong>Indice : des logs qui meurent avec le pod</strong></summary>
 
 Un pod crée successivement les événements `Scheduled` (placé sur un nœud), `Pulled` (image disponible), `Created` puis `Started` (conteneur lancé).
