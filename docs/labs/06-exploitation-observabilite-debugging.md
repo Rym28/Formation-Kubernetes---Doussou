@@ -467,10 +467,40 @@ Ouvrez **`http://<IP_PUBLIQUE_CONTROL>:30300`** (`control_plane_public_ip` de `t
 
 Ouvrez d'abord le menu **Dashboards** → **Campus Summer Portal - Métriques** : il affiche le CPU et la mémoire de chaque pod de `campus-dev`. Générez un peu d'activité en rechargeant plusieurs fois le portail (`http://<IP_PUBLIQUE_CONTROL>:30088`) et observez les courbes.
 
-Écrivez ensuite vous-même une requête. Ouvrez le menu **Explore**, choisissez la source **Prometheus** et exécutez cette requête, qui additionne la mémoire utilisée par les conteneurs de `campus-dev`, pod par pod :
+Écrivez ensuite vous-même une requête. Ouvrez le menu (**1**), puis **Explore** (**2**) :
+
+![Menu de Grafana : Explore](img/grafana-explore-menu.png)
+
+Dans la page **Explore** :
+
+1. choisissez la source **Prometheus** ;
+2. passez en mode **Code** (à droite) ;
+3. collez la requête ci-dessous dans le champ ;
+4. cliquez sur **Run query** (ou `Maj + Entrée`).
 
 ```promql
 sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) by (pod)
+```
+
+![Page Explore : source Prometheus, mode Code, champ de la requête, bouton Run query](img/grafana-explore-requete.png)
+
+Cette requête additionne la mémoire utilisée par les conteneurs de `campus-dev`, pod par pod. Le graphique s'affiche sous la requête, une courbe par pod.
+
+**La même chose dans le terminal.** La fonction `promq` envoie une requête à Prometheus et affiche la valeur actuelle. Elle s'écrit en Bash : sous Windows, ouvrez d'abord `ssh bootstrap`.
+
+**Linux / macOS / `bootstrap`**
+
+```bash
+promq() { kubectl exec -n monitoring deployment/prometheus -- promtool query instant http://localhost:9090 "$1"; }
+# Adresse du control plane : la même IP sert pour Grafana (port 30300)
+kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}{"\n"}'
+# Mémoire par pod, puis nombre de courbes
+promq 'sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) by (pod)'
+promq 'count(sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) by (pod))'
+# À comparer avec Metrics Server
+kubectl top pods -n campus-dev
+# Les requêtes enregistrées dans le tableau de bord
+kubectl get configmap grafana-dashboards -n monitoring -o yaml | grep '"expr"'
 ```
 
 <div class="admonition question" markdown>
