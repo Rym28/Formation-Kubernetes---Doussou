@@ -6,7 +6,7 @@
 * Appliquer une méthode de dépannage, du général au détail, sur 2 incidents classiques : `CrashLoopBackOff` et `OOMKilled`.
 * Détecter une panne du système d'un nœud avec **Node Problem Detector** et retirer ce nœud du service (`kubectl cordon`).
 * Mesurer la consommation avec **Metrics Server** (`kubectl top`), collecter les métriques avec **Prometheus** et les consulter dans **Grafana**.
-* Superviser l'application avec ses propres métriques (PromQL) et construire un tableau de bord **Grafana**.
+* (Optionnel) Superviser l'application avec ses propres métriques (PromQL) et construire un tableau de bord **Grafana**.
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
@@ -549,7 +549,7 @@ kubectl top pods -n campus-dev
 
 ---
 
-## Exercice 5 : Superviser l'application elle-même (30 min)
+## Exercice 5 (optionnel) : Superviser l'application elle-même
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
@@ -558,15 +558,48 @@ La mémoire et le CPU ne disent pas si l'application rend service. L'API du Camp
 
 </div>
 
+<div class="admonition note" markdown>
+<p class="admonition-title"><strong>Exercice optionnel</strong></p>
+
+À faire si vous avez terminé les exercices 1 à 4. Les autres ateliers n'en dépendent pas.
+
+Les commandes `promq` utilisent la fonction définie à l'étape 3 de l'exercice 4, sous Bash (Windows : `ssh bootstrap`). Dans un nouveau terminal, redéfinissez-la :
+
+```bash
+promq() { kubectl exec -n monitoring deployment/prometheus -- promtool query instant http://localhost:9090 "$1"; }
+```
+
+Pour exécuter la même requête dans Grafana, collez dans **Explore** le texte placé **entre les apostrophes**.
+
+</div>
+
 ### Étape 1 : Lister les cibles de Prometheus
 
-Dans Grafana, menu **Explore**, source **Prometheus**, mode **Code**, exécutez (onglet **Table** du résultat) :
+Dans Grafana, menu **Explore**, source **Prometheus**, mode **Code** : écrivez la requête (**1**), cliquez sur **Run query** (**2**), puis lisez le résultat sous le graphique, en **Table** ou en **Raw** (**3**) :
 
 ```promql
 up
 ```
 
-`up` vaut `1` quand la dernière lecture d'une cible a réussi, `0` sinon.
+![Explore : requête up, bouton Run query, choix Table ou Raw](img/grafana-explore-up.png)
+
+`up` vaut `1` quand la dernière lecture d'une cible a réussi, `0` sinon. La même requête dans le terminal :
+
+```bash
+promq 'up'
+```
+
+Comptez les cibles qui correspondent aux nœuds :
+
+```bash
+promq 'count(up{job="kubernetes-nodes-cadvisor"})'
+```
+
+Cherchez l'API parmi les cibles :
+
+```bash
+promq 'up{app="campus-backend"}'
+```
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -578,12 +611,49 @@ up
 
 ### Étape 2 : Déclarer l'API comme cible
 
-Regardez d'abord ce que publie l'API, puis les annotations à lui ajouter (`manifests/backend-metriques.yaml`) :
+Regardez ce que publie l'API :
 
 ```bash
 kubectl get --raw /api/v1/namespaces/campus-dev/services/campus-backend:8080/proxy/actuator/prometheus
+```
+
+Lisez les annotations à lui ajouter :
+
+```bash
+cat manifests/backend-metriques.yaml
+```
+
+Ajoutez-les au Deployment, puis attendez la fin de la mise à jour :
+
+```bash
 kubectl patch deployment campus-backend --patch-file manifests/backend-metriques.yaml
 kubectl rollout status deployment/campus-backend --timeout=300s
+```
+
+Vérifiez les annotations sur les pods :
+
+**Linux / macOS / `bootstrap`**
+
+```bash
+kubectl describe pod -l app=campus-backend | grep prometheus.io
+```
+
+**Windows (PowerShell)**
+
+```powershell
+kubectl describe pod -l app=campus-backend | Select-String prometheus.io
+```
+
+Regardez les ReplicaSets de l'API :
+
+```bash
+kubectl get replicasets -l app=campus-backend
+```
+
+Attendez 30 secondes, puis cherchez de nouveau l'API parmi les cibles :
+
+```bash
+promq 'up{app="campus-backend"}'
 ```
 
 <div class="admonition question" markdown>
@@ -591,77 +661,190 @@ kubectl rollout status deployment/campus-backend --timeout=300s
 
 1. Quelles sont les trois annotations ajoutées, et à quoi sert chacune ?
 2. Pourquoi les pods ont-ils été recréés ?
-3. Exécutez `up{app="campus-backend"}` dans Grafana : combien de cibles voyez-vous, et avec quelle valeur ?
+3. Combien de cibles `campus-backend` voyez-vous maintenant, et avec quelle valeur ?
 
 </div>
 
 <details class="tip" markdown>
-<summary><strong>Indice : la cible n'apparaît pas</strong></summary>
+<summary><strong>Indice : la cible n'apparaît pas, ou vaut 0</strong></summary>
 
-Prometheus lit les cibles toutes les 15 secondes : attendez une demi-minute après la fin du `rollout`, puis relancez la requête. Si elle reste vide, vérifiez que les annotations sont sur le **pod** : `kubectl describe pod -l app=campus-backend`.
+Prometheus lit les cibles toutes les 15 secondes : attendez une demi-minute après la fin du `rollout`, puis relancez la requête.
 
 </details>
 
 ### Étape 3 : Interroger les métriques techniques et métier
 
-Lancez un pod qui appelle l'API en continu, et laissez-le tourner jusqu'à la fin de l'exercice :
+Lancez un pod qui appelle l'API en continu, laissez-le tourner jusqu'à la fin de l'exercice et attendez une minute :
 
 ```bash
 kubectl run charge --image=busybox:1.36 --restart=Never -- sh -c "while true; do wget -q -O /dev/null http://campus-backend:8080/api/dashboard; sleep 0.2; done"
 ```
 
-Attendez une minute, puis exécutez ces requêtes une à une dans **Explore** :
+**Le compteur brut.** Nombre de requêtes reçues depuis le démarrage de chaque pod. Relancez la commande plusieurs fois :
 
-| Ce que l'on cherche | Requête PromQL |
-| :--- | :--- |
-| Requêtes par seconde, par adresse | `sum(rate(http_server_requests_seconds_count{app="campus-backend"}[1m])) by (uri)` |
-| Temps de réponse moyen | `sum(rate(http_server_requests_seconds_sum{app="campus-backend",uri="/api/dashboard"}[1m])) / sum(rate(http_server_requests_seconds_count{app="campus-backend",uri="/api/dashboard"}[1m]))` |
-| Candidatures en attente | `max(campus_pending_applications)` |
-| Connexions ouvertes vers PostgreSQL | `sum(hikaricp_connections{app="campus-backend"}) by (pod)` |
+```bash
+promq 'http_server_requests_seconds_count{app="campus-backend",uri="/api/dashboard"}'
+```
+
+**Les requêtes par seconde**, par adresse :
+
+```bash
+promq 'sum(rate(http_server_requests_seconds_count{app="campus-backend"}[1m])) by (uri)'
+```
+
+Dans Grafana (**Explore**), la même requête donne une courbe par adresse :
+
+![Explore : requêtes par seconde, par adresse](img/grafana-explore-requetes-seconde.png)
+
+**Les requêtes par seconde**, par pod :
+
+```bash
+promq 'sum(rate(http_server_requests_seconds_count{app="campus-backend"}[1m])) by (pod)'
+```
+
+**Le temps de réponse moyen**, en secondes :
+
+```bash
+promq 'sum(rate(http_server_requests_seconds_sum{app="campus-backend",uri="/api/dashboard"}[1m])) / sum(rate(http_server_requests_seconds_count{app="campus-backend",uri="/api/dashboard"}[1m]))'
+```
+
+**Les connexions ouvertes vers PostgreSQL** :
+
+```bash
+promq 'sum(hikaricp_connections{app="campus-backend"}) by (pod)'
+```
+
+**Les candidatures en attente**, de deux façons :
+
+```bash
+promq 'sum(campus_pending_applications)'
+promq 'max(campus_pending_applications)'
+```
+
+Déposez une candidature depuis le portail, ou avec cette commande :
+
+```bash
+kubectl exec charge -- wget -qO- --header 'Content-Type: application/json' --post-data '{"studentName":"Stagiaire","studentEmail":"stagiaire@example.org","track":"Dev","notes":"test","offerId":1}' http://campus-backend:8080/api/applications
+```
+
+Attendez 20 secondes, puis relisez les candidatures en attente et le total des candidatures déposées :
+
+```bash
+promq 'max(campus_pending_applications)'
+promq 'sum(campus_applications_submitted_total)'
+```
+
+**La mémoire de chaque pod de l'API**, en pourcentage de sa limite :
+
+```bash
+promq '100 * sum(container_memory_working_set_bytes{namespace="campus-dev", pod=~"campus-backend.*", container="campus-backend"}) by (pod) / sum(container_spec_memory_limit_bytes{namespace="campus-dev", pod=~"campus-backend.*", container="campus-backend"}) by (pod)'
+```
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. Que calcule `rate(…[1m])` sur un compteur qui ne fait qu'augmenter ?
-2. Les requêtes du pod `charge` sont-elles réparties entre les deux pods de l'API ? Remplacez `by (uri)` par `by (pod)` pour répondre.
-3. Pourquoi `max` et non `sum` pour `campus_pending_applications`, alors que les deux pods la publient ?
-4. Déposez une candidature depuis le portail : quelle métrique change ?
-5. Écrivez la requête qui donne la mémoire utilisée par chaque pod de l'API, en pourcentage de sa limite. Les deux métriques sont `container_memory_working_set_bytes` et `container_spec_memory_limit_bytes`.
+2. Les requêtes du pod `charge` sont-elles réparties entre les deux pods de l'API ?
+3. Pourquoi `sum` et `max` ne donnent-ils pas le même résultat pour `campus_pending_applications` ? Lequel est juste ?
+4. Quelles métriques changent quand une candidature est déposée ?
+5. Quel pourcentage de sa limite mémoire utilise chaque pod de l'API ? Que se passerait-il à 100 % (exercice 2) ?
 
 </div>
 
-<details class="tip" markdown>
-<summary><strong>Indice : diviser deux métriques</strong></summary>
-
-Filtrez les deux métriques de la même façon (`namespace="campus-dev", pod=~"campus-backend.*", container="campus-backend"`), additionnez chacune `by (pod)`, divisez l'une par l'autre, puis multipliez par 100. Une division PromQL n'associe que les séries qui ont les mêmes étiquettes.
-
-</details>
-
 ### Étape 4 : Construire votre tableau de bord
 
-Dans Grafana : **Dashboards** → **New** → **New dashboard** → **Add visualization** → **Prometheus**. Pour chaque panneau, passez la requête en mode **Code**, choisissez la visualisation (en haut à droite), le titre et l'unité (**Standard options** → **Unit**), puis **Apply**. Ajoutez le suivant avec **Add** → **Visualization**.
+Dans Grafana, menu **Dashboards** : cliquez sur **New** (**1**), puis **New dashboard** (**2**).
 
-| Panneau | Visualisation | Requête | Unité |
-| :--- | :--- | :--- | :--- |
-| Pods de l'API disponibles | Stat | `sum(up{app="campus-backend"})` | — |
-| Requêtes par seconde | Time series | la première requête de l'étape 3 | `requests/sec (rps)` |
-| Mémoire de l'API | Gauge | la vôtre (question 5) | `Percent (0-100)` |
-| Candidatures en attente | Stat | `max(campus_pending_applications)` | — |
+![Dashboards : New, New dashboard](img/grafana-nouveau-tableau.png)
 
-Sur le panneau **Pods de l'API disponibles**, réglez les **Thresholds** : rouge par défaut (**Base**), vert à partir de 2. Enregistrez le tableau sous le nom `Campus - <votre prénom>` (icône disquette).
+Cliquez sur **Add visualization**, puis choisissez la source **Prometheus**.
 
-Testez-le : réduisez l'API à un seul pod, observez le panneau, puis revenez à deux. Attendez à chaque fois 30 secondes et actualisez.
+![Bouton Add visualization](img/grafana-ajouter-panneau.png)
+
+Pour chaque panneau du tableau ci-dessous :
+
+1. passez la requête en mode **Code** et collez-la, puis cliquez sur **Run queries** ;
+2. choisissez la visualisation ;
+3. écrivez le titre ; pour l'unité, cherchez `unit` dans **Search options** ;
+4. cliquez sur **Apply**. Ajoutez le panneau suivant avec **Add** → **Visualization**.
+
+![Éditeur de panneau : mode Code, visualisation, titre, Apply](img/grafana-editer-panneau.png)
+
+| Panneau | Visualisation | Unité |
+| :--- | :--- | :--- |
+| Pods de l'API disponibles | Stat | — |
+| Requêtes par seconde | Time series | `requests/sec (rps)` |
+| Mémoire de l'API | Gauge | `Percent (0-100)` |
+| Candidatures en attente | Stat | — |
+
+Pods de l'API disponibles :
+
+```promql
+sum(up{app="campus-backend"})
+```
+
+Requêtes par seconde :
+
+```promql
+sum(rate(http_server_requests_seconds_count{app="campus-backend"}[1m])) by (uri)
+```
+
+Mémoire de l'API (dans **Options**, sous la requête, choisissez **Type** : **Instant**, pour n'afficher que les pods actuels) :
+
+```promql
+100 * sum(container_memory_working_set_bytes{namespace="campus-dev", pod=~"campus-backend.*", container="campus-backend"}) by (pod) / sum(container_spec_memory_limit_bytes{namespace="campus-dev", pod=~"campus-backend.*", container="campus-backend"}) by (pod)
+```
+
+Candidatures en attente :
+
+```promql
+max(campus_pending_applications)
+```
+
+Sur le panneau **Pods de l'API disponibles** (menu **⋮** → **Edit**), cherchez `threshold` (**1**). Ajoutez un seuil si besoin (**2**), mettez **Base** en rouge et `2` en vert (**3**), puis **Apply** (**4**).
+
+![Réglage des seuils](img/grafana-seuils.png)
+
+Choisissez la période **Last 5 minutes** et enregistrez le tableau (icône disquette) sous le nom `Campus - <votre prénom>`. Résultat attendu :
+
+![Tableau de bord attendu : 4 panneaux](img/grafana-tableau-campus.png)
+
+Testez-le. Réduisez l'API à un seul pod, attendez 30 secondes et actualisez Grafana :
 
 ```bash
 kubectl scale deployment campus-backend --replicas=1
+```
+
+Comparez avec le terminal :
+
+```bash
+promq 'sum(up{app="campus-backend"})'
+```
+
+Vérifiez si l'API répond encore :
+
+```bash
+kubectl exec charge -- wget -qO- http://campus-backend:8080/actuator/health
+```
+
+Revenez à deux pods :
+
+```bash
 kubectl scale deployment campus-backend --replicas=2
+kubectl rollout status deployment/campus-backend --timeout=300s
+```
+
+Affichez enfin les volumes utilisés par Grafana :
+
+```bash
+kubectl describe deployment grafana -n monitoring
 ```
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. De quelle couleur est le panneau avec un seul pod ? L'application fonctionne-t-elle encore ?
-2. Grafana stocke vos tableaux dans un volume `emptyDir` : que devient votre tableau si le pod `grafana` est recréé ? Comment celui du Campus, lui, revient-il toujours ?
+2. Dans la section `Volumes`, `storage` est un `EmptyDir` : que devient votre tableau si le pod `grafana` est recréé ? Comment celui du Campus, lui, revient-il toujours ?
 
 </div>
 
@@ -688,5 +871,5 @@ kubectl delete pod charge --grace-period=1
 - [ ] Vous avez déployé Node Problem Detector, constaté la condition `KernelDeadlock=True` et retiré le nœud du service avec `kubectl cordon`, puis l'avez remis en service.
 - [ ] `kubectl top nodes` et `kubectl top pods` affichent la consommation (Metrics Server).
 - [ ] Vous avez retrouvé dans Grafana la mémoire des pods de `campus-dev` (Prometheus), dans le tableau de bord et avec votre requête.
-- [ ] L'API `campus-backend` est une cible de Prometheus (`up{app="campus-backend"}` vaut 1 pour 2 pods) et vous avez interrogé ses métriques métier.
-- [ ] Votre tableau de bord Grafana a 4 panneaux et passe au rouge avec un seul pod.
+- [ ] (Optionnel) L'API `campus-backend` est une cible de Prometheus (`up{app="campus-backend"}` vaut 1 pour 2 pods) et vous avez interrogé ses métriques métier.
+- [ ] (Optionnel) Votre tableau de bord Grafana a 4 panneaux et passe au rouge avec un seul pod.
