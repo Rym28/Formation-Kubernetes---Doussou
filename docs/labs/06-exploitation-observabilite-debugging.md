@@ -446,12 +446,18 @@ kubectl top nodes
 kubectl top pods
 ```
 
+Affichez ensuite la mémoire demandée (`requests`) et la limite (`limits`) écrites dans les manifests, pour comparer :
+
+```bash
+kubectl get pods -o custom-columns='POD:.metadata.name,REQUESTS:.spec.containers[0].resources.requests.memory,LIMITS:.spec.containers[0].resources.limits.memory'
+```
+
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. Dans quelles unités s'affichent le CPU et la mémoire ? Que vaut `250m` ?
 2. Quel pod de `campus-dev` consomme le plus de mémoire ?
-3. Ces valeurs sont-elles celles déclarées dans les manifests, ou la consommation réelle ?
+3. Les valeurs de `kubectl top` sont-elles celles déclarées dans les manifests, ou la consommation réelle ?
 
 </div>
 
