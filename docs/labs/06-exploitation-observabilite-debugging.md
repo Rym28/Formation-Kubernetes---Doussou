@@ -301,14 +301,33 @@ NPD tourne en **DaemonSet** : un controller qui place un pod sur chaque nœud.
 ```bash
 kubectl apply -f npd/npd.yaml
 kubectl rollout status daemonset/node-problem-detector -n kube-system
-kubectl get pods -n kube-system -l app=node-problem-detector -o wide
+# Les pods NPD et leur nœud
+kubectl get pods -n kube-system -l app=node-problem-detector -o custom-columns=POD:.metadata.name,NOEUD:.spec.nodeName
+# Les taints de chaque nœud
+kubectl get nodes -o custom-columns='NOEUD:.metadata.name,TAINTS:.spec.taints[*].key'
+```
+
+Affichez ensuite les conditions de `k8s-worker-1` : la section de sa description, puis les conditions seules.
+
+**Linux / macOS**
+
+```bash
+kubectl describe node k8s-worker-1 | grep -A 12 "Conditions:"
+kubectl get node k8s-worker-1 -o jsonpath='{range .status.conditions[*]}{.type}{"\t"}{.status}{"\n"}{end}'
+```
+
+**Windows (PowerShell)**
+
+```powershell
+kubectl describe node k8s-worker-1 | Select-String "Conditions:" -Context 0,12
+kubectl get node k8s-worker-1 -o custom-columns='CONDITION:.status.conditions[*].type,ETAT:.status.conditions[*].status'
 ```
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. Combien de pods NPD voyez-vous, et sur quels nœuds ? Pourquoi aucun sur `k8s-control` ?
-2. Quelle commande affiche la description du nœud `k8s-worker-1` ? Dans sa section `Conditions`, quelles conditions NPD a-t-il ajoutées, et avec quelle valeur ?
+2. Parmi les conditions de `k8s-worker-1`, lesquelles NPD a-t-il ajoutées, et avec quelle valeur ?
 
 </div>
 
