@@ -1,0 +1,11 @@
+# overlays/staging/service-patch.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  type: NodePort
+  ports:
+  - name: staging
+    port: 80
+    nodePort: 30102

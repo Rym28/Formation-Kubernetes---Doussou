@@ -50,7 +50,8 @@ Dans chaque atelier, vous trouverez des blocs d'indices progressifs pliables :
 | :---: | :--- | :--- |
 | **[Atelier 06](06-exploitation-observabilite-debugging.md)** | **Exploitation, Observabilité & Reverse Debugging** | `kubectl logs` et événements, `kubectl exec`, méthode de dépannage (`CrashLoopBackOff`, `OOMKilled`), Node Problem Detector et `cordon`, Metrics Server, Prometheus et Grafana. |
 | **[Atelier 08](08-helm.md)** | **Helm — Packager et livrer le Campus Summer Portal** | Structure d'un chart (`Chart.yaml`, `values.yaml`, `templates/`), `helm template`, release, `helm install` / `upgrade` / `rollback` / `uninstall`, fichier de valeurs. |
-| **[Atelier 09](09-projet-recapitulatif.md)** | **Projet Récapitulatif — Le Campus Summer Portal en production** | Déploiement autonome en binôme dans `campus-prod` : socle (Secret, ConfigMap, quotas), base persistante, API avec sondes, NodePort, sauvegarde planifiée, auto-évaluation et crash-test. |
+| **[Atelier 09](09-projet-recapitulatif.md)** | **Projet Récapitulatif — Le Campus Summer Portal en production** | Déploiement autonome en binôme dans `campus-prod` : socle (Secret, ConfigMap, quotas), base persistante, API fournie, NodePort, sauvegarde planifiée, auto-évaluation et crash-test. |
+| **[Atelier 10](10-kustomize.md)** | **Kustomize — Une base, trois environnements (bonus)** | Base et overlays `dev`, `staging`, `prod`, patches, `kubectl kustomize`, `kubectl apply -k`. Facultatif, 45 min. |
 
 ---
 

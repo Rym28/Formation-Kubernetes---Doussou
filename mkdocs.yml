@@ -99,6 +99,7 @@ nav:
           - "Atelier 06 : Exploitation, Observabilité & Reverse Debugging": labs/06-exploitation-observabilite-debugging.md
           - "Atelier 08 : Helm — Packager et livrer le Campus Summer Portal": labs/08-helm.md
           - "Atelier 09 : Projet Récapitulatif": labs/09-projet-recapitulatif.md
+          - "Atelier 10 : Kustomize — Une base, trois environnements (bonus)": labs/10-kustomize.md
   - Support de Cours: support-cours.md
   - "Démo : Architecture": demo.md
   - Évaluation des Acquis: evaluation.md

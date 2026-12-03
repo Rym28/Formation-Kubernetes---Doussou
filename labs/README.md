@@ -57,6 +57,7 @@ Bravo ! En cliquant sur cette ampoule, vous découvrez des explications méthodo
 | **[Atelier 06](./06-Administration%20%26%20Supervision/README.md)** | **Exploitation, Observabilité & Reverse Debugging** | `kubectl logs` et événements, `kubectl exec`, méthode de dépannage (`CrashLoopBackOff`, `OOMKilled`), Node Problem Detector et `cordon`, Metrics Server, Prometheus et Grafana. |
 | **[Atelier 08](./08-Helm/README.md)** | **Helm — Packager et livrer le Campus** | Chart, values, release, `helm install` / `upgrade` / `rollback` / `uninstall`, fichier de valeurs. |
 | **[Atelier 09](./09-Projet-Recapitulatif/README.md)** | **Projet Récapitulatif** | Déploiement autonome du Campus dans `campus-prod`, auto-évaluation et crash-test. |
+| **[Atelier 10](./10-Kustomize/README.md)** | **Kustomize — Une base, trois environnements (bonus)** | Base et overlays `dev`, `staging`, `prod`, patches, `kubectl kustomize`, `kubectl apply -k`. Facultatif, 45 min. |
 
 ---
 
