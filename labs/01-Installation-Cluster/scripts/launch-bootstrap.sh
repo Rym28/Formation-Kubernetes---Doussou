@@ -110,7 +110,9 @@ find_bootstrap() {
 wait_state() { # id état
   local s
   for _ in $(seq 1 90); do
-    s="$(ec2 Action=DescribeInstances InstanceId.1="$1" | xstate)"
+    # Juste après RunInstances, l'API peut répondre « instance ID does not exist »
+    # pendant quelques secondes (cohérence à terme) : on réessaie au lieu d'échouer
+    s="$(ec2 Action=DescribeInstances InstanceId.1="$1" 2>/dev/null | xstate)" || s=""
     [ "$s" = "$2" ] && return 0
     sleep 5
   done

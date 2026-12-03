@@ -110,8 +110,10 @@ function Get-Bootstrap {
 
 function Wait-State([string]$Id, [string]$Wanted) {
   for ($i = 0; $i -lt 90; $i++) {
-    $x = Invoke-Ec2 ([ordered]@{ 'Action' = 'DescribeInstances'; 'InstanceId.1' = $Id })
-    if ((Get-XmlValue $x 'instancesSet/item/instanceState/name') -eq $Wanted) { return }
+    # Juste après RunInstances, l'API peut répondre « instance ID does not exist »
+    # pendant quelques secondes (cohérence à terme) : on réessaie au lieu d'échouer
+    $x = Invoke-Ec2 ([ordered]@{ 'Action' = 'DescribeInstances'; 'InstanceId.1' = $Id }) -NoThrow
+    if ($x -and (Get-XmlValue $x 'instancesSet/item/instanceState/name') -eq $Wanted) { return }
     Start-Sleep -Seconds 5
   }
   Stop-Script "$Name n'atteint pas l'état $Wanted après 7 minutes."

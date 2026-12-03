@@ -6,6 +6,7 @@
 * Appliquer une méthode de dépannage, du général au détail, sur 2 incidents classiques : `CrashLoopBackOff` et `OOMKilled`.
 * Détecter une panne du système d'un nœud avec **Node Problem Detector** et retirer ce nœud du service (`kubectl cordon`).
 * Mesurer la consommation avec **Metrics Server** (`kubectl top`), collecter les métriques avec **Prometheus** et les consulter dans **Grafana**.
+* Superviser l'application avec ses propres métriques (PromQL) et construire un tableau de bord **Grafana**.
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
@@ -61,6 +62,53 @@ Le Campus Summer Portal est en production. L'administrateur doit trouver la caus
 
 ## Étape 0 : Préparer l'environnement
 
+**Prérequis :** le cluster de l'Atelier 01 est installé et démarré (`kubectl get nodes` affiche 3 nœuds `Ready`). Rien d'autre : un script installe tout ce dont l'atelier a besoin.
+
+### Voie rapide : le script d'installation
+
+`installer.sh` installe l'application et la pile de supervision (Metrics Server, Prometheus, Grafana et son tableau de bord), attend que tout fonctionne, puis affiche les adresses. Comptez 2 à 5 minutes.
+
+**Options A et C** (votre poste, ou CloudShell) : le script s'exécute sur `bootstrap`.
+
+```bash
+ssh bootstrap "git -C ~/formation pull --ff-only -q; bash ~/formation/labs/06*/installer.sh"
+```
+
+**Option B** (sur `k8s-control`) :
+
+```bash
+git -C ~/formation pull --ff-only -q; bash ~/labs/06*/installer.sh
+```
+
+Résultat attendu :
+
+```text
+==> Atelier 06 prêt en … s
+
+  Portail : http://<IP_PUBLIQUE_CONTROL>:30088
+  Grafana : http://<IP_PUBLIQUE_CONTROL>:30300   (admin / admin2026)
+            Dashboards > Campus Summer Portal - Métriques
+```
+
+Sélectionnez ensuite le namespace là où vous tapez vos commandes `kubectl` (inutile là où le script s'est exécuté), placez-vous dans le dossier du lab, puis passez à l'**exercice 1** :
+
+```bash
+kubectl config set-context --current --namespace=campus-dev
+cd "labs/06-Administration & Supervision"   # Option B : cd ~/"labs/06-Administration & Supervision"
+```
+
+<details class="tip" markdown>
+<summary><strong>Indice : le script échoue ou le lab est à recommencer</strong></summary>
+
+* « Le cluster ne répond pas » : `ssh bootstrap cluster-create` redémarre le cluster ; relancez ensuite le script.
+* `No such file or directory` : le dépôt n'est pas à jour sur `bootstrap`. Lancez `ssh bootstrap "cd ~/formation && git status"` pour voir ce qui bloque la mise à jour.
+* Relancer le script est sans danger : il ne refait que ce qui manque.
+* Repartir de zéro : ajoutez `--reset` après `installer.sh`. ⚠️ Cette option supprime tout le contenu de `campus-dev`, la pile de supervision de l'atelier et Node Problem Detector.
+
+</details>
+
+### Voie manuelle : les commandes une à une
+
 Le dossier `starter/` du lab installe l'application complète, dans l'état de fin de l'Atelier 07 (réalisé avant celui-ci) :
 
 | Fichier | Contenu |
@@ -105,7 +153,7 @@ Placez-vous ensuite dans le dossier du lab, qui contient les fichiers `manifests
 Lancez enfin **dès maintenant** la pile de supervision de l'exercice 4. Elle télécharge ses images et démarre pendant que vous faites les exercices 1 à 3. Inutile d'attendre : passez directement à l'exercice 1.
 
 ```bash
-kubectl apply -f monitoring/00-namespace.yaml -f monitoring/01-metrics-server.yaml -f monitoring/04-prometheus.yaml -f monitoring/05-grafana.yaml
+kubectl apply -f monitoring/00-namespace.yaml -f monitoring/01-metrics-server.yaml -f monitoring/04-prometheus.yaml -f monitoring/05-grafana.yaml -f monitoring/06-grafana-dashboard.yaml
 ```
 
 ---
@@ -232,7 +280,7 @@ Au bout d'une minute environ, les deux pods affichent `CrashLoopBackOff` : ils r
 3. Que signifie un `Exit Code` différent de 0 ? Qui a tué le processus de `oom-victim` ?
 4. Quelle commande affiche le message écrit par le conteneur de `crash-app` **qui a planté** ? Quel est ce message ?
 5. Proposez deux corrections possibles pour `oom-victim`.
-6. Supprimez les deux pods. Vous retrouverez les logs de `crash-app` à l'exercice 4, après sa suppression.
+6. Supprimez les deux pods. Vous retrouverez la trace de `crash-app` dans Grafana à l'exercice 4, après sa suppression (`oom-victim` est tué trop vite pour être toujours mesuré).
 
 </div>
 
@@ -341,7 +389,7 @@ Pour suivre un cluster en continu, il faut collecter régulièrement les **métr
 
 ### Étape 1 : Vérifier la pile de supervision
 
-Vous avez lancé la pile à l'étape 0 : elle tourne depuis le début du lab. Tous les outils sont placés dans le namespace `monitoring`, sauf Metrics Server, qui rejoint les composants système dans `kube-system` :
+La pile a été lancée à l'étape 0 : elle tourne depuis le début du lab. Tous les outils sont placés dans le namespace `monitoring`, sauf Metrics Server, qui rejoint les composants système dans `kube-system` :
 
 ```bash
 kubectl get pods -n monitoring -o wide
@@ -359,7 +407,7 @@ kubectl get pods -n kube-system -l k8s-app=metrics-server
 <details class="tip" markdown>
 <summary><strong>Indice : aucun pod dans <code>monitoring</code></strong></summary>
 
-Vous avez sauté la dernière commande de l'étape 0 : lancez-la maintenant et attendez que les pods soient `Running` (1 à 2 minutes).
+L'étape 0 n'a pas été terminée : relancez `installer.sh`, ou la dernière commande de la voie manuelle, et attendez que les pods soient `Running` (1 à 2 minutes).
 
 </details>
 
@@ -383,7 +431,11 @@ kubectl top pods
 
 ### Étape 3 : Consulter les métriques dans Grafana
 
-Ouvrez **`http://<IP_PUBLIQUE_CONTROL>:30300`** (`control_plane_public_ip` de `terraform output`, la même IP que dans votre kubeconfig ; un NodePort répond sur tous les nœuds) et connectez-vous avec `admin` / `admin2026`. Grafana est déjà relié à Prometheus. Ouvrez le menu **Explore**, choisissez la source **Prometheus** et exécutez cette requête, qui additionne la mémoire utilisée par les conteneurs de `campus-dev`, pod par pod :
+Ouvrez **`http://<IP_PUBLIQUE_CONTROL>:30300`** (`control_plane_public_ip` de `terraform output`, la même IP que dans votre kubeconfig ; un NodePort répond sur tous les nœuds) et connectez-vous avec `admin` / `admin2026`. Grafana est déjà relié à Prometheus, et un tableau de bord est chargé.
+
+Ouvrez d'abord le menu **Dashboards** → **Campus Summer Portal - Métriques** : il affiche le CPU et la mémoire de chaque pod de `campus-dev`. Générez un peu d'activité en rechargeant plusieurs fois le portail (`http://<IP_PUBLIQUE_CONTROL>:30088`) et observez les courbes.
+
+Écrivez ensuite vous-même une requête. Ouvrez le menu **Explore**, choisissez la source **Prometheus** et exécutez cette requête, qui additionne la mémoire utilisée par les conteneurs de `campus-dev`, pod par pod :
 
 ```promql
 sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) by (pod)
@@ -394,6 +446,7 @@ sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) b
 
 1. Combien de courbes affiche la requête Prometheus ? Retrouvez-vous l'ordre de grandeur de `kubectl top pods` ?
 2. Contrairement à `kubectl top`, que permet Prometheus en plus ? Élargissez la période affichée (en haut à droite) pour répondre.
+3. Dans le tableau de bord, ouvrez le menu du panneau mémoire (**⋮** → **Edit**) : quelle requête utilise-t-il ? La reconnaissez-vous ? Quittez sans enregistrer.
 
 </div>
 
@@ -401,9 +454,140 @@ sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) b
 <summary><strong>Indice : Grafana ne s'affiche pas</strong></summary>
 
 * Utilisez l'IP **publique** du control plane : c'est une Elastic IP, fixe d'une session AWS à l'autre. Celles des workers changent à chaque redémarrage, et `terraform output` peut alors afficher d'anciennes valeurs.
-* Si le port 30300 est filtré par votre réseau d'entreprise (Option A) : `kubectl port-forward svc/grafana 3000:3000 -n monitoring`, puis `http://localhost:3000`. En Option C, faites passer Grafana par le port 80 de `bootstrap` (`-n monitoring svc/grafana 80:3000`) : étape 3 de l'exercice 3 de l'[Atelier 01bis](../01bis-Installation-Cluster-CloudShell/README.md).
+* Si le port 30300 est filtré par votre réseau d'entreprise (Option A) : `kubectl port-forward svc/grafana 3000:3000 -n monitoring`, puis `http://localhost:3000`. Sans `kubectl` sur le poste : `ssh -L 3000:<IP_PUBLIQUE_CONTROL>:30300 bootstrap`, puis la même adresse. En Option C, faites passer Grafana par le port 80 de `bootstrap` (`-n monitoring svc/grafana 80:3000`) : étape 3 de l'exercice 3 de l'[Atelier 01bis](../01bis-Installation-Cluster-CloudShell/README.md).
 
 </details>
+
+---
+
+## Exercice 5 : Superviser l'application elle-même (30 min)
+
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+
+La mémoire et le CPU ne disent pas si l'application rend service. L'API du Campus publie ses propres métriques sur `/actuator/prometheus` : requêtes reçues, temps de réponse, candidatures. Prometheus fonctionne en **pull** : il vient lire chaque **cible** (*target*) toutes les 15 secondes. Les **annotations** d'un pod lui indiquent quoi lire.
+
+</div>
+
+### Étape 1 : Lister les cibles de Prometheus
+
+Dans Grafana, menu **Explore**, source **Prometheus**, mode **Code**, exécutez (onglet **Table** du résultat) :
+
+```promql
+up
+```
+
+`up` vaut `1` quand la dernière lecture d'une cible a réussi, `0` sinon.
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Combien de cibles porte le `job` `kubernetes-nodes-cadvisor` ? Pourquoi ce nombre ?
+2. L'API `campus-backend` fait-elle partie des cibles ?
+
+</div>
+
+### Étape 2 : Déclarer l'API comme cible
+
+Regardez d'abord ce que publie l'API, puis les annotations à lui ajouter (`manifests/backend-metriques.yaml`) :
+
+```bash
+kubectl get --raw /api/v1/namespaces/campus-dev/services/campus-backend:8080/proxy/actuator/prometheus
+kubectl patch deployment campus-backend --patch-file manifests/backend-metriques.yaml
+kubectl rollout status deployment/campus-backend --timeout=300s
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Quelles sont les trois annotations ajoutées, et à quoi sert chacune ?
+2. Pourquoi les pods ont-ils été recréés ?
+3. Exécutez `up{app="campus-backend"}` dans Grafana : combien de cibles voyez-vous, et avec quelle valeur ?
+
+</div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : la cible n'apparaît pas</strong></summary>
+
+Prometheus lit les cibles toutes les 15 secondes : attendez une demi-minute après la fin du `rollout`, puis relancez la requête. Si elle reste vide, vérifiez que les annotations sont sur le **pod** : `kubectl describe pod -l app=campus-backend`.
+
+</details>
+
+### Étape 3 : Interroger les métriques techniques et métier
+
+Lancez un pod qui appelle l'API en continu, et laissez-le tourner jusqu'à la fin de l'exercice :
+
+```bash
+kubectl run charge --image=busybox:1.36 --restart=Never -- sh -c "while true; do wget -q -O /dev/null http://campus-backend:8080/api/dashboard; sleep 0.2; done"
+```
+
+Attendez une minute, puis exécutez ces requêtes une à une dans **Explore** :
+
+| Ce que l'on cherche | Requête PromQL |
+| :--- | :--- |
+| Requêtes par seconde, par adresse | `sum(rate(http_server_requests_seconds_count{app="campus-backend"}[1m])) by (uri)` |
+| Temps de réponse moyen | `sum(rate(http_server_requests_seconds_sum{app="campus-backend",uri="/api/dashboard"}[1m])) / sum(rate(http_server_requests_seconds_count{app="campus-backend",uri="/api/dashboard"}[1m]))` |
+| Candidatures en attente | `max(campus_pending_applications)` |
+| Connexions ouvertes vers PostgreSQL | `sum(hikaricp_connections{app="campus-backend"}) by (pod)` |
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Que calcule `rate(…[1m])` sur un compteur qui ne fait qu'augmenter ?
+2. Les requêtes du pod `charge` sont-elles réparties entre les deux pods de l'API ? Remplacez `by (uri)` par `by (pod)` pour répondre.
+3. Pourquoi `max` et non `sum` pour `campus_pending_applications`, alors que les deux pods la publient ?
+4. Déposez une candidature depuis le portail : quelle métrique change ?
+5. Écrivez la requête qui donne la mémoire utilisée par chaque pod de l'API, en pourcentage de sa limite. Les deux métriques sont `container_memory_working_set_bytes` et `container_spec_memory_limit_bytes`.
+
+</div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : diviser deux métriques</strong></summary>
+
+Filtrez les deux métriques de la même façon (`namespace="campus-dev", pod=~"campus-backend.*", container="campus-backend"`), additionnez chacune `by (pod)`, divisez l'une par l'autre, puis multipliez par 100. Une division PromQL n'associe que les séries qui ont les mêmes étiquettes.
+
+</details>
+
+### Étape 4 : Construire votre tableau de bord
+
+Dans Grafana : **Dashboards** → **New** → **New dashboard** → **Add visualization** → **Prometheus**. Pour chaque panneau, passez la requête en mode **Code**, choisissez la visualisation (en haut à droite), le titre et l'unité (**Standard options** → **Unit**), puis **Apply**. Ajoutez le suivant avec **Add** → **Visualization**.
+
+| Panneau | Visualisation | Requête | Unité |
+| :--- | :--- | :--- | :--- |
+| Pods de l'API disponibles | Stat | `sum(up{app="campus-backend"})` | — |
+| Requêtes par seconde | Time series | la première requête de l'étape 3 | `requests/sec (rps)` |
+| Mémoire de l'API | Gauge | la vôtre (question 5) | `Percent (0-100)` |
+| Candidatures en attente | Stat | `max(campus_pending_applications)` | — |
+
+Sur le panneau **Pods de l'API disponibles**, réglez les **Thresholds** : rouge par défaut (**Base**), vert à partir de 2. Enregistrez le tableau sous le nom `Campus - <votre prénom>` (icône disquette).
+
+Testez-le : réduisez l'API à un seul pod, observez le panneau, puis revenez à deux. Attendez à chaque fois 30 secondes et actualisez.
+
+```bash
+kubectl scale deployment campus-backend --replicas=1
+kubectl scale deployment campus-backend --replicas=2
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. De quelle couleur est le panneau avec un seul pod ? L'application fonctionne-t-elle encore ?
+2. Grafana stocke vos tableaux dans un volume `emptyDir` : que devient votre tableau si le pod `grafana` est recréé ? Comment celui du Campus, lui, revient-il toujours ?
+
+</div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : un tableau qui survit au pod</strong></summary>
+
+Regardez `monitoring/06-grafana-dashboard.yaml` et les volumes de `monitoring/05-grafana.yaml`. Votre tableau s'exporte en JSON avec **Share** → **Export**.
+
+</details>
+
+Arrêtez la charge :
+
+```bash
+kubectl delete pod charge --grace-period=1
+```
 
 ---
 
@@ -414,4 +598,6 @@ sum(container_memory_working_set_bytes{namespace="campus-dev", container!=""}) b
 - [ ] Vous avez diagnostiqué `CrashLoopBackOff` (`Exit Code`) et `OOMKilled` (`Reason`), en suivant la méthode get → describe → logs → exec → nœud.
 - [ ] Vous avez déployé Node Problem Detector, constaté la condition `KernelDeadlock=True` et retiré le nœud du service avec `kubectl cordon`, puis l'avez remis en service.
 - [ ] `kubectl top nodes` et `kubectl top pods` affichent la consommation (Metrics Server).
-- [ ] Vous avez retrouvé dans Grafana la mémoire des pods de `campus-dev` (Prometheus).
+- [ ] Vous avez retrouvé dans Grafana la mémoire des pods de `campus-dev` (Prometheus), dans le tableau de bord et avec votre requête.
+- [ ] L'API `campus-backend` est une cible de Prometheus (`up{app="campus-backend"}` vaut 1 pour 2 pods) et vous avez interrogé ses métriques métier.
+- [ ] Votre tableau de bord Grafana a 4 panneaux et passe au rouge avec un seul pod.
