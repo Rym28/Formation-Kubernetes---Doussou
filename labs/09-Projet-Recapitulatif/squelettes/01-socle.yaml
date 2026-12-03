@@ -1,0 +1,42 @@
+# Exercice 1 : le socle de production. Remplacez chaque ____ (6 trous).
+# Le Secret n'est pas ici : un mot de passe ne va jamais dans un fichier versionné.
+apiVersion: v1
+kind: ____                        # quel objet stocke une configuration NON sensible ?
+metadata:
+  name: prod-backend-config
+  namespace: campus-prod
+data:
+  SPRING_PROFILES_ACTIVE: production
+  SERVER_PORT: "8080"             # pourquoi des guillemets ? enlevez-les pour voir
+  LOGGING_LEVEL_COM_OKDLAB: INFO
+  JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75"
+---
+# Plafond de TOUT le namespace
+apiVersion: v1
+kind: ____                        # quel objet plafonne le total d'un namespace ?
+metadata:
+  name: prod-quota
+  namespace: campus-prod
+spec:
+  hard:
+    pods: "____"
+    requests.cpu: "2"
+    requests.memory: 2Gi
+    limits.cpu: "____"
+    limits.memory: 4Gi
+---
+# Valeurs données aux conteneurs qui ne déclarent rien
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: prod-limits
+  namespace: campus-prod
+spec:
+  limits:
+  - type: Container
+    ____:                         # les limits par défaut (kubectl explain limitrange.spec.limits)
+      cpu: 200m
+      memory: 256Mi
+    ____:                         # les requests par défaut
+      cpu: 50m
+      memory: 64Mi

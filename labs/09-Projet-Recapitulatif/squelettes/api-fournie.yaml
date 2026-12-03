@@ -1,0 +1,74 @@
+# API du Campus, fournie : rien à compléter, à appliquer à la fin de l'exercice 2.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-backend
+  namespace: campus-prod
+  labels:
+    app: campus-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: campus-backend
+  template:
+    metadata:
+      labels:
+        app: campus-backend
+    spec:
+      containers:
+      - name: campus-backend
+        image: regaieg/campus:backend-1.0.0
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: prod-backend-config
+        env:
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:postgresql://postgres:5432/campus
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: prod-db-credentials
+              key: POSTGRES_USER
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: prod-db-credentials
+              key: POSTGRES_PASSWORD
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          periodSeconds: 5
+          failureThreshold: 60
+        readinessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8080
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          periodSeconds: 10
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 800m
+            memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-backend
+  namespace: campus-prod
+spec:
+  selector:
+    app: campus-backend
+  ports:
+  - port: 8080
+    targetPort: 8080

@@ -1,14 +1,14 @@
 # Atelier 09 : Projet Récapitulatif — Le Campus Summer Portal en production
 
 ### Objectifs Pédagogiques :
-* **Concevoir et déployer en autonomie** l'architecture complète du Campus Summer Portal (frontend, API, base) dans un namespace de production.
-* **Réinvestir** les acquis des 3 jours : ConfigMap et Secret, PVC dynamique, quotas, sondes, Service NodePort, CronJob.
-* **Valider** le déploiement par un script d'auto-évaluation, puis **prouver** sa résilience par un crash-test en direct.
+* **Déployer** le Campus Summer Portal dans un namespace de production : base et frontend à partir de squelettes à compléter, API fournie.
+* **Réinvestir** les acquis des 3 jours : ConfigMap et Secret, PVC dynamique, quotas, Service NodePort, CronJob.
+* **Valider** chaque exercice avec un script d'auto-évaluation, puis **prouver** la résilience du portail par un crash-test en direct.
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Compatibilité OS</strong></p>
 
-Vous écrivez vos manifests dans votre éditeur et les appliquez avec `kubectl apply -f` : c'est **identique** sous Windows (PowerShell), Linux et macOS. Seul le script d'auto-évaluation demande **Bash** : Git Bash ou WSL sur votre poste, ou le terminal ouvert par `ssh bootstrap`.
+Vous complétez des fichiers YAML dans votre éditeur et les appliquez avec `kubectl apply -f` : les commandes sont **identiques** sous Windows (PowerShell), Linux et macOS. Le script d'auto-évaluation existe en deux versions (PowerShell et Bash).
 
 </div>
 
@@ -35,14 +35,14 @@ Ce projet se déroule dans **`campus-prod`**, et non dans `campus-dev`. Vos mani
 
 ## Contexte Métier
 
-Les candidatures pour les stages d'été ouvrent lundi. La direction du numérique vous confie la mise en production du **Campus Summer Portal** : une architecture à trois niveaux, isolée dans son namespace, plafonnée en ressources, sauvegardée chaque nuit et capable de survivre à la perte de sa base.
+Les candidatures pour les stages d'été ouvrent **lundi**. La direction du numérique vous confie la mise en production du **Campus Summer Portal** : trois niveaux, isolés dans leur namespace, plafonnés en ressources, sauvegardés chaque nuit et capables de survivre à la perte de la base.
 
 ```mermaid
 flowchart TD
     User["Navigateur"] -->|NodePort 30089| FESvc["Service campus-frontend-svc<br/>(NodePort 30089)"]
     FESvc --> FE["campus-frontend<br/>(2 réplicas)"]
     FE -->|HTTP 8080| BESvc["Service campus-backend<br/>(ClusterIP 8080)"]
-    BESvc --> BE["campus-backend<br/>(2 réplicas, sondes)"]
+    BESvc --> BE["campus-backend, fourni<br/>(2 réplicas)"]
     BE -->|TCP 5432| DBSvc["Service postgres<br/>(ClusterIP 5432)"]
     DBSvc --> DB["campus-postgres<br/>(PVC 1 Gio)"]
     CJ["CronJob campus-sauvegarde"] -->|TCP 5432| DBSvc
@@ -55,18 +55,42 @@ flowchart TD
 ```
 
 <div class="admonition tip" markdown>
-<p class="admonition-title"><strong>Mode d'emploi du projet</strong></p>
+<p class="admonition-title"><strong>Mode d'emploi : complétez, appliquez, vérifiez</strong></p>
 
-* **En binôme, 95 minutes**, puis une restitution de 2 minutes par binôme (crash-test en direct).
-* Chaque exercice est un **cahier des charges** : à vous d'écrire les manifests. Rangez-les dans un dossier `projet/` (`01-socle.yaml`, `02-base.yaml`…).
-* Générez les squelettes avec `--dry-run=client -o yaml`, inspirez-vous des ateliers cités dans les indices, vérifiez avec `kubectl apply --dry-run=server -f`.
-* Les **indices** renvoient vers l'atelier où la notion a été pratiquée ; ils ne donnent pas la solution.
+* **En binôme, 60 minutes maximum**, puis 2 minutes de restitution (crash-test en direct). Alternez le clavier à chaque exercice.
+* Chaque exercice a son **squelette** : remplacez les `____`, en vous aidant des commentaires. **Le guidage diminue** d'un exercice à l'autre.
+* Toujours la même boucle : **compléter → appliquer → vérifier**. Chaque `KO` affiche une piste.
+* Bloqués plus de 5 minutes ? Ouvrez **un** indice à la fois : le premier fait réfléchir, le dernier montre presque tout.
+
+| Exercice | Mission | Durée | Points |
+| :--- | :--- | ---: | ---: |
+| 0 | Préparer la copie de travail | 3 min | – |
+| 1 | Le socle : Secret, ConfigMap, quotas | 12 min | 6 |
+| 2 | La base persistante (et l'API fournie) | 17 min | 6 |
+| 3 | Le frontend et le crash-test | 16 min | 4 |
+| 4 | La sauvegarde de nuit | 12 min | 3 |
+| | **Objectif** | **60 min** | **19** |
+
+Les défis sont facultatifs et hors chronomètre.
 
 </div>
 
+### Étape 0 : Préparer votre copie de travail
+
+Depuis la racine du dépôt (si le dossier `squelettes` est absent, lancez d'abord `git pull`) :
+
+**Votre poste**
+
+```bash
+cd labs/09-Projet-Recapitulatif
+cp -r squelettes projet
+```
+
+Travaillez **uniquement dans `projet/`** : vous pourrez toujours reprendre un squelette d'origine. Gardez ce terminal : toutes les commandes suivantes partent de ce dossier.
+
 ---
 
-## Exercice 1 : Isoler et configurer l'environnement de production
+## Exercice 1 : Isoler et configurer la production
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
@@ -75,24 +99,76 @@ Vous savez préparer un namespace de production : configuration externalisée, i
 
 </div>
 
-### Étape 1 : Créer le namespace, le Secret et le ConfigMap
+### Étape 1 : Créer le namespace et le Secret
 
-1. Namespace `campus-prod`.
-2. Secret `prod-db-credentials` : `POSTGRES_DB=campus`, `POSTGRES_USER=campus`, `POSTGRES_PASSWORD=ProductionSecretKey2026!`. Il ne doit pas figurer dans un fichier versionné.
-3. ConfigMap `prod-backend-config` : `SPRING_PROFILES_ACTIVE=production`, `SERVER_PORT=8080`, `LOGGING_LEVEL_COM_OKDLAB=INFO`, `JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=75`.
+Créez **vous-mêmes**, en ligne de commande :
 
-### Étape 2 : Plafonner les ressources du namespace
-
-1. ResourceQuota `prod-quota` : 8 pods au maximum ; `requests.cpu: 2`, `requests.memory: 2Gi` ; `limits.cpu: 4`, `limits.memory: 4Gi`.
-2. LimitRange `prod-limits` (type `Container`) : `default` = `cpu: 200m`, `memory: 256Mi` ; `defaultRequest` = `cpu: 50m`, `memory: 64Mi`.
+1. le namespace `campus-prod` ;
+2. le Secret `prod-db-credentials`, de type `generic`, avec trois clés : `POSTGRES_DB=campus`, `POSTGRES_USER=campus`, `POSTGRES_PASSWORD=ProductionSecretKey2026!`.
 
 <details class="tip" markdown>
-<summary><strong>Indice : où retrouver ces objets ?</strong></summary>
+<summary><strong>Indice : la forme de la commande</strong></summary>
 
-* Secret et ConfigMap : Atelier 05, exercices 1 et 2 (`kubectl create … --dry-run=client -o yaml`).
-* ResourceQuota et LimitRange : Atelier 07, exercice 1. Pourquoi le LimitRange est-il indispensable dès qu'un quota porte sur les `requests` et les `limits` ?
+Complétez (gardez les apostrophes autour du mot de passe : le `!` est spécial en Bash) :
+
+```bash
+kubectl create ____ campus-prod
+kubectl create secret ____ prod-db-credentials -n ____ --from-literal=POSTGRES_DB=campus --from-literal=____ --from-literal='POSTGRES_PASSWORD=ProductionSecretKey2026!'
+```
 
 </details>
+
+### Étape 2 : Compléter et appliquer le socle
+
+Complétez `projet/01-socle.yaml` (6 trous). Cahier des charges : **8 pods** au maximum ; `limits.cpu` total : **4** ; par défaut, un conteneur reçoit **50m / 64Mi** de requests et **200m / 256Mi** de limits.
+
+**Votre poste**
+
+```bash
+kubectl apply --dry-run=server -f projet/01-socle.yaml
+kubectl apply -f projet/01-socle.yaml
+```
+
+<details class="tip" markdown>
+<summary><strong>Indice : 1. se poser les bonnes questions</strong></summary>
+
+* Configuration **non sensible** ou mot de passe : deux objets différents (Atelier 05, exercices 1 et 2).
+* Le plafond porte-t-il sur **chaque conteneur** ou sur le **namespace entier** ? (Atelier 07, exercice 1)
+
+</details>
+
+<details class="tip" markdown>
+<summary><strong>Indice : 2. demander à Kubernetes</strong></summary>
+
+```bash
+kubectl explain limitrange.spec.limits
+kubectl explain resourcequota.spec.hard
+```
+
+Cherchez les deux champs dont le nom commence par `default`.
+
+</details>
+
+### Étape 3 : Vérifier
+
+**Windows (PowerShell)**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File verifier-projet.ps1 1
+```
+
+**Linux / macOS**
+
+```bash
+bash verifier-projet.sh 1
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+1. Le ResourceQuota plafonne les `requests` et les `limits`. Qu'arriverait-il à un pod qui n'en déclare pas, sans le LimitRange ? Vous le constaterez à l'exercice 4.
+
+</div>
 
 ---
 
@@ -101,153 +177,298 @@ Vous savez préparer un namespace de production : configuration externalisée, i
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
 
-Vous savez déployer une base de données dont les données survivent au pod.
+Vous savez déployer une base dont les données survivent au pod.
 
 </div>
 
-### Étape 1 : Déployer PostgreSQL sur un volume persistant
+### Étape 1 : Parier avant d'agir
 
-1. PVC `prod-postgres-pvc` : 1 Gio, `ReadWriteOnce`, fourni **dynamiquement** par la StorageClass par défaut.
-2. Deployment `campus-postgres` (label `app: campus-postgres`, 1 réplica, stratégie `Recreate`, image `postgres:16-alpine`) : variables `POSTGRES_*` lues dans le Secret, `PGDATA=/var/lib/postgresql/data/pgdata`, volume monté sur `/var/lib/postgresql/data`, ressources `requests: cpu 100m, memory 256Mi` / `limits: cpu 250m, memory 512Mi`.
-3. Service ClusterIP **`postgres`**, port `5432`.
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-<details class="tip" markdown>
-<summary><strong>Indice : où retrouver ces objets ?</strong></summary>
-
-* PVC dynamique : Atelier 05, exercice 6 ; Deployment PostgreSQL : Atelier 05, exercice 4 (`manifests/03-postgres-deployment.yaml`).
-
-</details>
-
----
-
-## Exercice 3 : Déployer l'API sécurisée
-
-<div class="admonition abstract" markdown>
-<p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
-
-Vous savez déployer une API hautement disponible, surveillée par ses sondes et aux ressources maîtrisées.
+1. Un pod en Deployment est jetable. Dans `projet/02-base.yaml`, quelles lignes font que les données, elles, ne le sont pas ?
+2. Si le label du pod et le `selector` du Service diffèrent d'une lettre, quel message d'erreur obtiendrez-vous ? Notez votre pari.
 
 </div>
 
-### Étape 1 : Écrire le Deployment de l'API
+### Étape 2 : Compléter et appliquer la base
 
-1. Deployment `campus-backend` (label `app: campus-backend`), 2 réplicas, image `regaieg/campus:backend-1.0.0`, port `8080`.
-2. `SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/campus` ; `SPRING_DATASOURCE_USERNAME` et `SPRING_DATASOURCE_PASSWORD` lus dans le Secret ; les autres variables chargées depuis le ConfigMap (`envFrom`).
-3. Sondes sur le port `8080` : **startup** et **liveness** sur `/actuator/health/liveness`, **readiness** sur `/actuator/health`. Avec 400m de CPU, Spring Boot peut mettre plus d'une minute à démarrer : la sonde de démarrage doit lui en laisser le temps.
-4. Ressources : `requests: cpu 150m, memory 256Mi` / `limits: cpu 400m, memory 512Mi`.
+Complétez `projet/02-base.yaml` (8 trous). Cahier des charges : **1 Gi** en `ReadWriteOnce`, stratégie **`Recreate`**, identifiants lus dans `prod-db-credentials`, données dans `/var/lib/postgresql/data`.
 
-### Étape 2 : Exposer l'API sous son nom imposé
-
-Service ClusterIP **`campus-backend`**, port `8080`. Ce nom n'est pas négociable : le Nginx du frontend relaie `/api/` vers `http://campus-backend:8080`.
-
-<details class="tip" markdown>
-<summary><strong>Indice : où retrouver ces réglages ?</strong></summary>
-
-* Deployment et stratégie : Atelier 03 ; `env` / `envFrom` : Atelier 05, exercice 5 ; sondes : starter de l'Atelier 07 (`starter/03-backend.yaml`) ; ressources : Atelier 07, exercice 1.
-* Le chart de l'Atelier 08 (`templates/backend.yaml`) contient aussi un backend complet : que lui manque-t-il pour ce cahier des charges ?
-
-</details>
-
----
-
-## Exercice 4 : Exposer le portail et valider la production
-
-<div class="admonition abstract" markdown>
-<p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
-
-Vous savez ouvrir le portail aux utilisateurs, vérifier votre déploiement point par point et démontrer qu'il survit à une panne.
-
-</div>
-
-### Étape 1 : Déployer et exposer le frontend
-
-1. Deployment `campus-frontend` (label `app: campus-frontend`), 2 réplicas, image `regaieg/campus:frontend-1.0.0`, port `8080`, ressources `requests: cpu 50m, memory 64Mi` / `limits: cpu 150m, memory 128Mi`.
-2. Service NodePort `campus-frontend-svc` : `port: 80`, `targetPort: 8080`, `nodePort: 30089` (`30088` est pris par le portail de `campus-dev`, `30090` par celui de l'Atelier 08).
-
-### Étape 2 : Lancer l'auto-évaluation
-
-**Bash (Git Bash, WSL ou terminal `bootstrap`)**
+**Votre poste**
 
 ```bash
-bash labs/09-Projet-Recapitulatif/verifier-projet.sh
+kubectl apply -f projet/02-base.yaml
+kubectl rollout status deployment/campus-postgres -n campus-prod --timeout=120s
+kubectl get pvc,pods -n campus-prod
 ```
 
-Le script contrôle les exercices 1 à 5 et affiche `OK` ou `KO` pour chaque point. Corrigez les `KO` des exercices 1 à 4 avant de passer à l'étape 3.
+<details class="tip" markdown>
+<summary><strong>Indice : 1. suivre les noms à la trace</strong></summary>
+
+Chaque trou renvoie à un nom écrit ailleurs :
+
+* `claimName` → le nom du PVC, en haut du fichier ;
+* `secretRef.name` → le Secret de l'exercice 1 ;
+* les deux `app:` → le `matchLabels` du Deployment.
+
+</details>
+
+<details class="tip" markdown>
+<summary><strong>Indice : 2. le pod ne démarre pas</strong></summary>
+
+| Ce que vous voyez | Où regarder |
+| :--- | :--- |
+| PVC `Pending` | Pod déjà créé ? `kubectl describe pvc prod-postgres-pvc -n campus-prod` |
+| Pod `Pending` | `claimName` ? `kubectl describe pod -l app=campus-postgres -n campus-prod` |
+| `CreateContainerConfigError` | Nom du Secret |
+| `CrashLoopBackOff` | `kubectl logs -l app=campus-postgres -n campus-prod` |
+| `selector does not match template labels` | Le label du pod |
+
+</details>
+
+### Étape 3 : Vérifier
+
+**Windows (PowerShell)**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File verifier-projet.ps1 2
+```
+
+**Linux / macOS**
+
+```bash
+bash verifier-projet.sh 2
+```
+
+<div class="admonition tip" markdown>
+<p class="admonition-title"><strong>Défi facultatif (3 minutes) : cassez-le pour comprendre</strong></p>
+
+Changez le `selector` du **Service** en `app: campus-db`, réappliquez et relancez la vérification. Votre pari de l'étape 1 était-il bon ? Trouvez la commande qui montre le problème, puis réparez.
+
+</div>
+
+### Étape 4 : Déployer l'API fournie
+
+Le fichier `projet/api-fournie.yaml` est **complet** : appliquez-le sans le modifier. Il utilise votre ConfigMap, votre Secret et votre Service `postgres`.
+
+**Votre poste**
+
+```bash
+kubectl apply -f projet/api-fournie.yaml
+```
+
+L'API démarre en 1 à 3 minutes : **n'attendez pas**, passez à l'exercice 3.
+
+---
+
+## Exercice 3 : Ouvrir le portail et tester la panne
+
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
+
+Vous savez ouvrir le portail aux utilisateurs et démontrer qu'il survit à une panne.
+
+</div>
+
+### Étape 1 : Compléter et exposer le frontend
+
+Complétez `projet/03-frontend.yaml` : 6 trous, **et un bloc `resources` à écrire vous-mêmes**. Cahier des charges : image `regaieg/campus:frontend-1.0.0`, conteneur sur le port 8080, Service exposé hors du cluster sur le port **30089** (`30088` et `30090` sont pris par les ateliers précédents).
+
+**Votre poste**
+
+```bash
+kubectl apply -f projet/03-frontend.yaml
+kubectl rollout status deployment/campus-frontend -n campus-prod --timeout=120s
+kubectl rollout status deployment/campus-backend -n campus-prod --timeout=300s
+```
+
+La dernière commande attend que l'API fournie soit prête.
+
+<details class="tip" markdown>
+<summary><strong>Indice : l'API ne devient pas prête</strong></summary>
+
+* `0/1 Running` : patientez, 1 à 3 minutes selon la charge du nœud. Un pod redémarré **une** fois : normal au premier lancement.
+* Redémarrages répétés : `kubectl logs deploy/campus-backend -n campus-prod --previous`. `UnknownHostException` ? Le Service `postgres`. `password authentication failed` ? Le Secret.
+* `CreateContainerConfigError` : le ConfigMap ou le Secret de l'exercice 1 manque.
+
+</details>
+
+<details class="tip" markdown>
+<summary><strong>Indice : 1. les trois ports</strong></summary>
+
+Navigateur → `nodePort` (sur le nœud) → `port` (Service) → `targetPort` (conteneur). Lequel est 30089 ? Lequel est 8080 ?
+
+</details>
+
+<details class="tip" markdown>
+<summary><strong>Indice : 2. la forme du bloc <code>resources</code></strong></summary>
+
+```yaml
+        ports:
+        - containerPort: 8080
+        resources:
+          ____:
+            cpu: 50m
+            memory: ____
+          ____:
+            cpu: ____
+            memory: 128Mi
+```
+
+</details>
+
+### Étape 2 : Vérifier
+
+**Windows (PowerShell)**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File verifier-projet.ps1 3
+```
+
+**Linux / macOS**
+
+```bash
+bash verifier-projet.sh 3
+```
 
 ### Étape 3 : Crash-test en direct
 
-1. Ouvrez `http://<IP publique d'un nœud>:30089`, déposez une candidature pour un stage et vérifiez qu'elle s'affiche.
-2. Simulez la perte brutale de la base, puis attendez sa reconstruction :
+Ouvrez `http://<IP publique d'un nœud>:30089`, déposez une candidature **au nom de votre binôme** et vérifiez qu'elle s'affiche.
 
-    ```bash
-    kubectl delete pod -l app=campus-postgres -n campus-prod --force --grace-period=0
-    kubectl wait --for=condition=ready pod -l app=campus-postgres -n campus-prod --timeout=90s
-    ```
+<details class="tip" markdown>
+<summary><strong>Indice : trouver l'adresse du portail</strong></summary>
 
-3. Rafraîchissez le portail.
+Le NodePort répond sur **tous** les nœuds. Prenez l'IP publique de `k8s-control` (fixe), écrite dans votre kubeconfig : `kubectl config view --minify` affiche `server: https://<IP publique>:6443`. Sous Minikube : `minikube service campus-frontend-svc -n campus-prod --url`.
+
+</details>
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>Pariez avant de lancer</strong></p>
+
+1. Après la perte de la base, la candidature sera-t-elle perdue ? Le portail sera-t-il coupé, et combien de secondes ?
+
+</div>
+
+Dans un **second terminal** (avec `KUBECONFIG` défini), observez :
+
+**Votre poste**
+
+```bash
+kubectl get pods -n campus-prod -w
+```
+
+Dans le premier, tuez brutalement la base :
+
+**Votre poste**
+
+```bash
+kubectl delete pod -l app=campus-postgres -n campus-prod --force --grace-period=0
+kubectl wait --for=condition=ready pod -l app=campus-postgres -n campus-prod --timeout=90s
+```
+
+L'avertissement `Immediate deletion does not wait…` est attendu. Attendez 30 secondes, le temps que l'API se reconnecte, puis rafraîchissez le portail.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. La candidature est-elle toujours là ? Quel objet l'a protégée ?
-2. Quels objets Kubernetes ont participé à la reconstruction, et dans quel ordre ?
-3. Un utilisateur a-t-il pu constater une coupure ? Sur quel composant, et pendant combien de temps environ ?
+2. Qui a recréé le pod, qui l'a placé, qui a remonté le volume ?
+3. Comparez avec votre pari : quel composant a été interrompu, et pendant combien de temps ?
+
+</div>
+
+<div class="admonition tip" markdown>
+<p class="admonition-title"><strong>Défi facultatif (3 minutes) : le pic de candidatures</strong></p>
+
+Lundi matin, tout le monde se connecte : passez le frontend à **8 réplicas**. Combien sont réellement créés ? Trouvez l'événement qui l'explique, puis revenez à 2 réplicas.
 
 </div>
 
 ---
 
-## Exercice 5 : Sauvegarder la production chaque nuit
+## Exercice 4 : Sauvegarder la production chaque nuit
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez prouver</strong></p>
 
-Vous savez planifier une tâche d'exploitation et la faire cohabiter avec les quotas de la production.
+Vous savez planifier une tâche d'exploitation et la faire cohabiter avec les quotas.
 
 </div>
 
-### Étape 1 : Planifier la sauvegarde
+### Étape 1 : Compléter et appliquer la sauvegarde
 
-CronJob `campus-sauvegarde` (labels `app: campus-sauvegarde` sur le CronJob **et** sur ses pods) :
+Complétez `projet/04-sauvegarde.yaml` (6 trous). Cahier des charges : tous les jours à **2 h**, **jamais deux sauvegardes en même temps**, connexion au Service `postgres`.
 
-* planification nocturne, `0 2 * * *` ; pour le tester tout de suite, déclenchez un Job manuel avec `--from=cronjob/…` ;
-* image `postgres:16-alpine`, commande `pg_dump` vers la base `campus` du Service `postgres`, identifiants lus dans `prod-db-credentials` ;
-* `concurrencyPolicy: Forbid`, historique de 3 Jobs réussis.
+**Votre poste**
 
-### Étape 2 : Vérifier la sauvegarde sous quota
+```bash
+kubectl apply -f projet/04-sauvegarde.yaml
+```
 
-Déclenchez un Job manuel, lisez son journal, puis relancez l'auto-évaluation de l'étape 2 de l'exercice 4 : elle doit être entièrement au vert.
+<details class="tip" markdown>
+<summary><strong>Indice : les valeurs autorisées</strong></summary>
+
+* Planification : Atelier 03, exercice 5 ; cinq champs, dont trois `*`.
+* Laissez Kubernetes vous répondre : mettez une valeur au hasard dans `concurrencyPolicy`, appliquez, et lisez les `supported values`. Même astuce pour `restartPolicy`.
+
+</details>
+
+### Étape 2 : Ne pas attendre 2 h du matin
+
+Déclenchez tout de suite un Job `sauvegarde-test` à partir du CronJob, puis lisez son journal (il doit se terminer par `Sauvegarde OK`).
+
+<details class="tip" markdown>
+<summary><strong>Indice : la commande à trous</strong></summary>
+
+```bash
+kubectl create ____ sauvegarde-test -n campus-prod --from=____/campus-sauvegarde
+kubectl logs ____/sauvegarde-test -n campus-prod
+```
+
+Pour recommencer, supprimez d'abord le Job : `kubectl delete job sauvegarde-test -n campus-prod`.
+
+</details>
+
+### Étape 3 : Décrocher le score complet
+
+Sans numéro, le script contrôle les quatre exercices : visez **19 / 19**.
+
+**Windows (PowerShell)**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File verifier-projet.ps1
+```
+
+**Linux / macOS**
+
+```bash
+bash verifier-projet.sh
+```
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Votre CronJob ne déclare pas forcément de `resources` : pourquoi son pod est-il quand même accepté par le ResourceQuota ? Quel objet les lui a fournies ?
-2. Pendant la sauvegarde, combien de pods sont comptés dans `kubectl describe resourcequota prod-quota -n campus-prod` ? Et une fois le Job terminé ?
+1. Le CronJob ne déclare pas de `resources` : qui les a fournies à son pod, et pourquoi le quota l'aurait-il refusé sinon ?
+2. Dans `kubectl describe resourcequota prod-quota -n campus-prod`, combien de pods sont comptés maintenant que le Job est terminé ? Pourquoi pas un de plus ?
+3. Le fichier `/tmp/campus.sql` existe-t-il encore ? Quel objet faudrait-il ajouter pour le conserver ? (Atelier 05, exercice 6)
 
 </div>
-
-<details class="tip" markdown>
-<summary><strong>Indice : où retrouver ces notions ?</strong></summary>
-
-* CronJob et Job manuel : Atelier 03, exercice 5 ; identifiants depuis le Secret : Atelier 05, exercice 6.
-* Diagnostic : `kubectl logs job/<nom>` et `kubectl describe job <nom>` (événements de refus par le quota).
-
-</details>
 
 ---
 
 ## Pour aller plus loin : livrer la production avec Helm
 
-Le chart de l'Atelier 08 déploie déjà le portail. Dans un namespace neuf, `campus-prod-helm`, installez-le avec un fichier `values-prod.yaml` qui fixe `environment: production`, 2 réplicas et le NodePort `30091`. Quels éléments du cahier des charges le chart ne couvre-t-il pas encore (PVC, quotas, sauvegarde) ? Comment les y ajouteriez-vous ?
+Vous avez fini en avance ? Dans un namespace neuf, `campus-prod-helm`, installez le chart de l'Atelier 08 avec un fichier `values-prod.yaml` qui fixe `environment: production`, 2 réplicas et le NodePort `30091`. Quels éléments du cahier des charges le chart ne couvre-t-il pas (PVC, quotas, sauvegarde) ? Comment les y ajouteriez-vous ?
 
 ---
 
 ## Critères de Validation (Checklist)
 
-- [ ] `verifier-projet.sh` affiche uniquement des `OK` (exercices 1 à 5).
+- [ ] Le script d'auto-évaluation affiche **19 / 19**.
 - [ ] Le portail répond sur `http://<IP publique d'un nœud>:30089` et accepte une candidature.
 - [ ] Le crash-test de la base a été réalisé sans perte de données.
-- [ ] Le binôme a présenté son déploiement et son crash-test lors de la restitution.
+- [ ] Le binôme a présenté son crash-test et **une erreur rencontrée, avec la commande qui l'a révélée**.
 
 ---
 
@@ -277,11 +498,10 @@ curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Dousso
 
 ```bash
 ssh bootstrap cluster-destroy -y
-( eval "$(aws configure export-credentials --format env)" && \n  printf '[default]
-aws_access_key_id = %s
-aws_secret_access_key = %s
-aws_session_token = %s
-' \n  "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY" "$AWS_SESSION_TOKEN" > ~/.bootstrap-credentials ) && \ncurl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | AWS_SHARED_CREDENTIALS_FILE=~/.bootstrap-credentials bash -s -- --destroy
+( eval "$(aws configure export-credentials --format env)" && \
+  printf '[default]\naws_access_key_id = %s\naws_secret_access_key = %s\naws_session_token = %s\n' \
+  "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY" "$AWS_SESSION_TOKEN" > ~/.bootstrap-credentials ) && \
+curl -fsSL https://raw.githubusercontent.com/Rym28/Formation-Kubernetes---Doussou/main/labs/01-Installation-Cluster/scripts/launch-bootstrap.sh | AWS_SHARED_CREDENTIALS_FILE=~/.bootstrap-credentials bash -s -- --destroy
 ```
 
 La première commande supprime les 3 nœuds du cluster (Terraform), leur Elastic IP et leur groupe de sécurité. La seconde résilie `bootstrap` et supprime son adresse IP fixe et `bootstrap-sg`. Ne les inversez pas : l'état Terraform du cluster est sur le disque de `bootstrap` (Atelier 01, exercice 2, étape 8).

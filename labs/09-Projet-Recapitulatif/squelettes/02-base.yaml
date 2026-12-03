@@ -1,0 +1,69 @@
+# Exercice 2 : la base persistante. Remplacez chaque ____ (8 trous).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prod-postgres-pvc
+  namespace: campus-prod
+spec:                             # pas de storageClassName : la StorageClass par défaut s'en charge
+  accessModes:
+  - ____                          # un seul nœud à la fois, en lecture-écriture
+  resources:
+    requests:
+      storage: ____
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-postgres
+  namespace: campus-prod
+  labels:
+    app: campus-postgres
+spec:
+  replicas: 1
+  strategy:
+    type: ____                    # deux PostgreSQL ne doivent jamais partager le volume
+  selector:
+    matchLabels:
+      app: campus-postgres
+  template:
+    metadata:
+      labels:
+        app: ____                 # doit correspondre à quoi, quelques lignes plus haut ?
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:16-alpine
+        ports:
+        - containerPort: 5432
+        envFrom:                  # charge toutes les clés POSTGRES_* d'un coup
+        - secretRef:
+            name: ____
+        env:
+        - name: PGDATA
+          value: /var/lib/postgresql/data/pgdata
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 250m
+            memory: 512Mi
+        volumeMounts:
+        - name: donnees
+          mountPath: ____         # le dossier de données de PostgreSQL
+      volumes:
+      - name: donnees
+        persistentVolumeClaim:
+          claimName: ____
+---
+apiVersion: v1
+kind: Service                     # sans type : ClusterIP
+metadata:
+  name: postgres
+  namespace: campus-prod
+spec:
+  selector:
+    app: ____                     # quels pods ce Service doit-il trouver ?
+  ports:
+  - port: 5432
+    targetPort: 5432

@@ -1,0 +1,38 @@
+# Exercice 4 : la sauvegarde de nuit. Remplacez chaque ____ (6 trous).
+apiVersion: batch/v1
+kind: ____
+metadata:
+  name: campus-sauvegarde
+  namespace: campus-prod
+  labels:
+    app: campus-sauvegarde
+spec:
+  schedule: "____"                # tous les jours à 2 h : minute heure jour mois jour-de-semaine
+  concurrencyPolicy: ____         # jamais deux sauvegardes en même temps
+  successfulJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app: campus-sauvegarde
+        spec:
+          restartPolicy: ____     # Always est refusé pour un Job : que reste-t-il ?
+          containers:
+          - name: campus-sauvegarde
+            image: postgres:16-alpine
+            command:
+            - sh
+            - -c
+            - pg_dump -h ____ -U "$POSTGRES_USER" -f /tmp/campus.sql "$POSTGRES_DB" && ls -lh /tmp/campus.sql && echo "Sauvegarde OK"
+            envFrom:
+            - secretRef:
+                name: prod-db-credentials
+            env:
+            - name: PGPASSWORD    # pg_dump lit le mot de passe dans cette variable
+              valueFrom:
+                secretKeyRef:
+                  name: prod-db-credentials
+                  key: ____
+            # pas de resources, exprès : quel objet va les fournir ?

@@ -70,3 +70,6 @@ supports/
 
 # Cache local de wrangler (déploiement Cloudflare Pages)
 .wrangler/
+
+# Atelier 09 : copie de travail du stagiaire (squelettes complétés)
+/labs/09-Projet-Recapitulatif/projet/

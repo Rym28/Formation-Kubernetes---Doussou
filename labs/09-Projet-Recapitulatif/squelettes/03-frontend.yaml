@@ -1,0 +1,39 @@
+# Exercice 3 : le frontend. Le guidage diminue : 6 trous et un bloc complet à écrire.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: campus-frontend
+  namespace: campus-prod
+  labels:
+    app: campus-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ____
+  template:
+    metadata:
+      labels:
+        app: ____
+    spec:
+      containers:
+      - name: campus-frontend
+        image: ____
+        ports:
+        - containerPort: 8080
+        # A ECRIRE : le bloc resources (requests 50m / 64Mi, limits 150m / 128Mi),
+        # aligné sur "ports". Modèle : votre 02-base.yaml.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: campus-frontend-svc
+  namespace: campus-prod
+spec:
+  type: ____                      # joignable depuis l'extérieur du cluster
+  selector:
+    app: campus-frontend
+  ports:
+  - port: 80                      # port du Service
+    targetPort: ____              # port du conteneur
+    nodePort: ____                # port ouvert sur les nœuds
