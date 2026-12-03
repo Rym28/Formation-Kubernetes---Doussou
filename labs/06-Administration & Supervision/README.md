@@ -244,8 +244,8 @@ Face à un incident, on suit toujours le même ordre, du général au détail. L
 | 1. Voir | `kubectl get pods -o wide` | `STATUS`, `RESTARTS`, `NODE` |
 | 2. Comprendre | `kubectl describe pod <pod>` | Les `Events` (placement, image) et le `Last State` du conteneur |
 | 3. Lire | `kubectl logs <pod> --previous` | L'erreur écrite par l'application |
-| 4. Entrer | `kubectl exec <pod> -- …` | La configuration et le réseau vus du pod |
-| 5. Élargir | `kubectl describe node`, `kubectl top` | Le nœud, les ressources |
+| 4. Entrer | `kubectl exec <pod> -- env` | La configuration et le réseau vus du pod |
+| 5. Élargir | `kubectl describe node <nœud>`, `kubectl top nodes`, `kubectl top pods` | Le nœud, les ressources |
 
 ### Étape 1 : Deux pods qui redémarrent en boucle
 
