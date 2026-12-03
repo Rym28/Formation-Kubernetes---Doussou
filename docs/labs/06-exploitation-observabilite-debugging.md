@@ -34,7 +34,7 @@ Node Problem Detector surveille les **workers**, et l'étape 3 de l'exercice 3 e
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Namespace de travail : <code>campus-dev</code></strong></p>
 
-Ce lab est **indépendant des autres** : son étape 0 crée `campus-dev` s'il n'existe pas encore, puis y installe ou met à jour tout ce dont il a besoin. Vous pouvez le réaliser sans avoir fait les labs précédents ; pour le recommencer à zéro, utilisez l'encadré « Repartir de zéro » de l'étape 0.
+Ce lab est **indépendant des autres** : son étape 0 crée `campus-dev` s'il n'existe pas encore, puis y installe ou met à jour tout ce dont il a besoin. Vous pouvez le réaliser sans avoir fait les labs précédents ; pour le recommencer à zéro, relancez `installer.sh` avec l'option `--reset`.
 
 </div>
 
@@ -64,8 +64,6 @@ Le Campus Summer Portal est en production. L'administrateur doit trouver la caus
 
 **Prérequis :** le cluster de l'Atelier 01 est installé et démarré (`kubectl get nodes` affiche 3 nœuds `Ready`). Rien d'autre : un script installe tout ce dont l'atelier a besoin.
 
-### Voie rapide : le script d'installation
-
 `installer.sh` installe l'application et la pile de supervision (Metrics Server, Prometheus, Grafana et son tableau de bord), attend que tout fonctionne, puis affiche les adresses. Comptez 2 à 5 minutes.
 
 **Options A et C** (votre poste, ou CloudShell) : le script s'exécute sur `bootstrap`.
@@ -94,8 +92,15 @@ Sélectionnez ensuite le namespace là où vous tapez vos commandes `kubectl` (i
 
 ```bash
 kubectl config set-context --current --namespace=campus-dev
-cd "labs/06-Administration & Supervision"   # Option B : cd ~/"labs/06-Administration & Supervision"
 ```
+
+| Option | Aller dans le dossier du lab (à faire dans chaque nouveau terminal) |
+| :--- | :--- |
+| A (votre poste, à la racine du dépôt) | `cd "labs/06-Administration & Supervision"` |
+| B (`k8s-control`) | `cd ~/"labs/06-Administration & Supervision"` |
+| C (`bootstrap`) | `cd ~/formation/"labs/06-Administration & Supervision"` |
+
+Les exercices utilisent des chemins relatifs à ce dossier (`manifests/…`, `npd/…`). Si `kubectl` répond `the path … does not exist`, vous n'y êtes pas.
 
 <details class="tip" markdown>
 <summary><strong>Indice : le script échoue ou le lab est à recommencer</strong></summary>
@@ -108,54 +113,24 @@ cd "labs/06-Administration & Supervision"   # Option B : cd ~/"labs/06-Administr
 
 </details>
 
-### Voie manuelle : les commandes une à une
+<details class="example" markdown>
+<summary><strong>Secours Minikube uniquement : installer sans le script</strong></summary>
 
-Le dossier `starter/` du lab installe l'application complète, dans l'état de fin de l'Atelier 07 (réalisé avant celui-ci) :
-
-| Fichier | Contenu |
-| :--- | :--- |
-| `01-config.yaml` | Le ConfigMap `campus-config` (paramètres non sensibles de l'API). |
-| `02-postgres.yaml` | Le PV `pv-postgres`, le PVC `pvc-postgres`, la base PostgreSQL persistante et son Service `postgres`. |
-| `03-backend.yaml` | L'API `campus-backend` (2 réplicas, configuration lue dans le ConfigMap et le Secret, sondes de santé, conteneur non-root et ressources déclarées) et son Service `campus-backend`. |
-| `04-frontend.yaml` | Le frontend et son Service NodePort `campus-frontend-svc` (port `30088`). |
-
-Les identifiants de la base ne sont **pas** versionnés dans le starter : vous créez le Secret `campus-db-credentials` par une commande, comme à l'Atelier 05.
-
-Créez le namespace `campus-dev` s'il n'existe pas encore, sélectionnez-le, puis appliquez le starter. Si vous sortez du lab précédent, vos objets sont conservés et simplement mis à jour. Depuis la racine du dépôt (Option A) ou depuis `~` sur `k8s-control` (Option B : mettez d'abord le dépôt à jour avec `git -C ~/formation pull`, puis remplacez `labs/` par `~/labs/`) :
+Depuis la racine du dépôt, sur votre poste (inutile sur le cluster de l'Atelier 01, où `installer.sh` fait tout) :
 
 ```bash
-kubectl create namespace campus-dev --dry-run=client -o yaml | kubectl apply -f -   # sans effet s'il existe déjà
+kubectl create namespace campus-dev --dry-run=client -o yaml | kubectl apply -f -
 kubectl config set-context --current --namespace=campus-dev
 kubectl create secret generic campus-db-credentials --from-literal=POSTGRES_DB=campus --from-literal=POSTGRES_USER=campus --from-literal='POSTGRES_PASSWORD=CampusSecret2026!' --dry-run=client -o yaml | kubectl apply -f -
-kubectl delete resourcequota,limitrange --all   # contraintes de l'Atelier 07 : elles bloqueraient les incidents simulés
+kubectl delete resourcequota,limitrange --all
 kubectl apply -f "labs/06-Administration & Supervision/starter/"
-kubectl rollout status deployment/campus-postgres --timeout=180s
+kubectl apply -f "labs/06-Administration & Supervision/monitoring/"
 kubectl rollout status deployment/campus-backend --timeout=300s
 ```
 
-<details class="warning" markdown>
-<summary><strong>Environnement incohérent ou lab à recommencer ? Repartez de zéro</strong></summary>
-
-Supprimez le namespace et tout son contenu, puis relancez les commandes ci-dessus :
-
-```bash
-kubectl delete namespace campus-dev   # ⚠️ supprime tout le contenu de campus-dev
-kubectl delete pv pv-postgres --ignore-not-found   # le PV n'appartient à aucun namespace
-```
-
-*La suppression peut prendre jusqu'à une minute : `kubectl` rend la main quand elle est terminée.*
+Pour repartir de zéro : `kubectl delete namespace campus-dev`, puis `kubectl delete pv pv-postgres`, et relancez ces commandes.
 
 </details>
-
-`kubectl delete` affiche `No resources found` si vous n'avez pas fait l'Atelier 07 : c'est attendu. Le backend a des sondes de santé : `rollout status` rend la main quand Spring Boot a fini de démarrer (20 secondes à 2 minutes).
-
-Placez-vous ensuite dans le dossier du lab, qui contient les fichiers `manifests/`, `npd/` et `monitoring/` utilisés plus loin : `cd "labs/06-Administration & Supervision"` (Options A et C, depuis la racine du dépôt) ou `cd ~/"labs/06-Administration & Supervision"` (Option B).
-
-Lancez enfin **dès maintenant** la pile de supervision de l'exercice 4. Elle télécharge ses images et démarre pendant que vous faites les exercices 1 à 3. Inutile d'attendre : passez directement à l'exercice 1.
-
-```bash
-kubectl apply -f monitoring/00-namespace.yaml -f monitoring/01-metrics-server.yaml -f monitoring/04-prometheus.yaml -f monitoring/05-grafana.yaml -f monitoring/06-grafana-dashboard.yaml
-```
 
 ---
 
@@ -408,7 +383,7 @@ kubectl get pods -n kube-system -l k8s-app=metrics-server
 <details class="tip" markdown>
 <summary><strong>Indice : aucun pod dans <code>monitoring</code></strong></summary>
 
-L'étape 0 n'a pas été terminée : relancez `installer.sh`, ou la dernière commande de la voie manuelle, et attendez que les pods soient `Running` (1 à 2 minutes).
+L'étape 0 n'a pas été terminée : relancez `installer.sh` et attendez que les pods soient `Running` (1 à 2 minutes).
 
 </details>
 
